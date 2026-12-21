@@ -58,7 +58,7 @@ export function Footer() {
     <div className="az-container az-footer-grid">
       <div className="az-footer-brand">
         <Link href="/" className="az-footer-logo" aria-label={T('Airzone Group home', 'مجموعة إيرزون — الصفحة الرئيسية')}><BrandLogo sizes="190px" decorative /></Link>
-        <p>{T('Airzone Group arranges road transportation across Saudi Arabia and the GCC, heavy trailer solutions, Dayana local delivery, temperature-controlled warehousing and customs coordination.', 'ترتّب مجموعة إيرزون النقل البري في المملكة ودول الخليج وحلول المقطورات الثقيلة وخدمة Dayana للتوصيل المحلي والتخزين المتحكم بحرارته وتنسيق الجمارك.')}</p>
+        <p>{T('Airzone Group is a Saudi business group. Airzone Logistics coordinates customs clearance, freight, road transportation and warehousing for businesses; Airzone Travel & Tourism is a separate travel business.', 'ترتّب مجموعة إيرزون النقل البري في المملكة ودول الخليج وحلول المقطورات الثقيلة وخدمة Dayana للتوصيل المحلي والتخزين المتحكم بحرارته وتنسيق الجمارك.')}</p>
         <p className="az-footer-place"><MapPin size={15} aria-hidden="true" />{T('Saudi Arabia · Serving the GCC', 'المملكة العربية السعودية · نخدم دول الخليج')}</p>
       </div>
       <nav className="az-footer-col" aria-label={T('Transportation services', 'خدمات النقل')}>

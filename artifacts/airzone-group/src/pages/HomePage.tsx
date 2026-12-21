@@ -2,7 +2,7 @@ import { Fragment, type FormEvent } from 'react';
 import { useLocation } from 'wouter';
 import {
   ArrowRight, ArrowUpRight, Check, Clock, MapPin, Route, ShieldCheck, Handshake, ClipboardCheck, Headset,
-  Stamp, FileText, FileCheck2, Truck, Warehouse, Mail, PackageSearch, Info,
+  Stamp, FileText, FileCheck2, Truck, Warehouse, Mail, PackageSearch, Info, ChevronDown,
 } from 'lucide-react';
 import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
@@ -14,6 +14,7 @@ import { ContactForm } from '@/components/forms/ContactForm';
 import { CinematicOpening } from '@/components/home/CinematicOpening';
 import { serviceCatalog, warehouseCities, gccCountries } from '@/config/service-catalog';
 import { businessContacts } from '@/config/business-contacts';
+import { homeFaqs } from '@/config/home-faqs';
 
 // Service strip icons: customs document, transport, warehouse, compliance document.
 const STRIP_ICONS = [Stamp, Truck, Warehouse, FileCheck2];
@@ -30,29 +31,29 @@ const REGULATORS: Record<string, { en: string; ar: string }> = {
 const C = {
   en: {
     eyebrow: 'Logistics company in Saudi Arabia',
-    h1: ['Moving cargo across', 'Saudi Arabia and the GCC.'],
-    lead: 'Airzone Group arranges GCC road transportation, heavy trailer solutions, Dayana local delivery, temperature-controlled warehousing in four Saudi cities and customs coordination, planned around your cargo and confirmed in writing.',
-    quote: 'Request a quote', explore: 'Explore services',
+    h1: ['Business logistics, customs clearance', 'and freight in Saudi Arabia.'],
+    lead: 'Airzone Logistics helps businesses move and store cargo: customs clearance coordination, import and export documents, air and sea freight, GCC road transportation and warehousing, with every quotation confirmed in writing.',
+    quote: 'Request a logistics quote', explore: 'Explore our logistics services',
     // Core services strip, in priority order: customs first (most prominent), then
     // transportation, warehousing and regulatory documentation. No counts or metrics.
     stripLabel: 'Core logistics services',
     stripTitle: 'Airzone Logistics · core services',
     services: [
-      { href: '/logistics/customs-clearance', title: '24/7 Customs Clearance Support', items: ['Import & Export Documentation', 'Customs Coordination', 'Regulatory Compliance'] },
+      { href: '/logistics/customs-clearance', title: 'Customs Clearance Coordination', items: ['Import & Export Documentation', 'Customs Coordination', 'Regulatory Compliance'] },
       { href: '/logistics/transportation', title: 'Saudi Arabia & GCC Transportation', items: ['Road Freight', 'Heavy Transport', 'Flatbeds', 'Curtain-Side Trailers', 'Local Delivery'] },
       { href: '/logistics/warehousing', title: 'Warehousing Services', items: ['Riyadh', 'Dammam', 'Jeddah', 'Jubail'] },
-      { href: '/logistics/customs-documentation', title: 'Regulatory Approvals & Documentation', items: ['SABER', 'SFDA', 'SASO', 'IECEE', 'GACA', 'ZATCA', 'FASAH'] },
+      { href: '/logistics/customs-documentation', title: 'Regulatory Documentation Support', items: ['SABER', 'SFDA', 'SASO', 'IECEE', 'GACA', 'ZATCA', 'FASAH'] },
     ],
     introEyebrow: 'Who we are',
-    introTitle: 'One logistics partner for road freight, storage and delivery.',
+    introTitle: 'One logistics partner for customs, freight, storage and delivery.',
     introText: 'Airzone Group is a Saudi-based logistics business. We connect transportation across Saudi Arabia and the GCC with temperature-controlled warehousing, local delivery through Dayana and customs coordination, so a shipment can move from origin to warehouse to customer under one plan.',
     introPoints: ['One point of contact for each shipment', 'Written quotations that set out scope and responsibilities', 'Clear distinction between Saudi and GCC services'],
     servicesEyebrow: 'Core services', servicesTitle: 'Logistics services built around your cargo.',
     servicesText: 'Choose a service to see what is included, who it suits and what information helps us quote.',
     moreServices: 'Also available',
     allServices: 'All logistics services',
-    fleetEyebrow: 'Vehicles & trailers', fleetTitle: 'Transportation solutions for every load size.',
-    fleetText: 'Explore our fleet of delivery vehicles, commercial trucks and specialist trailers. Select a vehicle to discover its applications and request a quotation for your route.',
+    fleetEyebrow: 'Vehicles & trailers', fleetTitle: 'Transport vehicles and equipment we arrange.',
+    fleetText: 'Delivery vehicles, commercial trucks and specialist trailers, matched to your cargo. Select a vehicle to see what it suits and request a quotation for your route.',
     fleetNote: 'Vehicle availability is confirmed for each booking and may include partner-operated equipment.',
     dayanaTitle: 'Dayana: local delivery from Airzone Group.',
     dayanaText: 'Dayana is our local delivery service for city distribution, commercial deliveries and last-mile logistics, with vans and 5- and 7-metre trucks matched to the load.',
@@ -199,7 +200,10 @@ export function HomePage() {
         <h1 id="az-hero-title"><span className="az-line"><SplitWords text={c.h1[0]} start={1} /></span> <span className="az-line"><SplitWords text={c.h1[1]} start={1 + wordCount(c.h1[0])} /></span></h1>
         <p className="az-hero-lead" data-hero-item="text">{c.lead}</p>
         <div className="az-hero-actions">
-          <QuoteChooser className="az-btn az-btn-primary az-btn-lg" placement="below-start" label={c.quote} wrapperProps={{ 'data-hero-item': 'cta' }} />
+          {/* English: straight to the logistics form, the site's main goal; the header button still offers both businesses. */}
+          {ar
+            ? <QuoteChooser className="az-btn az-btn-primary az-btn-lg" placement="below-start" label={c.quote} wrapperProps={{ 'data-hero-item': 'cta' }} />
+            : <Link href="/logistics/request-quote" className="az-btn az-btn-primary az-btn-lg" data-hero-item="cta">{c.quote}<ArrowRight size={17} aria-hidden="true" className="az-flip" /></Link>}
           <Link href="/logistics" className="az-btn az-btn-outline-light az-btn-lg" data-hero-item="cta">{c.explore}</Link>
         </div>
         <form className="az-hero-track" role="search" aria-labelledby="az-hero-track-label" onSubmit={track} data-hero-item="text">
@@ -357,6 +361,19 @@ export function HomePage() {
         </ul>
       </div>
     </section>
+
+    {/* FAQ: English only until the Arabic pages are reviewed. Answers restate facts published elsewhere on the site. */}
+    {!ar && <section className="az-section pk-section pk-faq" aria-labelledby="az-faq-title">
+      <div className="az-container pk-faq-grid">
+        <SectionHead eyebrow="Questions" title="What businesses ask us" id="az-faq-title" />
+        <div className="pk-acc">
+          {homeFaqs.map((f, k) => <details key={f.q} className="pk-acc-item" open={k === 0}>
+            <summary><h3>{f.q}</h3><ChevronDown size={20} aria-hidden="true" className="pk-acc-icon" /></summary>
+            <div className="pk-acc-body"><p>{f.a}</p><Link href={f.href} className="az-text-link">{f.link}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link></div>
+          </details>)}
+        </div>
+      </div>
+    </section>}
 
     {/* Contact */}
     <section className="az-section az-home-contact" aria-labelledby="az-contact-title" id="contact">

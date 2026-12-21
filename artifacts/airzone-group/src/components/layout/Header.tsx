@@ -172,7 +172,7 @@ export function Header() {
     <div className="az-topbar">
       <div className="az-container az-topbar-inner">
         <p>{path === '/'
-          ? (ar ? 'التخليص الجمركي · التخزين · النقل · التوصيل — المملكة العربية السعودية ودول الخليج' : 'Custom Clearance · Warehousing · Transportation · Delivery — Saudi Arabia & the GCC')
+          ? (ar ? 'التخليص الجمركي · التخزين · النقل · التوصيل — المملكة العربية السعودية ودول الخليج' : 'Customs Clearance · Warehousing · Transportation · Delivery — Saudi Arabia & the GCC')
           : travel
             ? (ar ? 'إيرزون للسفر والسياحة · العطلات والطيران والفنادق وسفر الأعمال من الرياض' : 'Airzone Travel & Tourism · Holidays, flights, hotels and business travel from Riyadh')
             : (ar ? 'النقل · التخزين · التوصيل · الجمارك — المملكة العربية السعودية ودول الخليج' : 'Transportation · Warehousing · Delivery · Customs — Saudi Arabia & the GCC')}</p>

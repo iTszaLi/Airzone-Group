@@ -15,14 +15,14 @@ type Copy = [string, string];
 export type Page = { en: Copy; ar: Copy; indexable: boolean; updated?: string };
 const page = (en: Copy, ar: Copy, indexable = true): Page => ({ en, ar, indexable });
 export const pages: Record<string, Page> = {
-  '/': page(['Airzone Group | Logistics & Transportation in Saudi Arabia', 'Logistics across Saudi Arabia and the GCC: customs clearance support, road and heavy transport, warehousing, air and sea freight. Request a quote from Airzone.'], ['مجموعة إيرزون | خدمات لوجستية ونقل في السعودية', 'خدمات لوجستية في المملكة ودول الخليج: دعم التخليص الجمركي، والنقل البري والثقيل، والتخزين، والشحن الجوي والبحري. اطلب عرض سعر من إيرزون.']),
+  '/': page(['Logistics & Customs Clearance in Saudi Arabia | Airzone Group', 'Airzone Logistics coordinates customs clearance, air and sea freight, GCC road transport and warehousing for businesses in Saudi Arabia. Request a written quote.'], ['مجموعة إيرزون | خدمات لوجستية ونقل في السعودية', 'خدمات لوجستية في المملكة ودول الخليج: دعم التخليص الجمركي، والنقل البري والثقيل، والتخزين، والشحن الجوي والبحري. اطلب عرض سعر من إيرزون.']),
   '/logistics': page(['Logistics Services in Saudi Arabia & the GCC | Airzone', 'Airzone Logistics: customs clearance, road and heavy transport, warehousing, air and sea freight and exhibition logistics across Saudi Arabia and the GCC.'], ['الخدمات اللوجستية في السعودية ودول الخليج | إيرزون', 'إيرزون للخدمات اللوجستية: التخليص الجمركي والنقل البري والثقيل والتخزين والشحن الجوي والبحري ولوجستيات المعارض في المملكة ودول الخليج.']),
   '/travel': page(['Airzone Travel & Tourism | Holidays & Travel from Riyadh', 'Holidays, honeymoons, family trips and corporate travel planned from Riyadh: flights, hotels, transfers and visa assistance, confirmed in a written proposal.'], ['إيرزون للسفر والسياحة | عطلات وسفر أعمال من الرياض', 'عطلات وشهر عسل ورحلات عائلية وسفر شركات بتخطيط من الرياض. طيران وفنادق وتنقلات ومساعدة في التأشيرات، مع تأكيد الأسعار في عرض مكتوب واضح.']),
   '/travel/corporate-travel': page(['Corporate Travel Assistance in Riyadh | Airzone', 'Coordinate business journeys, flight options, hotel arrangements and traveller requirements with Airzone Travel & Tourism in Riyadh.'], ['خدمات سفر الشركات في الرياض | إيرزون', 'نسّق رحلات العمل وخيارات الطيران وترتيبات الفنادق ومتطلبات المسافرين مع فريق إيرزون للسفر والسياحة في الرياض.']),
   '/destinations': page(['Holiday Destinations & Travel Ideas | Airzone Travel', 'Explore destination ideas and discuss dates, departure cities, accommodation and travel preferences with the Airzone Travel & Tourism team.'], ['وجهات العطلات وأفكار السفر | إيرزون', 'استكشف أفكار الوجهات وناقش مواعيد السفر ومدن المغادرة والإقامة وتفضيلات رحلتك مع فريق إيرزون للسفر والسياحة.']),
   '/about': page(['About Airzone Group | Logistics in Saudi Arabia & GCC', 'Airzone Group is a Saudi group with two businesses: Airzone Logistics (customs, transport, warehousing, freight across the GCC) and Airzone Travel & Tourism.'], ['عن مجموعة إيرزون | خدمات لوجستية في السعودية والخليج', 'مجموعة إيرزون مجموعة سعودية تضم نشاطين: إيرزون للخدمات اللوجستية (الجمارك والنقل والتخزين والشحن في المملكة والخليج) وإيرزون للسفر والسياحة.']),
-  '/contact': page(['Contact Airzone Group | Logistics Enquiries & Quotes', 'Contact Airzone Group about transportation, warehousing, local delivery or customs coordination, or reach the separate travel team. Send an enquiry online.'], ['تواصل مع مجموعة إيرزون | استفسارات الخدمات اللوجستية', 'تواصل مع مجموعة إيرزون بشأن النقل أو التخزين أو التوصيل المحلي أو تنسيق الجمارك، أو مع فريق السفر المستقل. أرسل استفسارك عبر الموقع.']),
-  '/locations': page(['Logistics Service Locations in Saudi Arabia | Airzone', 'Temperature-controlled warehousing in Riyadh, Dammam, Jeddah and Jubail, with road transportation across Saudi Arabia and the GCC.'], ['مواقع الخدمات اللوجستية في السعودية | إيرزون', 'تخزين متحكم بحرارته في الرياض والدمام وجدة والجبيل، مع نقل بري داخل المملكة وفي دول مجلس التعاون الخليجي.']),
+  '/contact': page(['Contact Airzone Group | Logistics Enquiries & Quotes', 'Contact Airzone Logistics about customs clearance, freight, transportation or warehousing in Saudi Arabia, or reach the separate Airzone travel team.'], ['تواصل مع مجموعة إيرزون | استفسارات الخدمات اللوجستية', 'تواصل مع مجموعة إيرزون بشأن النقل أو التخزين أو التوصيل المحلي أو تنسيق الجمارك، أو مع فريق السفر المستقل. أرسل استفسارك عبر الموقع.']),
+  '/locations': page(['Logistics Service Locations in Saudi Arabia | Airzone', 'See where Airzone stores and delivers cargo: warehousing in Riyadh, Dammam, Jeddah and Jubail, plus road transportation across Saudi Arabia and the GCC.'], ['مواقع الخدمات اللوجستية في السعودية | إيرزون', 'تخزين متحكم بحرارته في الرياض والدمام وجدة والجبيل، مع نقل بري داخل المملكة وفي دول مجلس التعاون الخليجي.']),
   '/privacy': page(['Privacy Notice | Airzone Group', 'Read how Airzone Group handles enquiry information and optional analytics choices, and how to contact the relevant business about privacy.'], ['إشعار الخصوصية | مجموعة إيرزون', 'اطّلع على كيفية التعامل مع معلومات الاستفسارات وخيارات التحليلات الاختيارية والتواصل مع القسم المعني بشأن الخصوصية.']),
   '/terms': page(['Website Terms | Airzone Group', 'Read the terms for using the Airzone Group website. Service arrangements, availability, charges and shipment requirements are confirmed separately.'], ['شروط استخدام الموقع | مجموعة إيرزون', 'اطّلع على شروط استخدام موقع مجموعة إيرزون. تُؤكَّد ترتيبات الخدمات والتوافر والتكاليف ومتطلبات الشحن بشكل منفصل.']),
 };
@@ -89,6 +89,11 @@ for (const [path, en, ar] of [
   ['/sign-up', 'Create an Account', 'إنشاء حساب'],
 ]) pages[path] = page([`${en} | Airzone Group`, `${en}. Contact the relevant Airzone business for assistance.`], [`${ar} | مجموعة إيرزون`, `${ar}. تواصل مع قسم إيرزون المعني للحصول على المساعدة.`], false);
 
+// English utility pages: descriptions written for each page (they stay out of search).
+pages['/callback'].en[1] = 'Ask an Airzone team to call you: leave your number, choose logistics, customs or travel, and suggest a time in Riyadh time.';
+pages['/reviews'].en[1] = 'Tell Airzone about a completed shipment or trip and what we should improve.';
+pages['/insights'].en = ['Logistics Guides for Saudi Arabia | Airzone Group', 'Practical guides to customs clearance, documents, air and sea freight, GCC road transport and storage for businesses in Saudi Arabia.'];
+
 // Conversion and tracking pages that should appear in search alongside the service pages.
 pages['/logistics/request-quote'] = page(
   ['Request a Logistics Quote | Airzone Logistics', 'Request a quote for road transport, warehousing, customs clearance or air and sea freight in Saudi Arabia and the GCC. Share your route, cargo and dates.'],
@@ -99,8 +104,8 @@ pages['/logistics/request-quote'] = page(
  * changes; legal pages and forms carry no date.
  */
 const contentUpdated: Record<string, string> = {
-  '/': '2026-10-19', '/logistics': '2026-10-20', '/travel': '2026-10-19', '/about': '2026-10-20',
-  '/contact': '2026-10-13', '/locations': '2026-10-13', '/destinations': '2026-10-13', '/travel/corporate-travel': '2026-10-13',
+  '/': '2026-12-22', '/logistics': '2026-10-20', '/travel': '2026-10-19', '/about': '2026-12-22',
+  '/contact': '2026-12-22', '/locations': '2026-12-22', '/destinations': '2026-10-13', '/travel/corporate-travel': '2026-10-13',
   ...Object.fromEntries(Object.keys(travel).map(slug => [`/travel/${slug}`, '2026-10-13'])),
 };
 pages['/track'] = page(

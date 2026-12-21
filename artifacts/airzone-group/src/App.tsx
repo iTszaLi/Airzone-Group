@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Fragment, Suspense, useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Router, useLocation } from 'wouter';
 import { LazyMotion, MotionConfig } from 'motion/react';
@@ -22,6 +22,7 @@ import { Layout } from './components/layout/Layout';
 import { PageHero, SectionHead } from './components/ui-kit/Primitives';
 import { SmoothScroll } from './motion/SmoothScroll';
 import { useSiteSettings } from './components/ReviewInvitation';
+import { privacyEn, termsEn, type LegalSection } from './config/legal-content';
 import { HomePage } from './pages/HomePage';
 
 // Every page except the homepage loads on demand (route-level code splitting). See lazy-page.tsx.
@@ -136,15 +137,39 @@ function Reviews() {
     <section className="az-section-tight"><div className="az-container az-prose">
       {url
         ? <a href={url} className="az-btn az-btn-navy" target="_blank" rel="noreferrer" onClick={() => trackEvent('google_review_click')}>{t(locale, 'common.review')}<Star size={16} aria-hidden="true" /><span className="sr-only">{ar ? ' (يفتح في نافذة جديدة)' : ' (opens in a new tab)'}</span></a>
+        : !ar ? <>
+          <p className="az-lead">Send your feedback through the contact form and choose “Something else”. Include your shipment reference or travel dates so we can find the job.</p>
+          <p>We do not publish customer reviews on this website yet. When we do, they will be genuine and shown with the customer’s permission.</p>
+        </>
         : <p className="az-muted">{settings.isLoading ? (ar ? 'جارٍ تحميل الرابط…' : 'Loading review link…') : t(locale, 'common.reviewNotSet')}</p>}
       <div className="az-inline-actions"><Link href="/contact" className="az-text-link">{t(locale, 'common.contact')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link></div>
     </div></section>
   </Layout>;
 }
 
+/** Until articles are published, English visitors get the practical guides that already exist on the site. */
+const guides: [href: string, label: string, title: string, text: string][] = [
+  ['/logistics/customs-clearance', 'Customs clearance', 'Customs clearance, step by step', 'Who lodges the declaration, which documents are needed and what the authorities decide.'],
+  ['/logistics/customs-documentation', 'Customs documents', 'Import and export documents', 'What SABER, SFDA, SASO and other bodies cover, and when they apply.'],
+  ['/logistics/air-freight', 'Air freight', 'Planning an air shipment', 'Documents, cargo details and what affects space and timing.'],
+  ['/logistics/sea-freight', 'Sea freight', 'Planning a sea shipment', 'Full and shared containers, documents and delivery from the port.'],
+  ['/logistics/gcc-transportation', 'GCC transportation', 'Road freight across the GCC', 'Countries served by road and what has to be confirmed for each route.'],
+  ['/logistics/warehousing', 'Warehousing', 'Choosing storage', 'Storage types and the details a warehouse needs before it can quote.'],
+];
+
 function Insights() {
   const { locale } = useLocale();
   const ar = locale === 'ar';
+  if (!ar) return <Layout>
+    <PageHero compact eyebrow="Airzone Logistics" title="Logistics guides for businesses in Saudi Arabia" intro="Practical starting points for importing, exporting, moving and storing cargo."
+      crumbs={[{ href: '/', label: 'Home' }, { label: 'Logistics guides' }]} />
+    <section className="az-section-tight" aria-label="Guides"><div className="az-container">
+      <ul className="pk-cards cols-3">{guides.map(([href, label, title, text]) => <li key={href} className="pk-card"><div className="pk-card-body">
+        <h2 className="az-guide-title">{title}</h2><p>{text}</p>
+        <div className="pk-links"><Link href={href} className="az-text-link">{label}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link></div>
+      </div></li>)}</ul>
+    </div></section>
+  </Layout>;
   return <Layout closingCta={false}>
     <PageHero compact eyebrow={ar ? 'مجموعة إيرزون' : 'Airzone Group'} title={t(locale, 'nav.insights')} intro={ar ? 'لم يتم نشر مقالات بعد.' : 'No articles have been published yet.'}
       crumbs={[{ href: '/', label: ar ? 'الرئيسية' : 'Home' }, { label: t(locale, 'nav.insights') }]}>
@@ -182,21 +207,14 @@ function Privacy() {
     'تقيس التحليلات المشاهدات والنقرات وبدء النماذج والاستفسارات المرسلة بنجاح، دون إرسال أسماء أو عناوين بريد أو أرقام هواتف أو رسائل أو مستندات أو مراجع الطلبات. لا تُرسل معلمات روابط الصفحات إلى التحليلات، ولا نتتبع صفحات الحساب والإدارة.',
     'تُحفظ تفضيلات التحليلات محلياً في متصفحك. عند السماح قد يستخدم Google Analytics ملفات تعريف ارتباط للتحليلات. يؤدي رفض التحليلات لاحقاً إلى إيقاف إرسال الأحداث ومحاولة حذف ملفات تعريف الارتباط التي أنشأها الموقع للتحليلات.',
     'تعمل الإعدادات اللازمة لتقديم الخدمة بشكل منفصل عن التحليلات. للاستفسارات المتعلقة بالخصوصية استخدم نموذج التواصل واختر استفساراً عاماً. يلزم مراجعة هذه المعلومات قبل نشر الموقع.'
-  ] : [
-    'Information submitted in logistics, travel, contact and callback forms is used to understand and respond to your request. Please provide only information relevant to the enquiry.',
-    'Analytics is optional. When a real Google Analytics 4 property is configured, its script loads only after you allow analytics. You can reject analytics or change your choice using the privacy choices button below.',
-    'Analytics measures page views, contact clicks, form starts and successfully received enquiries. It does not receive names, email addresses, telephone numbers, messages, documents or enquiry references. URL query parameters are not sent in our analytics events, and account and administration pages are excluded.',
-    'Your analytics preference is stored locally in this browser. If allowed, Google Analytics may use analytics cookies. Rejecting later stops event sending and attempts to remove the first-party analytics cookies created for this site.',
-    'Settings necessary to provide the requested service operate separately from optional analytics. For privacy questions, use the contact form and select General Enquiry. This notice needs business/legal review before publishing.'
-  ]}><PrivacyChoicesButton locale={locale}/></Legal>;
+  ] : []} sections={locale === 'ar' ? undefined : privacyEn}><PrivacyChoicesButton locale={locale}/></Legal>;
 }
 function Terms() {
   const { locale } = useLocale();
-  const en = ['This website provides general information about Airzone Group and its logistics and travel & tourism services. Content is provided for informational purposes and does not constitute a service offer or commitment.','Service availability, applicable requirements and arrangements depend on the specific request and circumstances. Any service engagement is subject to confirmation and applicable terms.','You agree to use this website lawfully and not to interfere with its operation or attempt to access restricted areas without authorization.','Airzone Group may update this website and these terms from time to time.'];
   const ar = ['يقدم هذا الموقع معلومات عامة عن مجموعة إيرزون وخدماتها في الخدمات اللوجستية والسفر والسياحة. المحتوى مقدم لأغراض إعلامية ولا يُعد عرضاً للخدمة أو التزاماً بها.','يعتمد توفر الخدمات والمتطلبات والترتيبات المنطبقة على الطلب المحدد وظروفه. وأي ارتباط بخدمة يخضع للتأكيد وللشروط المعمول بها.','توافق على استخدام هذا الموقع بصورة مشروعة، وعدم التدخل في تشغيله أو محاولة الوصول إلى المناطق المقيدة دون تصريح.','قد تقوم مجموعة إيرزون بتحديث هذا الموقع وهذه الشروط من حين لآخر.'];
-  return locale === 'ar' ? <Legal title="شروط الاستخدام" label="الشروط" paragraphs={ar}/> : <Legal title="Terms of use" label="Terms" paragraphs={en}/>;
+  return locale === 'ar' ? <Legal title="شروط الاستخدام" label="الشروط" paragraphs={ar}/> : <Legal title="Terms of use" label="Terms" paragraphs={[]} sections={termsEn}/>;
 }
-function Legal({ title, label, paragraphs, children }: { title: string; label: string; paragraphs: string[]; children?: React.ReactNode }) {
+function Legal({ title, label, paragraphs, sections, children }: { title: string; label: string; paragraphs: string[]; sections?: LegalSection[]; children?: React.ReactNode }) {
   const { locale } = useLocale();
   const ar = locale === 'ar';
   return <Layout closingCta={false}>
@@ -204,6 +222,7 @@ function Legal({ title, label, paragraphs, children }: { title: string; label: s
       crumbs={[{ href: '/', label: ar ? 'الرئيسية' : 'Home' }, { label: title }]} />
     <section className="az-section-tight"><div className="az-container az-prose">
       {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+      {sections?.map(s => <Fragment key={s.title}><h2>{s.title}</h2>{s.body.map(p => <p key={p}>{p}</p>)}</Fragment>)}
       {children}
       <div className="az-inline-actions"><Link href="/contact" className="az-text-link">{ar ? 'تواصل مع مجموعة إيرزون' : 'Contact Airzone Group'}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link></div>
     </div></section>

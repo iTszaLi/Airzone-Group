@@ -12,11 +12,11 @@ export const leadership: {
 } = {
   name: null,
   approvedPortrait: null,
-  attribution: { en: 'Airzone Group Leadership', ar: 'قيادة مجموعة إيرزون' },
-  eyebrow: { en: 'A MESSAGE FROM OUR LEADERSHIP', ar: 'رسالة من قيادتنا' },
-  headline: { en: 'Built on trust. Focused on what comes next.', ar: 'نبني على الثقة. ونتطلع إلى ما هو آتٍ.' },
+  attribution: { en: '', ar: 'قيادة مجموعة إيرزون' },
+  eyebrow: { en: 'OUR COMMITMENT', ar: 'رسالة من قيادتنا' },
+  headline: { en: 'Clear communication and realistic commitments.', ar: 'نبني على الثقة. ونتطلع إلى ما هو آتٍ.' },
   message: {
-    en: "At Airzone Group, our aim is to make business cargo movements and important journeys easier to plan and manage. Through Airzone Logistics Services Est and Airzone Travel & Tourism, we focus on understanding each customer's requirement, coordinating customs, transport, storage and travel details carefully, and building relationships founded on clear communication and realistic commitments.",
+    en: "Our aim is to make business cargo movements and important journeys easier to plan and manage. Through Airzone Logistics Services Est and Airzone Travel & Tourism, we focus on understanding each customer's requirement, coordinating customs, transport, storage and travel details carefully, and building relationships founded on clear communication and realistic commitments.",
     ar: 'في مجموعة إيرزون، نهدف إلى جعل حركة البضائع التجارية والرحلات المهمة أيسر في التخطيط والإدارة. ومن خلال مؤسسة إيرزون للخدمات اللوجستية وإيرزون للسفر والسياحة، نحرص على فهم احتياج كل عميل، وتنسيق تفاصيل الجمارك والنقل والتخزين والسفر بعناية، وبناء علاقات قائمة على التواصل الواضح والالتزامات الواقعية.',
   },
 };

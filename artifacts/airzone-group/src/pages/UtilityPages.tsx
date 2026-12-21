@@ -19,7 +19,7 @@ const useT = () => {
 
 /** Shipment lookup against records entered by Airzone administrators (not live carrier data). */
 export function TrackPage() {
-  const { locale, T } = useT();
+  const { ar, locale, T } = useT();
   const inputId = useId();
   const [number, setNumber] = useState('');
   const [submitted, setSubmitted] = useState('');
@@ -30,6 +30,8 @@ export function TrackPage() {
   }, []);
   const query = useGetShipmentTracking(submitted, { query: { enabled: !!submitted, queryKey: getGetShipmentTrackingQueryKey(submitted), retry: false } });
   const shipment = query.data;
+  // Only a 404 means the number is unknown; any other failure is ours. (Arabic wording follows with the Arabic pages.)
+  const notFound = (query.error as { status?: number } | null)?.status === 404;
   const onSubmit = (e: FormEvent) => { e.preventDefault(); setSubmitted(number.trim()); };
   const logistics = businessContacts.logistics;
 
@@ -69,8 +71,13 @@ export function TrackPage() {
           {query.isFetching && <div className="az-track-skeleton" aria-label={T('Loading', 'جارٍ التحميل')}><i /><i /><i /><i /></div>}
           {query.isError && !query.isFetching && <div className="az-track-state is-error" role="alert">
             <CircleHelp size={30} aria-hidden="true" />
+            {notFound || ar ? <>
             <h2>{T('We could not find that number', 'لم نعثر على هذا الرقم')}</h2>
             <p className="az-muted">{T('Check the number on your confirmation and try again. If it still does not appear, our logistics team can help.', 'تحقق من الرقم في التأكيد وحاول مرة أخرى. إذا لم يظهر، يمكن لفريق الخدمات اللوجستية مساعدتك.')}</p>
+            </> : <>
+              <h2>Tracking is unavailable right now</h2>
+              <p className="az-muted">This is a problem on our side and does not mean your number is wrong. Please try again later, or send the number to our logistics team.</p>
+            </>}
             <Link href="/contact" className="az-text-link">{T('Contact the logistics team', 'تواصل مع فريق الخدمات اللوجستية')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
           </div>}
           {shipment && !query.isFetching && <div className="az-shipment">
@@ -103,7 +110,7 @@ export function TrackPage() {
       <div className="az-container az-track-help-inner">
         <div>
           <h2>{T('Need help with a shipment?', 'هل تحتاج إلى مساعدة بشأن شحنة؟')}</h2>
-          <p className="az-muted">{T('Our logistics team can answer questions about a booking, documents or delivery.', 'يمكن لفريق الخدمات اللوجستية الإجابة عن أسئلتك حول الحجز أو المستندات أو التسليم.')}</p>
+          <p className="az-muted">{T('Have your tracking number, the company name on the booking and the route ready. If the number is not recognised, send it to the logistics team and they will check the record.', 'يمكن لفريق الخدمات اللوجستية الإجابة عن أسئلتك حول الحجز أو المستندات أو التسليم.')}</p>
         </div>
         <ul className="az-contact-list">
           <li><Mail size={18} aria-hidden="true" /><span><b>{T('Email', 'البريد الإلكتروني')}</b>{logistics.emails.map(e => <a key={e} href={`mailto:${e}`} dir="ltr">{e}</a>)}</span></li>
@@ -149,9 +156,9 @@ export function CallbackPage() {
   });
 
   return <Layout closingCta={false}>
-    <PageHero compact photo="airportHall" eyebrow={T('Callback', 'معاودة الاتصال')}
+    <PageHero compact photo={ar ? 'airportHall' : 'semiOpenRoad'} eyebrow={T('Callback', 'معاودة الاتصال')}
       title={T('Request a callback', 'اطلب معاودة الاتصال')}
-      intro={T('Share your number, the team you need and a time that suits you. The relevant team will call you back.', 'شارك رقمك والفريق الذي تحتاجه والوقت المناسب لك، وسيعاود الفريق المعني الاتصال بك.')}
+      intro={T('Leave your number, the team you need and a time that suits you, and that team will call you back.', 'شارك رقمك والفريق الذي تحتاجه والوقت المناسب لك، وسيعاود الفريق المعني الاتصال بك.')}
       crumbs={[{ href: '/', label: T('Home', 'الرئيسية') }, { label: T('Request a callback', 'اطلب معاودة الاتصال') }]} />
     <section className="az-section-tight">
       <div className="az-container az-contact-grid">
@@ -159,7 +166,7 @@ export function CallbackPage() {
           <h2>{T('How callbacks work', 'كيف تتم معاودة الاتصال')}</h2>
           <ul className="az-contact-list">
             <li><PhoneCall size={18} aria-hidden="true" /><span><b>{T('Routed to the right team', 'يُوجَّه إلى الفريق المناسب')}</b>{T('Logistics, customs and travel requests each go to their own team.', 'يُحال كل طلب لوجستي أو جمركي أو سياحي إلى فريقه المختص.')}</span></li>
-            <li><Clock size={18} aria-hidden="true" /><span><b>{T('Your preferred time', 'الوقت المناسب لك')}</b>{T('We aim to call at the time you choose; it is not a confirmed appointment.', 'نسعى للاتصال في الوقت الذي تختاره، ولا يُعد ذلك موعداً مؤكداً.')}</span></li>
+            <li><Clock size={18} aria-hidden="true" /><span><b>{T('Your preferred time', 'الوقت المناسب لك')}</b>{T('Give a day and time in Riyadh time (UTC+3). We aim to call then, but it is a preference, not a confirmed appointment.', 'نسعى للاتصال في الوقت الذي تختاره، ولا يُعد ذلك موعداً مؤكداً.')}</span></li>
             <li><FileText size={18} aria-hidden="true" /><span><b>{T('Have shipment details?', 'لديك تفاصيل الشحنة؟')}</b><Link href="/logistics/request-quote">{T('Use the detailed quote form', 'استخدم نموذج عرض السعر المفصّل')}</Link></span></li>
           </ul>
         </div>
@@ -180,7 +187,7 @@ export function CallbackPage() {
                     options={departments.map(d => ({ value: d.value, label: ar ? d.ar : d.en }))} />
                   <Field label={T('Urgency', 'الأولوية')} name="urgency" required defaultValue="Normal" error={errors.urgency}
                     options={[{ value: 'Normal', label: T('Normal', 'عادية') }, { value: 'Urgent', label: T('Urgent', 'عاجلة') }]} />
-                  <Field label={T('Preferred time', 'الوقت المناسب للاتصال')} name="preferredTime" required minLength={2} maxLength={120} wide
+                  <Field label={T('Preferred time (Riyadh time, UTC+3)', 'الوقت المناسب للاتصال')} name="preferredTime" required minLength={2} maxLength={120} wide
                     placeholder={T('e.g. Sunday morning, 9–11 am', 'مثال: صباح الأحد، 9–11 صباحاً')} error={errors.preferredTime} />
                 </div>
                 <Field label={T('Message', 'الرسالة')} name="message" rows={4} maxLength={2000} wide error={errors.message} />

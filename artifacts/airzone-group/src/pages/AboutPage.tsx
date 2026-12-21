@@ -245,7 +245,8 @@ export function AboutPage() {
             {p.flag && <span className="lg-pill-flag">{T(p.flag)}</span>}
             <h3>{T(p.title)}</h3>
             <p>{T(p.text)}</p>
-            <ul className="pk-points">{p.points.map(x => <li key={x[0]}><Check size={15} aria-hidden="true" />{T(x)}</li>)}</ul>
+            {/* The full lists live on the service pages; English shows the summary and the links to them. */}
+            {ar && <ul className="pk-points">{p.points.map(x => <li key={x[0]}><Check size={15} aria-hidden="true" />{T(x)}</li>)}</ul>}
             <p className="ab-pillar-note">{T(p.note)}</p>
             <div className="ab-pillar-links">{p.links.map(([href, label]) => <Link key={href} href={href} className="az-text-link">{T(label)}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>)}</div>
           </li>)}
@@ -357,8 +358,11 @@ export function AboutPage() {
       <div className="az-container az-statement-inner" data-reveal>
         <Eyebrow>{lead.eyebrow[locale]}</Eyebrow>
         <h2 id="ab-statement">{lead.headline[locale]}</h2>
-        <blockquote><p>{lead.message[locale]}</p></blockquote>
-        <p className="az-statement-by">{lead.name ? `${lead.name}, ` : ''}{lead.attribution[locale]}</p>
+        {/* Presented as a quotation only when someone is named as its author. */}
+        {lead.name || lead.attribution[locale]
+          ? <><blockquote><p>{lead.message[locale]}</p></blockquote>
+            <p className="az-statement-by">{lead.name ? `${lead.name}, ` : ''}{lead.attribution[locale]}</p></>
+          : <p className="az-lead">{lead.message[locale]}</p>}
       </div>
     </section>
 
@@ -369,7 +373,7 @@ export function AboutPage() {
           <h2 id="ab-cta">{t('Looking for a logistics partner in Saudi Arabia or the GCC?', 'هل تبحث عن شريك لوجستي في المملكة أو دول الخليج؟')}</h2>
           <p>{t('Tell us about your cargo, origin, destination, required service and target date. Our team can review your requirements and confirm the available service scope and quotation.', 'أخبرنا عن بضاعتك ومنشئها ووجهتها والخدمة المطلوبة والموعد المستهدف، وسيراجع فريقنا متطلباتك ويؤكد نطاق الخدمة المتاح وعرض السعر.')}</p>
           <div className="pk-ctas">
-            <Link href="/logistics/request-quote" className="az-btn az-btn-primary az-btn-lg"><FileText size={17} aria-hidden="true" />{t('Request a quote', 'اطلب عرض سعر')}</Link>
+            <Link href="/logistics/request-quote" className="az-btn az-btn-primary az-btn-lg"><FileText size={17} aria-hidden="true" />{t('Request a logistics quote', 'اطلب عرض سعر')}</Link>
             <Link href="/contact" className="az-btn az-btn-outline-light az-btn-lg">{t('Contact the logistics team', 'تواصل مع فريق الخدمات اللوجستية')}</Link>
           </div>
           <p className="ab-cta-email"><Mail size={16} aria-hidden="true" />{t('Logistics email', 'البريد الإلكتروني للخدمات اللوجستية')}: {emails.map((e, i) => <span key={e}>{i > 0 && ' · '}<a href={`mailto:${e}`} dir="ltr">{e}</a></span>)}</p>

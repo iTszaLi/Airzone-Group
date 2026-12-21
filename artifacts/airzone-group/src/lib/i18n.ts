@@ -91,8 +91,8 @@ const copy: Record<Locale, Record<string, string>> = {
     "admin.noAccess": "This account does not have Airzone administrator access.",
     "portal.title": "Your Airzone enquiries",
     "portal.signIn": "Sign in to view enquiries sent from your verified email address.",
-    "reviews.title": "Your experience matters",
-    "reviews.body": "Your feedback helps us improve our services and helps future customers make informed decisions.",
+    "reviews.title": "Share your feedback",
+    "reviews.body": "Used Airzone for a shipment or a trip? Tell us what went well and what we should improve.",
   },
   ar: {
     "nav.home": "الرئيسية",

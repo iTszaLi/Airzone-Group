@@ -29,7 +29,7 @@ export function LocationsPage() {
       <div className="az-container">
         <SectionHead eyebrow={T('Temperature-controlled warehousing', 'التخزين المتحكم بحرارته')} id="loc-wh"
           title={T('Warehouse locations in Saudi Arabia', 'مواقع المستودعات في المملكة العربية السعودية')}
-          text={T('Each location supports temperature-controlled storage with 24/7 operations. Available temperature ranges, space and handling services vary by site and are confirmed for your requirement. Facility addresses are not published on this website.', 'يدعم كل موقع التخزين المتحكم بحرارته مع عمليات على مدار الساعة. تختلف نطاقات الحرارة والمساحة وخدمات المناولة بحسب الموقع وتُؤكَّد وفق متطلباتك. لا تُنشر عناوين المرافق على هذا الموقع.')} />
+          text={T('Each location supports temperature-controlled storage with 24/7 operations. Temperature ranges, space and handling services differ by site, so tell us the product, quantity, storage period and temperature you need and we confirm what is available in writing. For security, facility addresses are shared with customers once arrangements are agreed.', 'يدعم كل موقع التخزين المتحكم بحرارته مع عمليات على مدار الساعة. تختلف نطاقات الحرارة والمساحة وخدمات المناولة بحسب الموقع وتُؤكَّد وفق متطلباتك. لا تُنشر عناوين المرافق على هذا الموقع.')} />
         <div className="az-location-grid" data-stagger>
           {warehouseCities.map(city => <SpotCard key={city.id} className="az-location-card">
             <header><span className="az-city-icon"><Warehouse size={22} aria-hidden="true" /></span><div><h3>{T(`Warehousing in ${city.en}`, `التخزين في ${city.ar}`)}</h3><p>{city.region[locale]}</p></div></header>
@@ -39,6 +39,7 @@ export function LocationsPage() {
               <li><Check size={16} aria-hidden="true" />{T('Inventory handling and dispatch coordination', 'مناولة المخزون وتنسيق الإرسال')}</li>
               <li><Truck size={16} aria-hidden="true" />{T('Connected to road transportation', 'مرتبط بالنقل البري')}</li>
             </ul>
+            {locale === 'en' && <Link href={`/logistics/warehousing-${city.id}`} className="az-text-link">{`Storage in ${city.en}`}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>}
           </SpotCard>)}
         </div>
       </div>
@@ -47,7 +48,7 @@ export function LocationsPage() {
     <section className="az-section az-coverage" aria-labelledby="loc-cov">
       <div className="az-container az-coverage-grid">
         <div>
-          <SectionHead eyebrow={T('Transportation coverage', 'تغطية النقل')} id="loc-cov" title={T('Saudi Arabia and the GCC, clearly distinguished', 'المملكة ودول الخليج بتمييز واضح')} />
+          <SectionHead eyebrow={T('Transportation coverage', 'تغطية النقل')} id="loc-cov" title={T('Where we store cargo, and where we deliver it', 'المملكة ودول الخليج بتمييز واضح')} />
           <div className="az-coverage-cols">
             <div className="az-coverage-card"><h3><MapPin size={18} aria-hidden="true" />{T('Saudi Arabia', 'المملكة العربية السعودية')}</h3>
               <ul className="az-checks">
@@ -80,8 +81,8 @@ export function ContactPage() {
   const travel = businessContacts.travel;
   return <Layout closingCta={false}>
     <PageHero compact photo="boxTruck" eyebrow={T('Contact Airzone Group', 'تواصل مع مجموعة إيرزون')}
-      title={T('Talk to our logistics team', 'تحدث إلى فريق الخدمات اللوجستية')}
-      intro={T('Tell us what you need to move, store or deliver. Messages are routed to the right team.', 'أخبرنا بما تحتاج إلى نقله أو تخزينه أو توصيله، وسنوجه رسالتك إلى الفريق المناسب.')}
+      title={T('Contact Airzone Logistics in Saudi Arabia', 'تحدث إلى فريق الخدمات اللوجستية')}
+      intro={T('Ask about customs clearance, freight, transportation or warehousing. Choose a topic and your message goes to the right team.', 'أخبرنا بما تحتاج إلى نقله أو تخزينه أو توصيله، وسنوجه رسالتك إلى الفريق المناسب.')}
       crumbs={[{ href: '/', label: T('Home', 'الرئيسية') }, { label: T('Contact', 'اتصل بنا') }]} />
     <section className="az-section-tight">
       <div className="az-container az-contact-grid">
@@ -91,10 +92,10 @@ export function ContactPage() {
             <ul className="az-contact-list">
               <li><Mail size={18} aria-hidden="true" /><span><b>{T('Email', 'البريد الإلكتروني')}</b>{logistics.emails.map(e => <a key={e} href={`mailto:${e}`} dir="ltr">{e}</a>)}</span></li>
               {logistics.phone && <li><Phone size={18} aria-hidden="true" /><span><b>{T('Phone', 'الهاتف')}</b><a href={logistics.phone.href} dir="ltr">{logistics.phone.label}</a></span></li>}
-              <li><MapPin size={18} aria-hidden="true" /><span><b>{T('Location', 'الموقع')}</b>{T('Saudi Arabia', 'المملكة العربية السعودية')}</span></li>
+              <li><MapPin size={18} aria-hidden="true" /><span><b>{T('Where we work', 'الموقع')}</b>{T('Warehousing in Riyadh, Dammam, Jeddah and Jubail. Road transportation across Saudi Arabia and the GCC.', 'المملكة العربية السعودية')}</span></li>
             </ul>
             <div className="az-inline-actions">
-              <Link href="/logistics/request-quote" className="az-btn az-btn-primary az-btn-sm"><FileText size={16} aria-hidden="true" />{T('Request a quote', 'اطلب عرض سعر')}</Link>
+              <Link href="/logistics/request-quote" className="az-btn az-btn-primary az-btn-sm"><FileText size={16} aria-hidden="true" />{T('Request a logistics quote', 'اطلب عرض سعر')}</Link>
               <Link href="/callback" className="az-btn az-btn-outline az-btn-sm"><PhoneCall size={16} aria-hidden="true" />{T('Request a callback', 'اطلب معاودة الاتصال')}</Link>
               <Link href="/track" className="az-btn az-btn-outline az-btn-sm"><PackageSearch size={16} aria-hidden="true" />{T('Track a shipment', 'تتبع شحنة')}</Link>
             </div>

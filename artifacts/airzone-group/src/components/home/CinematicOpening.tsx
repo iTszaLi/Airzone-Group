@@ -19,8 +19,8 @@ const SETS = CINEMATIC_SETS;
 const C = {
   en: {
     scene: 'A commercial airliner flies over a tropical island through dense clouds.',
-    title: 'Travel and logistics, under one group.',
-    lead: 'Airzone Group is the parent company of two businesses in Saudi Arabia: Airzone Travel & Tourism, for holidays and business travel from Riyadh, and Airzone Logistics, for customs clearance support, road transportation and warehousing across Saudi Arabia and the GCC.',
+    title: 'Two businesses, one group.',
+    lead: 'Airzone Group is the parent company of two businesses in Saudi Arabia: Airzone Logistics, for customs clearance support, freight, road transportation and warehousing across Saudi Arabia and the GCC, and Airzone Travel & Tourism, for holidays and business travel from Riyadh.',
     services: 'services',
     whatsapp: 'WhatsApp', call: 'Call',
     newTab: '(opens in a new tab)',
@@ -186,6 +186,14 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
   }, [reduced, locale]);
 
   const logistics = photos.truckDesert;
+  // English shows the main business, logistics, first; Arabic keeps its reviewed order for now.
+  const travelCard = <DivisionCard id="travel" c={c} copy={c.travel}
+    media={<img className="az-div-img" src={cine('travel.webp')} width={1672} height={941} alt={c.travel.alt} loading="lazy" decoding="async" />}
+    whatsapp={whatsappLink(businessContacts.travel, locale)} phone={businessContacts.travel.phone} />;
+  const logisticsCard = <DivisionCard id="logistics" c={c} copy={c.logistics}
+    media={<img className="az-div-img" src={photoUrl(logistics, 1400)} srcSet={photoSrcSet(logistics)} sizes="(min-width: 901px) 50vw, 100vw"
+      width={logistics.width} height={logistics.height} alt={locale === 'ar' ? logistics.altAr ?? logistics.alt : logistics.alt} loading="lazy" decoding="async" />}
+    whatsapp={whatsappLink(businessContacts.logistics, locale)} phone={logisticsQuickCall} />;
   return <>
     <div className="az-cine" ref={wrap}>
       <div className="az-cine-stage">
@@ -219,13 +227,7 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
           <span className="az-div-branch is-logistics"><i /></span>
         </div>
         <div className="az-div-grid">
-          <DivisionCard id="travel" c={c} copy={c.travel}
-            media={<img className="az-div-img" src={cine('travel.webp')} width={1672} height={941} alt={c.travel.alt} loading="lazy" decoding="async" />}
-            whatsapp={whatsappLink(businessContacts.travel, locale)} phone={businessContacts.travel.phone} />
-          <DivisionCard id="logistics" c={c} copy={c.logistics}
-            media={<img className="az-div-img" src={photoUrl(logistics, 1400)} srcSet={photoSrcSet(logistics)} sizes="(min-width: 901px) 50vw, 100vw"
-              width={logistics.width} height={logistics.height} alt={locale === 'ar' ? logistics.altAr ?? logistics.alt : logistics.alt} loading="lazy" decoding="async" />}
-            whatsapp={whatsappLink(businessContacts.logistics, locale)} phone={logisticsQuickCall} />
+          {locale === 'ar' ? <>{travelCard}{logisticsCard}</> : <>{logisticsCard}{travelCard}</>}
         </div>
       </div>
     </section>

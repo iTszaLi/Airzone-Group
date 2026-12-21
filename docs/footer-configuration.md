@@ -20,7 +20,7 @@ configuration rather than duplicating the details.
 | Division | WhatsApp | Email |
 | --- | --- | --- |
 | Airzone Travel & Tourism | +966 54 345 7665 (`https://wa.me/966543457665`) | `Ticketing@airzonetravel.net` |
-| Airzone Logistics | +966 50 226 0256 (`https://wa.me/966502260256`) | `info@envodkingdom.net` |
+| Airzone Logistics | +966 50 226 0256 (`https://wa.me/966502260256`) | `info@airzonelogistics.net` |
 
 - Each division has its own pre-filled WhatsApp message in English and Arabic (`whatsappMessage`), built into links by `whatsappLink()`.
 - Two further logistics numbers serve different purposes (owner request, 13 Oct 2026). Keep them separate.
@@ -35,13 +35,13 @@ configuration rather than duplicating the details.
   - The footer lists both quote links.
 - Travel pages show a floating "Call Airzone Travel" button on the left (`tel:+966593567526`, from `businessContacts.travel.phone`), opposite the WhatsApp button.
 - Website forms store enquiries in the database, tagged by division, for the admin workspace.
-- Travel enquiries email `TRAVEL_QUOTE_EMAIL` (default `Ticketing@airzonetravel.net`, subject "New Travel Quotation Request — Airzone Travel & Tourism"). Logistics quotation requests email `LOGISTICS_QUOTE_EMAIL` (default `info@envodkingdom.net`, subject "New Logistics Quotation Request — Airzone Logistics"). Both send only once `RESEND_API_KEY` and `EMAIL_FROM` are set. Recipients live in `artifacts/api-server/src/lib/recipients.ts`.
+- Travel enquiries email `TRAVEL_QUOTE_EMAIL` (default `Ticketing@airzonetravel.net`, subject "New Travel Quotation Request — Airzone Travel & Tourism"). Logistics quotation requests email `LOGISTICS_QUOTE_EMAIL` (default `info@airzonelogistics.net`, subject "New Logistics Quotation Request — Airzone Logistics"). Both send only once `RESEND_API_KEY` and `EMAIL_FROM` are set. Recipients live in `artifacts/api-server/src/lib/recipients.ts`.
 - Contact and callback forms email the team for the department chosen:
   - Travel & Tourism and Corporate Travel go to the travel inbox.
   - Logistics and Customs Clearance go to the logistics inbox.
   - General Enquiry goes to `GENERAL_ENQUIRY_EMAIL` (default: the logistics inbox).
   - Subjects are "New Contact Enquiry — …" and "New Callback Request — …" ("Urgent Callback Request — …" when marked urgent).
-- Vehicle requests from the homepage fleet showroom (`POST /api/enquiries/fleet`) are also emailed to the logistics team once `RESEND_API_KEY` and `EMAIL_FROM` are set on the API server (see `.env.example`). The recipient is `FLEET_QUOTE_EMAIL`, or `info@envodkingdom.net` by default.
+- Vehicle requests from the homepage fleet showroom (`POST /api/enquiries/fleet`) are also emailed to the logistics team once `RESEND_API_KEY` and `EMAIL_FROM` are set on the API server (see `.env.example`). The recipient is `FLEET_QUOTE_EMAIL`, or `info@airzonelogistics.net` by default.
   - Each stored request records the outcome in `details.emailNotification`: `sent`, `not-configured` or `failed`.
   - The website says "received by our logistics team" only when the provider accepted the email; otherwise it says the request was recorded.
 - Every website form now uses the same email path (`artifacts/api-server/src/lib/mailer.ts`), and each stored enquiry records whether its email was sent.

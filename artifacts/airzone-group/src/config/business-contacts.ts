@@ -35,8 +35,8 @@ export const businessContacts: {
   logistics: {
     name: 'Airzone Logistics',
     country: 'Saudi Arabia',
-    // Official logistics recipient for every logistics email link (owner-confirmed, 13 Oct 2026).
-    emails: ['info@envodkingdom.net'],
+    // Official logistics recipient for every logistics email link (owner-confirmed, 22 Dec 2026).
+    emails: ['info@airzonelogistics.net'],
     phone: null,
     officeAddress: null,
     mapsUrl: null,

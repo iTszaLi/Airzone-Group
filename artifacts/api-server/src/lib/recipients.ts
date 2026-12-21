@@ -6,11 +6,11 @@ import { recipients } from "./mailer";
  * an environment variable (comma-separated); the defaults are the owner-confirmed inboxes.
  */
 export const recipientsFor = {
-  logistics: () => recipients(process.env.LOGISTICS_QUOTE_EMAIL, ["info@envodkingdom.net"]),
+  logistics: () => recipients(process.env.LOGISTICS_QUOTE_EMAIL, ["info@airzonelogistics.net"]),
   travel: () => recipients(process.env.TRAVEL_QUOTE_EMAIL, ["Ticketing@airzonetravel.net"]),
-  fleet: () => recipients(process.env.FLEET_QUOTE_EMAIL ?? process.env.LOGISTICS_QUOTE_EMAIL, ["info@envodkingdom.net"]),
+  fleet: () => recipients(process.env.FLEET_QUOTE_EMAIL ?? process.env.LOGISTICS_QUOTE_EMAIL, ["info@airzonelogistics.net"]),
   /** Contact and callback forms marked "General Enquiry" (group level). */
-  general: () => recipients(process.env.GENERAL_ENQUIRY_EMAIL ?? process.env.LOGISTICS_QUOTE_EMAIL, ["info@envodkingdom.net"]),
+  general: () => recipients(process.env.GENERAL_ENQUIRY_EMAIL ?? process.env.LOGISTICS_QUOTE_EMAIL, ["info@airzonelogistics.net"]),
 };
 
 export type Business = "logistics" | "travel" | "general";

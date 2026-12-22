@@ -448,7 +448,9 @@ html[dir='rtl'] .az-city:hover .az-city-go { transform: scaleX(-1) translate(2px
 .az-coverage-card .az-checks li { font-size: 14.5px; }
 .az-net { margin: 0; }
 .az-net-stage { position: relative; aspect-ratio: 2 / 1.15; border-radius: var(--az-radius-lg); overflow: hidden; background: radial-gradient(120% 90% at 50% 10%, #12345e 0%, #0b2545 45%, #061a33 100%); box-shadow: var(--az-shadow); }
-.az-net-svg { position: absolute; inset: 6% 4%; width: 92%; height: 88%; transition: opacity .6s; }
+/* The static map and its labels share one 2:1 box (the SVG viewBox), so labels sit on their markers at every width. */
+.az-net-svg, .az-net-labels { position: absolute; left: 4%; top: 50%; width: 92%; height: auto; aspect-ratio: 2 / 1; translate: 0 -50%; }
+.az-net-svg { transition: opacity .6s; }
 .az-net-live .az-net-svg { opacity: 0; }
 .az-net-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .az-net-grid circle { fill: #28507d; }
@@ -458,8 +460,8 @@ html[dir='rtl'] .az-city:hover .az-city-go { transform: scaleX(-1) translate(2px
 .az-net-node .az-net-halo { fill: rgba(58, 160, 255, .22); }
 .az-net-warehouse circle { fill: var(--az-green-300); }
 .az-net-warehouse .az-net-halo { fill: rgba(124, 197, 86, .25); }
-.az-net-labels { position: absolute; inset: 6% 4%; pointer-events: none; }
-.az-net-live .az-net-labels { inset: 0; }
+.az-net-labels { pointer-events: none; }
+.az-net-live .az-net-labels { inset: 0; width: auto; aspect-ratio: auto; translate: none; }
 .az-net-label { position: absolute; left: 0; top: 0; translate: -50% -175%; padding: 3px 7px; border-radius: 6px; background: rgba(6, 26, 51, .78); color: #fff; font: 650 11.5px/1.2 var(--az-body); white-space: nowrap; border: 1px solid rgba(255, 255, 255, .12); }
 .az-net-label-warehouse { border-color: rgba(124, 197, 86, .5); }
 .az-net-at-bottom { translate: -50% 70%; }
@@ -588,6 +590,23 @@ html[dir='rtl'] .az-field select { background-position: left 14px center; }
 .az-location-card header p { margin: 4px 0 0; font-size: 14px; color: var(--az-muted); }
 .az-location-card .az-city-icon { background: var(--az-green-50); color: var(--az-green-700); }
 .az-location-card .az-checks svg { color: var(--az-blue-600); }
+/* Riyadh office (/locations/riyadh and the last section of /locations). The map box keeps one size
+   before and after the map loads, so loading it never shifts the layout. */
+.az-office-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.az-office-card address { font-style: normal; }
+.az-office-line { display: block; }
+.az-office-card .az-inline-actions { margin-top: 20px; }
+.az-office-map { position: relative; aspect-ratio: 4 / 3; border-radius: var(--az-radius-lg); overflow: hidden; border: 1px solid var(--az-line); background: var(--az-blue-50); }
+.az-office-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.az-office-map-preview { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; color: var(--az-blue-600);
+  background: radial-gradient(circle at 50% 42%, #fff 0, rgba(255, 255, 255, 0) 62%), repeating-linear-gradient(0deg, transparent 0 39px, rgba(13, 95, 196, .07) 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, rgba(13, 95, 196, .07) 39px 40px); }
+.az-office-map-preview p { display: grid; gap: 2px; margin: 0; color: var(--az-ink); }
+.az-office-map-preview p span { font-size: 14px; color: var(--az-muted); font-variant-numeric: tabular-nums; }
+.az-office-map-preview small { max-width: 34ch; font-size: 13px; line-height: 1.5; color: var(--az-muted); }
+.az-loc-office { background: var(--az-surface); }
+.az-loc-office-card { max-width: 640px; }
+.az-loc-office-card .az-inline-actions { margin-top: 18px; }
+@media (max-width: 980px) { .az-office-grid { grid-template-columns: 1fr; } }
 .az-link-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .az-link-tiles a { display: flex; align-items: center; gap: 12px; padding: 18px; border-radius: var(--az-radius); border: 1px solid var(--az-line); background: #fff; color: var(--az-ink); font-weight: 650; text-decoration: none; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s var(--az-ease); }
 .az-link-tiles a span { flex: 1; }
@@ -1065,6 +1084,11 @@ html[dir='rtl'] .tv-offer-meta { letter-spacing: 0; text-transform: none; font-s
 .tv-offer-cta { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--az-green-700); text-decoration: none; }
 .tv-offer-cta:hover { color: var(--az-green-800); text-decoration: underline; text-underline-offset: 4px; }
 .tv-note { margin: 28px 0 0; font-size: 13.5px; color: var(--az-muted); }
+/* Three cards (destination guides on /destinations): three columns on wide screens; narrower breakpoints follow .tv-offer-grid. */
+@media (min-width: 1101px) { .tv-offer-grid.is-three { grid-template-columns: repeat(3, 1fr); } }
+/* Ten country cards (popular countries on /destinations): five columns on wide screens, then the .tv-offer-grid steps. */
+@media (min-width: 1201px) { .tv-offer-grid.is-five { grid-template-columns: repeat(5, 1fr); } }
+.tv-offers.tv-countries { background: var(--az-surface); }
 
 .tv-services { background: var(--az-surface); }
 .tv-service-list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(40px, 6vw, 88px); }
@@ -2007,6 +2031,7 @@ html[dir='rtl'] .az-call.is-travel .az-call-label { transform: translateX(4px); 
 .az-qc-icon { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; }
 .az-qc-icon.is-travel { background: var(--az-blue-50); color: var(--az-blue-600); }
 .az-qc-icon.is-logistics { background: var(--az-green-50); color: var(--az-green-700); }
+.az-qc-thumb { flex: none; width: 64px; height: 48px; border-radius: 10px; object-fit: cover; background: var(--az-surface); }
 .az-qc-text { flex: 1; min-width: 0; display: grid; gap: 3px; }
 .az-qc-text b { font: 650 15px/1.3 var(--az-head); color: var(--az-ink); }
 .az-qc-text small { font-size: 12.5px; line-height: 1.45; color: var(--az-muted); }
@@ -2293,6 +2318,11 @@ html[dir='rtl'] .lg-faq-item h3 { line-height: 1.5; }
 
 /* Footer: when this page was last updated (same date as the page's dateModified). */
 .az-footer-updated { color: inherit; opacity: .85; }
+
+/* Guides (/logistics/guides/*, /travel/guides/*), added 4 Nov 2026: tables with several text columns, numbered steps and the byline. */
+.az-guide-table tbody td:last-child { width: auto; font-weight: inherit; color: var(--az-text); }
+.az-guide-steps p { margin: 0; color: var(--az-text); font-size: 15px; line-height: 1.6; }
+.az-guide-byline { margin: 0 0 14px; font-size: 14px; }
 
 /* Guides list (/insights) and headed legal text (/privacy, /terms). */
 .az-guide-title { margin: 0; font-size: 20px !important; line-height: 1.3 !important; }

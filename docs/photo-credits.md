@@ -48,11 +48,29 @@ credited in the footer's "Photography credits" disclosure.
 | maldives-island-villas | dronepicr | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Malediven_Atoll_Luftbild_(28800485916).jpg |
 | santorini-oia | LBM1948 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Santorini,_Oia_29.jpg |
 | dubai-skyline | Sergei Gussev | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Night_View_01.jpg |
-| paris-seine | Getfunky Paris | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg |
+| paris-seine (no longer shown; replaced by paris-eiffel-night on 4 Nov 2026) | Getfunky Paris | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg |
+| paris-eiffel-night (640/800/1084 px) | Supplied by the owner on 4 Nov 2026 | Owner confirmed on 4 Nov 2026 that Airzone owns the photo or has permission to use it | Owner-supplied file |
+| container-ship-green-sea (800/1400/1672 px; /logistics hero, first shot) | Supplied by the owner on 4 Nov 2026 | Owner confirmed on 4 Nov 2026 that Airzone owns the photo or has permission to use it | Owner-supplied file |
+| container-ship-green-sunset (800/1400/1672 px; /logistics sea freight card) | Supplied by the owner on 4 Nov 2026 | Owner confirmed on 4 Nov 2026 that Airzone owns the photo or has permission to use it | Owner-supplied file |
+| spain-seville-plaza (/destinations, Spain) | Carlos Delgado | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_(Sevilla)_-_01.jpg |
+| usa-statue-of-liberty (800/1400 px; /destinations, United States) | Elcobbola | Public domain | https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_7.jpg |
+| istanbul-blue-mosque (/destinations, Türkiye) | Benh LIEU SONG | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Blue_Mosque_Courtyard_Dusk_Wikimedia_Commons.jpg |
+| chichen-itza (/destinations, Mexico) | Daniel Schwen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg |
+| london-westminster (/destinations, United Kingdom) | Colin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg |
+| neuschwanstein (/destinations, Germany) | Thomas Wolf (www.foto-tw.de) | CC BY-SA 3.0 DE | https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_2013.jpg |
+| georgia-gergeti (/destinations/georgia, added 4 Nov 2026) | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Gergeti_Trinity_Church,_Mountain_pasture,_Georgia.jpg |
+| baku-old-city (/destinations/azerbaijan) | Diego Delso | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Baku,_Azerbaiy%C3%A1n,_2016-09-26,_DD_211.jpg |
+| thailand-phi-phi (/destinations/thailand) | Diego Delso | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Playa_Maya,_Ko_Phi_Phi,_Tailandia,_2013-08-19,_DD_13.JPG |
+| kuala-lumpur-petronas (/destinations/malaysia) | CEphoto, Uwe Aranas | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Petronas-Twin-Towers-01.jpg |
+| singapore-marina-bay (/destinations/singapore) | Basile Morin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Marina_Bays_Sands_Hotel_and_skyline_of_the_Central_Business_District_Singapore.jpg |
+| giza-pyramids (/destinations/egypt) | Ricardo Liberato | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg |
+| taj-mahal (/destinations/india) | Jakub Hałun | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0641_6555.jpg |
+| quote-airliner (192 px crop; "Request a quote" menu, Travel & Tourism option) | Adrian Pingstone | Public domain | https://commons.wikimedia.org/wiki/File:Ba_b767-300_g-bnwa_planform_arp.jpg |
 | bali-terraces | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg |
 | tokyo-night | David Kernan | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg |
 | cappadocia | Netha Hussain | CC0 | https://commons.wikimedia.org/wiki/File:Aerial_view_of_Cappadocia_from_hot_air_balloon_64.jpg |
-| abu-dhabi-mosque | PotatoWitch | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Mosque_Silhouette.jpg |
+| abu-dhabi-mosque (no longer shown; replaced by abu-dhabi-mosque-day on 4 Nov 2026) | PotatoWitch | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Mosque_Silhouette.jpg |
+| abu-dhabi-mosque-day (640/800/1200 px; Abu Dhabi offer card) | Francesco Bini | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Abu_dhabi,_Moschea_dello_Sceicco_Zayed,_loggiati,_pilastri,_intarsi_floreali_in_pietre_dure_01.jpg |
 | matterhorn | Michael Kuhn | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Matterhorn_and_Stellisee_in_Twilight.jpg |
 | positano | Bernard Gagnon | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Positano_(Italy)_03.jpg |
 | family-beach | U.S. Government | Public domain | https://commons.wikimedia.org/wiki/File:USVI_IMG_5166_-_Tropical_foliage_frames_a_serene_beach_and_turquoise_water_with_palm_trees_swaying_gently_in_the_breeze.jpg |
@@ -103,6 +121,7 @@ Supplied by the company on 13 Oct 2026; the originals are kept unedited in `atta
 | customs-clearance-cover (640/1024) | Customs clearance page cover, hub and homepage customs cards | `attached_assets/service-covers/customs-clearance-cover-original.webp` |
 | warehousing-cover (640/1024) | Warehousing page cover, hub and homepage warehousing cards | `attached_assets/service-covers/warehousing-cover-original.webp` |
 | transportation-cover (640/1024) | Transportation page cover, hub transportation card | `attached_assets/service-covers/transportation-cover-original.webp` |
+| quote-trailer-192 | "Request a quote" menu, Logistics option (192 x 144 crop of transportation-cover-1024 showing the Airzone Logistics trailer) | `attached_assets/service-covers/transportation-cover-original.webp` |
 | fleet/* (240/640/1024) | Homepage fleet showroom (nine vehicles) | `attached_assets/fleet/*-original.jpg`; studio background normalised by `artifacts/airzone-group/scripts/prepare-fleet-images.py` |
 
 - The 1024 px cover files are byte-identical to the originals. The 640 px versions are downscaled for phones.

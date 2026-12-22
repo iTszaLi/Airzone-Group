@@ -14,7 +14,7 @@ const u = '2026-10-11';
 
 export const coreLogisticsContent: Record<string, ServiceContent> = {
   '/logistics/gcc-transportation': {
-    updatedAt: u,
+    updatedAt: '2026-11-03',
     en: {
       title: 'GCC road transportation and cross-border freight',
       intro: 'Airzone Group arranges road transportation within Saudi Arabia and across the GCC: full truckloads, commercial cargo and regular distribution runs. Share your route and cargo, and the vehicle, schedule and border requirements are confirmed in your quotation.',
@@ -51,6 +51,8 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
       coverage: 'Domestic road transportation is available between cities in Saudi Arabia. GCC cross-border transportation (United Arab Emirates, Kuwait, Qatar, Bahrain and Oman) is arranged route by route and is subject to vehicle availability, border procedures and applicable regulations. Coverage for your specific route is confirmed in the quotation.',
       faqs: [
         { question: 'Do you transport cargo across GCC borders?', answer: 'Yes, cross-border road freight between Saudi Arabia and other GCC states can be arranged. Each route is confirmed individually, subject to vehicle availability, border procedures and the documents required for the goods.' },
+        { question: 'Which border crossings are used for road freight from Saudi Arabia to other GCC countries?', answer: 'The main land crossings are Al Batha to Ghuwaifat for the United Arab Emirates, Salwa to Abu Samra for Qatar, the King Fahd Causeway for Bahrain, Al Khafji to Al Nuwaiseeb or Al Raqai to Al Abdali for Kuwait, and the Empty Quarter (Rub al Khali) road, opened in 2021, for Oman. The crossing for your shipment is confirmed when the route is planned.' },
+        { question: 'What documents are needed to truck goods from Saudi Arabia to another GCC country?', answer: 'Usually a commercial invoice, a packing list and, where required, a certificate of origin, together with the export and import customs declarations filed by licensed brokers on each side. Some goods also need permits or conformity certificates. Requirements depend on the goods and the countries involved, and the team confirms what applies before dispatch.' },
         { question: 'Which vehicles are available?', answer: 'Heavy-duty trucks with box, flatbed, curtain-side and other commercial trailers, matched to the cargo. For smaller local loads, Dayana provides 5-metre and 7-metre trucks and vans.' },
         { question: 'Are all vehicles owned by Airzone Group?', answer: 'Vehicles are allocated according to the shipment and may include partner-operated equipment. The vehicle type and arrangement for your movement are confirmed in the quotation.' },
         { question: 'Can you guarantee a transit time?', answer: 'No. Transit times depend on the route, loading, border procedures and road conditions. A planned schedule is agreed with you and updates are shared if anything changes.' },
@@ -94,6 +96,8 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
       coverage: 'يتوفر النقل البري المحلي بين مدن المملكة العربية السعودية. أما النقل العابر للحدود إلى دول الخليج (الإمارات والكويت وقطر والبحرين وعُمان) فيُرتَّب لكل مسار على حدة، ويخضع لتوفر المركبات وإجراءات الحدود والأنظمة المعمول بها. تُؤكَّد التغطية لمسارك ضمن عرض السعر.',
       faqs: [
         { question: 'هل تنقلون البضائع عبر حدود دول الخليج؟', answer: 'نعم، يمكن ترتيب الشحن البري بين المملكة ودول الخليج الأخرى. يُؤكَّد كل مسار على حدة وفق توفر المركبات وإجراءات الحدود والمستندات المطلوبة للبضاعة.' },
+        { question: 'ما المنافذ الحدودية المستخدمة للشحن البري من المملكة إلى دول الخليج؟', answer: 'أبرز المنافذ البرية: منفذ البطحاء مع منفذ الغويفات للإمارات، ومنفذ سلوى مع منفذ أبو سمرة لقطر، وجسر الملك فهد للبحرين، ومنفذ الخفجي مع النويصيب أو منفذ الرقعي مع العبدلي للكويت، وطريق الربع الخالي الذي افتُتح عام 2021 لعُمان. ويُؤكَّد المنفذ المناسب لشحنتك عند تخطيط المسار.' },
+        { question: 'ما المستندات المطلوبة لنقل البضائع براً من المملكة إلى دولة خليجية أخرى؟', answer: 'عادةً الفاتورة التجارية وقائمة التعبئة وشهادة المنشأ عند الحاجة، مع البيانات الجمركية للتصدير والاستيراد التي يقدمها المخلصون المرخصون في كل جانب. وقد تحتاج بعض البضائع إلى تصاريح أو شهادات مطابقة. تعتمد المتطلبات على البضاعة والدول المعنية، ويؤكد الفريق ما ينطبق قبل الانطلاق.' },
         { question: 'ما المركبات المتاحة؟', answer: 'شاحنات ثقيلة مع مقطورات مغلقة ومسطحة وجانبية الستائر ومقطورات تجارية أخرى بحسب البضاعة. وللحمولات المحلية الأصغر توفر Dayana شاحنات بطول 5 و7 أمتار وعربات فان.' },
         { question: 'هل جميع المركبات مملوكة لمجموعة إيرزون؟', answer: 'تُخصَّص المركبات وفق الشحنة، وقد تشمل معدات يشغّلها شركاء. يُؤكَّد نوع المركبة وترتيب النقل لرحلتك ضمن عرض السعر.' },
         { question: 'هل تضمنون مدة العبور؟', answer: 'لا. تعتمد مدة العبور على المسار والتحميل وإجراءات الحدود وظروف الطريق. نتفق معك على جدول مخطط ونبلغك بأي تغيير.' },
@@ -104,13 +108,14 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
   },
 
   '/logistics/heavy-transport': {
-    updatedAt: u,
+    updatedAt: '2026-11-04',
     en: {
       title: 'Heavy transport and trailer solutions',
-      intro: 'For cargo that needs more than a standard box trailer, Airzone Group arranges heavy-duty trucks with flatbed, curtain-side and other commercial trailers, including heavy and oversized loads where the route, permits and equipment allow.',
+      intro: 'For cargo that needs more than a standard box trailer, Airzone Group arranges heavy-duty trucks with flatbed, low-bed, curtain-side and other commercial trailers, including heavy and oversized loads where the route, permits and equipment allow.',
       includes: [
         'Heavy-duty trucks for full and heavy loads',
         'Flatbed trailers for machinery, steel, construction materials and palletised goods',
+        'Low-bed trailers with rear loading ramps for heavy and tall equipment, where available',
         'Curtain-side trailers for side-loaded, palletised and weather-protected cargo',
         'Other commercial trailer types on request',
         'Heavy and oversized cargo transportation, where available and permitted',
@@ -124,7 +129,7 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
       ],
       process: [
         { title: 'Cargo specification', text: 'Dimensions, weight per piece, packaging and how the cargo is lifted or loaded.' },
-        { title: 'Equipment match', text: 'The truck and trailer type is selected for the load: flatbed, curtain-side or another suitable trailer.' },
+        { title: 'Equipment match', text: 'The truck and trailer type is selected for the load: flatbed, low-bed, curtain-side or another suitable trailer.' },
         { title: 'Route and permits', text: 'The route is reviewed and any permit, escort or timing requirements are identified for confirmation.' },
         { title: 'Loading and movement', text: 'Loading is coordinated with the site and the movement is followed through to delivery.' },
       ],
@@ -141,6 +146,7 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
       coverage: 'Available within Saudi Arabia and, subject to route confirmation and applicable regulations, across the GCC. Heavy and oversized transportation depends on equipment availability and the permits required for the route, and is confirmed for each movement.',
       faqs: [
         { question: 'What is the difference between flatbed and curtain-side trailers?', answer: 'A flatbed trailer has an open deck, suited to machinery, steel and cargo loaded by crane or from the side. A curtain-side trailer has a covered body with sliding side curtains, suited to palletised goods that need weather protection and side loading.' },
+        { question: 'What is the difference between a flatbed and a low-bed trailer?', answer: 'A flatbed has a flat open deck at standard height, suited to steel, building materials and machinery lifted on by crane or forklift. A low-bed (also called a lowboy) has a deck set lower to the ground with rear loading ramps, so heavy and tall equipment such as excavators, loaders and generators can be driven or lifted on while keeping the overall height down. Trailer availability and any permits for the load and route are confirmed for each movement.' },
         { question: 'Can you move oversized cargo?', answer: 'Heavy and oversized loads can be arranged where suitable equipment is available and the route can be permitted. Share the dimensions and weight so the team can confirm what is possible.' },
         { question: 'Who arranges permits and escorts?', answer: 'The requirements for the route are identified and coordinated with the relevant parties. Responsibilities and any related charges are set out in the quotation.' },
         { question: 'Is loading equipment included?', answer: 'Loading and unloading equipment, such as cranes or forklifts, is confirmed job by job. Tell us what is available at each site.' },
@@ -150,10 +156,11 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
     },
     ar: {
       title: 'حلول النقل الثقيل والمقطورات',
-      intro: 'للبضائع التي تتطلب أكثر من مقطورة مغلقة عادية، ترتّب مجموعة إيرزون شاحنات ثقيلة مع مقطورات مسطحة وجانبية الستائر ومقطورات تجارية أخرى، بما في ذلك الحمولات الثقيلة وكبيرة الحجم متى سمح المسار والتصاريح والمعدات بذلك.',
+      intro: 'للبضائع التي تتطلب أكثر من مقطورة مغلقة عادية، ترتّب مجموعة إيرزون شاحنات ثقيلة مع مقطورات مسطحة (سطحات) ومنخفضة (لوبد) وجانبية الستائر ومقطورات تجارية أخرى، بما في ذلك الحمولات الثقيلة وكبيرة الحجم متى سمح المسار والتصاريح والمعدات بذلك.',
       includes: [
         'شاحنات ثقيلة للحمولات الكاملة والثقيلة',
         'مقطورات مسطحة للآلات والحديد ومواد البناء والبضائع على منصات',
+        'مقطورات منخفضة (لوبد) بمنحدرات تحميل خلفية للمعدات الثقيلة والمرتفعة، عند توفرها',
         'مقطورات جانبية الستائر للبضائع المحمّلة من الجانب والمحمية من الأحوال الجوية',
         'أنواع أخرى من المقطورات التجارية عند الطلب',
         'نقل الحمولات الثقيلة وكبيرة الحجم عند توفرها والسماح بها',
@@ -167,7 +174,7 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
       ],
       process: [
         { title: 'مواصفات البضاعة', text: 'الأبعاد ووزن كل قطعة والتغليف وطريقة الرفع أو التحميل.' },
-        { title: 'اختيار المعدات', text: 'يُحدَّد نوع الشاحنة والمقطورة المناسب للحمولة: مسطحة أو جانبية الستائر أو مقطورة أخرى مناسبة.' },
+        { title: 'اختيار المعدات', text: 'يُحدَّد نوع الشاحنة والمقطورة المناسب للحمولة: مسطحة أو منخفضة (لوبد) أو جانبية الستائر أو مقطورة أخرى مناسبة.' },
         { title: 'المسار والتصاريح', text: 'يُراجَع المسار وتُحدَّد متطلبات التصاريح أو المرافقة أو التوقيت لتأكيدها.' },
         { title: 'التحميل والنقل', text: 'يُنسَّق التحميل مع الموقع وتُتابَع الرحلة حتى التسليم.' },
       ],
@@ -184,6 +191,7 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
       coverage: 'متاح داخل المملكة العربية السعودية، وفي دول الخليج بعد تأكيد المسار ووفق الأنظمة المعمول بها. يعتمد النقل الثقيل وكبير الحجم على توفر المعدات والتصاريح المطلوبة للمسار، ويُؤكَّد لكل رحلة.',
       faqs: [
         { question: 'ما الفرق بين المقطورة المسطحة والمقطورة جانبية الستائر؟', answer: 'المقطورة المسطحة ذات سطح مكشوف يناسب الآلات والحديد والبضائع المحمّلة بالرافعة أو من الجانب. أما المقطورة جانبية الستائر فهي مغطاة بستائر جانبية منزلقة وتناسب البضائع على المنصات التي تحتاج إلى حماية من الأحوال الجوية وتحميل جانبي.' },
+        { question: 'ما الفرق بين السطحة واللوبد؟', answer: 'السطحة مقطورة مسطحة ذات سطح مكشوف بالارتفاع المعتاد، تناسب الحديد ومواد البناء والآلات التي تُحمَّل بالرافعة أو الرافعة الشوكية. أما اللوبد فمقطورة منخفضة سطحها أقرب إلى الأرض ولها منحدرات تحميل خلفية، فتناسب المعدات الثقيلة والمرتفعة مثل الحفارات والشيولات والمولدات التي تُقاد أو تُرفع عليها مع إبقاء الارتفاع الكلي منخفضاً. يُؤكَّد توفر المقطورة وأي تصاريح للحمولة والمسار لكل رحلة.' },
         { question: 'هل يمكنكم نقل البضائع كبيرة الحجم؟', answer: 'يمكن ترتيب الحمولات الثقيلة وكبيرة الحجم عند توفر المعدات المناسبة وإمكانية الحصول على تصاريح المسار. شاركنا الأبعاد والوزن ليؤكد الفريق ما هو ممكن.' },
         { question: 'من يرتّب التصاريح والمرافقة؟', answer: 'تُحدَّد متطلبات المسار وتُنسَّق مع الأطراف المعنية، وتُوضَّح المسؤوليات وأي رسوم مرتبطة ضمن عرض السعر.' },
         { question: 'هل تشمل الخدمة معدات التحميل؟', answer: 'تُؤكَّد معدات التحميل والتفريغ مثل الرافعات والرافعات الشوكية لكل مهمة. أخبرنا بما يتوفر في كل موقع.' },

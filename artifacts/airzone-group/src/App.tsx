@@ -19,7 +19,10 @@ import { PrivacyChoicesButton } from './analytics/ConsentUi';
 import { LocaleProvider, Link, useLocale } from './site/locale';
 import { BrandLogo } from './components/brand/BrandLogo';
 import { Layout } from './components/layout/Layout';
-import { PageHero, SectionHead } from './components/ui-kit/Primitives';
+import { PageHero, PhotoImg, SectionHead } from './components/ui-kit/Primitives';
+import { destinationGuides } from './config/travel-destinations';
+import { guideHubs, guidePaths, moreDestinations } from './config/guide-index';
+import { travelCountries, travelOffers } from './config/travel-content';
 import { SmoothScroll } from './motion/SmoothScroll';
 import { useSiteSettings } from './components/ReviewInvitation';
 import { privacyEn, termsEn, type LegalSection } from './config/legal-content';
@@ -38,9 +41,14 @@ const TravelEnquiryPage = lazyPage(() => import('./pages/TravelLanding').then(m 
 const TrackPage = lazyPage(() => import('./pages/UtilityPages').then(m => m.TrackPage));
 const CallbackPage = lazyPage(() => import('./pages/UtilityPages').then(m => m.CallbackPage));
 const TravelServicePage = lazyPage(() => import('./pages/TravelServicePage').then(m => m.TravelServicePage));
-const lazyPages = [ServicePage, LogisticsHub, PillarRoute, AboutPage, ContactPage, LocationsPage, QuotePage, TravelLanding, TravelEnquiryPage, TrackPage, CallbackPage, TravelServicePage];
+const RiyadhOfficePage = lazyPage(() => import('./pages/RiyadhOfficePage').then(m => m.RiyadhOfficePage));
+const GuidePage = lazyPage(() => import('./pages/GuidePage').then(m => m.GuidePage));
+const GuideHub = lazyPage(() => import('./pages/GuidePage').then(m => m.GuideHub));
+const MoreDestinationPage = lazyPage(() => import('./pages/MoreDestinationPage').then(m => m.MoreDestinationPage));
+const lazyPages = [ServicePage, LogisticsHub, PillarRoute, AboutPage, ContactPage, LocationsPage, QuotePage, TravelLanding, TravelEnquiryPage, TrackPage, CallbackPage, TravelServicePage, RiyadhOfficePage, GuidePage, GuideHub, MoreDestinationPage];
 const pillarSet = new Set<string>(pillarPaths);
 const logisticsContentSet = new Set<string>(logisticsContentPaths);
+const guideSet = new Set<string>(guidePaths);
 import './index.css';
 import './styles/airzone.css';
 
@@ -98,13 +106,43 @@ function TravelService({ path }: { path: string }) {
   const related = Object.keys(travelOverview).filter(p => p !== '/travel' && p !== path).map(p => ({
     href: p, label: ar ? (travelLinkNamesAr[p] ?? travelOverviewAr[p]?.[0] ?? travelOverview[p][0]) : travelOverview[p][0],
   }));
+  // Holiday pages also point to the destination guides.
+  if (path === '/travel/holiday-packages' || path === '/travel/international-tours') related.push(...Object.entries(destinationGuides).map(([href, g]) => ({ href, label: g.name[ar ? 'ar' : 'en'] })));
   return <TravelServicePage path={path} copy={{ title: d[0], lead: d[1], text: d[2] }} related={related} />;
+}
+
+/** Destination guides (/destinations/*): content from config/travel-destinations.ts, layout shared with the travel service pages. */
+function DestinationGuide({ path }: { path: string }) {
+  const { locale } = useLocale();
+  const ar = locale === 'ar';
+  const g = destinationGuides[path];
+  const l = ar ? 'ar' : 'en';
+  const related = [
+    ...Object.entries(destinationGuides).filter(([p]) => p !== path).map(([href, d]) => ({ href, label: d.name[l] })),
+    ...['/travel/holiday-packages', '/travel/international-tours', '/travel/flights', '/travel/hotels'].map(href => ({ href, label: ar ? (travelLinkNamesAr[href] ?? travelOverview[href][0]) : travelOverview[href][0] })),
+  ];
+  return <TravelServicePage path={path} copy={{ title: g.name[l], lead: g.lead[l], text: g.text[l] }} related={related} parent={{ href: '/destinations', label: ar ? 'الوجهات' : 'Destinations' }} />;
+}
+
+/** Destination guides added on 4 Nov 2026 (config/guide-index.ts, copy in config/travel-destinations-more.ts); same layout. */
+function MoreDestinationGuide({ path }: { path: string }) {
+  const { locale } = useLocale();
+  const ar = locale === 'ar';
+  const g = moreDestinations[path];
+  const l = ar ? 'ar' : 'en';
+  const related = [
+    ...[...Object.entries(destinationGuides), ...Object.entries(moreDestinations)].filter(([p]) => p !== path).map(([href, d]) => ({ href, label: d.name[l] })),
+    { href: '/travel/guides/international-travel-checklist', label: ar ? 'قائمة التحقق للسفر الدولي' : 'International travel checklist' },
+    ...['/travel/holiday-packages', '/travel/international-tours', '/travel/flights', '/travel/hotels'].map(href => ({ href, label: ar ? (travelLinkNamesAr[href] ?? travelOverview[href][0]) : travelOverview[href][0] })),
+  ];
+  return <MoreDestinationPage path={path} copy={{ title: g.name[l], lead: g.lead[l], text: g.text[l] }} related={related} parent={{ href: '/destinations', label: ar ? 'الوجهات' : 'Destinations' }} />;
 }
 
 function Destinations() {
   const { locale } = useLocale();
   const ar = locale === 'ar';
   const T = (en: string, a: string) => (ar ? a : en);
+  const l = ar ? 'ar' : 'en';
   const steps = [T('Share your destination', 'شارك وجهتك'), T('Tell us what you need', 'أخبرنا بما تحتاجه'), T('Plan with our team', 'خطط مع فريقنا')];
   return <Layout closingCta={false}>
     <PageHero photo="maldivesVillas" eyebrow={T('Airzone Travel & Tourism', 'إيرزون للسفر والسياحة')} title={T('Where will you go next?', 'إلى أين ستسافر تالياً؟')}
@@ -121,6 +159,56 @@ function Destinations() {
           <ol className="az-step-list">{steps.map((s, i) => <li key={s}><b aria-hidden="true">{i + 1}</b><span>{s}</span></li>)}</ol>
           <Link href="/travel/enquiry" className="az-text-link">{T('Start planning', 'ابدأ التخطيط')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
         </div>
+      </div>
+    </section>
+    <section className="az-section tv-offers" aria-labelledby="dest-guides">
+      <div className="az-container">
+        <SectionHead eyebrow={T('Destination guides', 'أدلة الوجهات')} title={T('Places our travel team plans trips to.', 'وجهات يخطط فريق السفر رحلاتها.')} id="dest-guides"
+          text={T('Each guide covers what a trip can include, the seasons and what to send for a written proposal.', 'يشرح كل دليل ما قد تشمله الرحلة والمواسم والمعلومات المطلوبة لإعداد عرض مكتوب.')} />
+        <ul className="tv-offer-grid is-three" data-stagger>
+          {Object.entries(destinationGuides).map(([href, g]) => { const nights = travelOffers.find(o => o.id === g.offer)?.nights[l]; return <li key={href} className="tv-offer">
+            <div className="tv-offer-media"><PhotoImg photo={g.photo} sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 82vw" />{nights && <span className="tv-offer-length">{nights}</span>}</div>
+            <div className="tv-offer-body">
+              <h3>{g.name[l]}</h3>
+              <p>{g.lead[l]}</p>
+              <Link href={href} className="tv-offer-cta">{T('Read the guide', 'اقرأ الدليل')}<span className="sr-only"> — {g.name[l]}</span><ArrowUpRight size={16} aria-hidden="true" className="az-flip" /></Link>
+            </div>
+          </li>; })}
+        </ul>
+        <p className="tv-note">{T('Popular requests also include Georgia, Italy, Japan, Switzerland and the UAE. Trip lengths are suggestions; plans depend on the season and availability.', 'من الطلبات الشائعة أيضاً جورجيا وإيطاليا واليابان وسويسرا والإمارات. مدد الرحلات مقترحة، وتعتمد الخطط على الموسم والتوفر.')}</p>
+      </div>
+    </section>
+    <section className="az-section tv-offers" aria-labelledby="dest-more-guides">
+      <div className="az-container">
+        <SectionHead eyebrow={T('More destination guides', 'أدلة وجهات أخرى')} title={T('From the Caucasus and Europe to Asia and Egypt.', 'من القوقاز وأوروبا إلى آسيا ومصر.')} id="dest-more-guides"
+          text={T('Guides to more places the travel team plans trips to: what a trip can include, the seasons and what to send.', 'أدلة لوجهات أخرى يخطط فريق السفر رحلاتها: ما قد تشمله الرحلة والمواسم والمعلومات المطلوبة.')} />
+        <ul className="tv-offer-grid is-three" data-stagger>
+          {Object.entries(moreDestinations).map(([href, g]) => <li key={href} className="tv-offer">
+            <div className="tv-offer-media"><PhotoImg photo={g.photo} sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 82vw" /></div>
+            <div className="tv-offer-body">
+              <h3>{g.name[l]}</h3>
+              <p>{g.lead[l]}</p>
+              <Link href={href} className="tv-offer-cta">{T('Read the guide', 'اقرأ الدليل')}<span className="sr-only"> — {g.name[l]}</span><ArrowUpRight size={16} aria-hidden="true" className="az-flip" /></Link>
+            </div>
+          </li>)}
+        </ul>
+        <p className="tv-note"><Link href="/travel/guides/international-travel-checklist">{T('Before you fly, read the international travel checklist.', 'قبل السفر، اطّلع على قائمة التحقق للسفر الدولي.')}</Link></p>
+      </div>
+    </section>
+    <section className="az-section tv-offers tv-countries" aria-labelledby="dest-countries">
+      <div className="az-container">
+        <SectionHead eyebrow={T('Popular countries', 'دول شائعة')} title={T('Countries to plan your next trip around.', 'دول تخطط حولها لرحلتك القادمة.')} id="dest-countries"
+          text={T('Tell us which country interests you, and our team will help plan the flights, stays and experiences.', 'أخبرنا بالدولة التي تهمك، وسيساعدك فريقنا في التخطيط للطيران والإقامة والتجارب.')} />
+        <ul className="tv-offer-grid is-five" data-stagger>
+          {travelCountries.map(c => { const [name, brief] = c[l]; return <li key={c.id} className="tv-offer">
+            <div className="tv-offer-media"><PhotoImg photo={c.photo} sizes="(min-width: 1201px) 20vw, (min-width: 1101px) 25vw, (min-width: 641px) 50vw, 80vw" /></div>
+            <div className="tv-offer-body">
+              <h3>{name}</h3>
+              <p>{brief}</p>
+              <Link href={`/travel/enquiry?destination=${encodeURIComponent(c.enquiry)}`} className="tv-offer-cta">{T('Plan a trip', 'خطط لرحلة')}<span className="sr-only"> — {name}</span><ArrowUpRight size={16} aria-hidden="true" className="az-flip" /></Link>
+            </div>
+          </li>; })}
+        </ul>
       </div>
     </section>
   </Layout>;
@@ -274,6 +362,7 @@ function lazyPageFor(location: string) {
     case '/callback': return CallbackPage;
     case '/about': return AboutPage;
     case '/locations': return LocationsPage;
+    case '/locations/riyadh': return RiyadhOfficePage;
     case '/logistics': return LogisticsHub;
     case '/logistics/request-quote': return QuotePage;
     case '/travel': return TravelLanding;
@@ -281,7 +370,10 @@ function lazyPageFor(location: string) {
   }
   if (pillarSet.has(location)) return PillarRoute;
   if (logisticsContentSet.has(location)) return ServicePage;
-  if (location in travelOverview) return TravelServicePage;
+  if (location in travelOverview || location in destinationGuides) return TravelServicePage;
+  if (location in moreDestinations) return MoreDestinationPage;
+  if (guideSet.has(location)) return GuidePage;
+  if (location in guideHubs) return GuideHub;
   return null;
 }
 export const preloadRoute = (raw: string) => lazyPageFor(barePath(raw))?.preload() ?? Promise.resolve();
@@ -326,6 +418,7 @@ function Routes() {
   if (location === '/destinations') return <Destinations/>;
   if (location === '/about') return <AboutPage/>;
   if (location === '/locations') return <LocationsPage/>;
+  if (location === '/locations/riyadh') return <RiyadhOfficePage/>;
   if (location === '/privacy') return <Privacy/>;
   if (location === '/terms') return <Terms/>;
   if (location === '/logistics') return <LogisticsHub/>;
@@ -336,6 +429,10 @@ function Routes() {
   if (pillarSet.has(location)) return <PillarRoute path={location}/>;
   if (logisticsContentSet.has(location)) return <ServicePage path={location}/>;
   if (location in travelOverview) return <TravelService path={location}/>;
+  if (location in destinationGuides) return <DestinationGuide path={location}/>;
+  if (location in moreDestinations) return <MoreDestinationGuide path={location}/>;
+  if (guideSet.has(location)) return <GuidePage path={location}/>;
+  if (location in guideHubs) return <GuideHub path={location}/>;
   if (location === '/') return <HomePage/>;
   return <NotFound/>;
 }

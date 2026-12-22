@@ -3,6 +3,7 @@ import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
 import { PageHero, SectionHead, PhotoImg } from '@/components/ui-kit/Primitives';
 import { ServiceContent } from '@/components/ServiceContent';
+import { RelatedGuides } from '@/components/RelatedGuides';
 import { VehicleCarousel } from '@/components/fleet/VehicleCarousel';
 import { GccNetwork } from '@/components/network/GccNetwork';
 import { logisticsContent } from '@/config/logistics-content';
@@ -66,5 +67,6 @@ export function ServicePage({ path }: { path: string }) {
     </PageHero>
     <Highlight path={path} />
     <ServiceContent locale={locale} data={data} />
+    <RelatedGuides path={path} />
   </Layout>;
 }

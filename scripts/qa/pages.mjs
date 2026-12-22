@@ -11,6 +11,11 @@ export const PAGES = [
   { name: 'about', path: '/about' },
   { name: 'contact', path: '/contact' },
   { name: 'travel', path: '/travel' },
+  // Guides added on 4 Nov 2026: one hub, one table-heavy guide and one new destination guide.
+  { name: 'logistics-guides', path: '/logistics/guides' },
+  { name: 'guide-incoterms', path: '/logistics/guides/incoterms' },
+  { name: 'travel-checklist', path: '/travel/guides/international-travel-checklist' },
+  { name: 'destination-georgia', path: '/destinations/georgia' },
 ];
 
 /** Arabic twin of an English path: "/" -> "/ar/", "/about" -> "/ar/about". */

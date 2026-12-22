@@ -7,6 +7,12 @@ import { catalogByPath, gccCountries } from '../config/service-catalog';
 import { hubFaqs } from '../config/logistics-hub-geo';
 import { logisticsFooterPhone } from '../config/business-contacts';
 import { routeInfo } from './route-info';
+import { travelServices } from '../config/travel-services';
+import { destinationGuides } from '../config/travel-destinations';
+import { riyadhOffice } from '../config/office-locations';
+import { logisticsGuides, moreDestinations, travelGuides } from '../config/guide-index';
+import { guideHubSeo, guideMeta, moreDestinationMeta } from '../config/guide-seo';
+import { photos, type Photo } from '../config/photography';
 
 // User-selected target hostname. Publishing/DNS/TLS must be verified separately.
 export const siteOrigin = 'https://airzonegroup.com';
@@ -16,13 +22,14 @@ export type Page = { en: Copy; ar: Copy; indexable: boolean; updated?: string };
 const page = (en: Copy, ar: Copy, indexable = true): Page => ({ en, ar, indexable });
 export const pages: Record<string, Page> = {
   '/': page(['Logistics & Customs Clearance in Saudi Arabia | Airzone Group', 'Airzone Logistics coordinates customs clearance, air and sea freight, GCC road transport and warehousing for businesses in Saudi Arabia. Request a written quote.'], ['مجموعة إيرزون | خدمات لوجستية ونقل في السعودية', 'خدمات لوجستية في المملكة ودول الخليج: دعم التخليص الجمركي، والنقل البري والثقيل، والتخزين، والشحن الجوي والبحري. اطلب عرض سعر من إيرزون.']),
-  '/logistics': page(['Logistics Services in Saudi Arabia & the GCC | Airzone', 'Airzone Logistics: customs clearance, road and heavy transport, warehousing, air and sea freight and exhibition logistics across Saudi Arabia and the GCC.'], ['الخدمات اللوجستية في السعودية ودول الخليج | إيرزون', 'إيرزون للخدمات اللوجستية: التخليص الجمركي والنقل البري والثقيل والتخزين والشحن الجوي والبحري ولوجستيات المعارض في المملكة ودول الخليج.']),
+  '/logistics': page(['Logistics Company in Saudi Arabia & the GCC | Airzone', 'Airzone Logistics: customs clearance, road and heavy transport, warehousing, air and sea freight and exhibition logistics across Saudi Arabia and the GCC.'], ['شركة خدمات لوجستية في السعودية ودول الخليج | إيرزون', 'إيرزون للخدمات اللوجستية: التخليص الجمركي والنقل البري والثقيل والتخزين والشحن الجوي والبحري ولوجستيات المعارض في المملكة ودول الخليج.']),
   '/travel': page(['Airzone Travel & Tourism | Holidays & Travel from Riyadh', 'Holidays, honeymoons, family trips and corporate travel planned from Riyadh: flights, hotels, transfers and visa assistance, confirmed in a written proposal.'], ['إيرزون للسفر والسياحة | عطلات وسفر أعمال من الرياض', 'عطلات وشهر عسل ورحلات عائلية وسفر شركات بتخطيط من الرياض. طيران وفنادق وتنقلات ومساعدة في التأشيرات، مع تأكيد الأسعار في عرض مكتوب واضح.']),
   '/travel/corporate-travel': page(['Corporate Travel Assistance in Riyadh | Airzone', 'Coordinate business journeys, flight options, hotel arrangements and traveller requirements with Airzone Travel & Tourism in Riyadh.'], ['خدمات سفر الشركات في الرياض | إيرزون', 'نسّق رحلات العمل وخيارات الطيران وترتيبات الفنادق ومتطلبات المسافرين مع فريق إيرزون للسفر والسياحة في الرياض.']),
-  '/destinations': page(['Holiday Destinations & Travel Ideas | Airzone Travel', 'Explore destination ideas and discuss dates, departure cities, accommodation and travel preferences with the Airzone Travel & Tourism team.'], ['وجهات العطلات وأفكار السفر | إيرزون', 'استكشف أفكار الوجهات وناقش مواعيد السفر ومدن المغادرة والإقامة وتفضيلات رحلتك مع فريق إيرزون للسفر والسياحة.']),
+  '/destinations': page(['Türkiye, Maldives & Bali Holidays from Riyadh | Airzone', 'Destination guides from Airzone Travel & Tourism in Riyadh: Türkiye, the Maldives and Bali, with trip lengths, seasons and what to send for a written proposal.'], ['وجهات سياحية من الرياض: تركيا والمالديف وبالي | إيرزون', 'أدلة وجهات من إيرزون للسفر والسياحة في الرياض: تركيا والمالديف وبالي، مع مدد الرحلات والمواسم والمعلومات المطلوبة لإعداد عرض مكتوب.']),
   '/about': page(['About Airzone Group | Logistics in Saudi Arabia & GCC', 'Airzone Group is a Saudi group with two businesses: Airzone Logistics (customs, transport, warehousing, freight across the GCC) and Airzone Travel & Tourism.'], ['عن مجموعة إيرزون | خدمات لوجستية في السعودية والخليج', 'مجموعة إيرزون مجموعة سعودية تضم نشاطين: إيرزون للخدمات اللوجستية (الجمارك والنقل والتخزين والشحن في المملكة والخليج) وإيرزون للسفر والسياحة.']),
   '/contact': page(['Contact Airzone Group | Logistics Enquiries & Quotes', 'Contact Airzone Logistics about customs clearance, freight, transportation or warehousing in Saudi Arabia, or reach the separate Airzone travel team.'], ['تواصل مع مجموعة إيرزون | استفسارات الخدمات اللوجستية', 'تواصل مع مجموعة إيرزون بشأن النقل أو التخزين أو التوصيل المحلي أو تنسيق الجمارك، أو مع فريق السفر المستقل. أرسل استفسارك عبر الموقع.']),
   '/locations': page(['Logistics Service Locations in Saudi Arabia | Airzone', 'See where Airzone stores and delivers cargo: warehousing in Riyadh, Dammam, Jeddah and Jubail, plus road transportation across Saudi Arabia and the GCC.'], ['مواقع الخدمات اللوجستية في السعودية | إيرزون', 'تخزين متحكم بحرارته في الرياض والدمام وجدة والجبيل، مع نقل بري داخل المملكة وفي دول مجلس التعاون الخليجي.']),
+  '/locations/riyadh': page(['Riyadh Travel Office, Al Malaz | Airzone Travel & Tourism', 'Airzone Travel & Tourism, part of Airzone Group, in Al Malaz, Riyadh: office address, phone, opening hours and directions on Google Maps.'], ['مكتب سياحة وسفر في الرياض (الملز) | إيرزون للسفر والسياحة', 'مكتب إيرزون للسفر والسياحة، التابعة لمجموعة إيرزون، في حي الملز بالرياض: العنوان ورقم الهاتف وساعات العمل والاتجاهات عبر خرائط Google.']),
   '/privacy': page(['Privacy Notice | Airzone Group', 'Read how Airzone Group handles enquiry information and optional analytics choices, and how to contact the relevant business about privacy.'], ['إشعار الخصوصية | مجموعة إيرزون', 'اطّلع على كيفية التعامل مع معلومات الاستفسارات وخيارات التحليلات الاختيارية والتواصل مع القسم المعني بشأن الخصوصية.']),
   '/terms': page(['Website Terms | Airzone Group', 'Read the terms for using the Airzone Group website. Service arrangements, availability, charges and shipment requirements are confirmed separately.'], ['شروط استخدام الموقع | مجموعة إيرزون', 'اطّلع على شروط استخدام موقع مجموعة إيرزون. تُؤكَّد ترتيبات الخدمات والتوافر والتكاليف ومتطلبات الشحن بشكل منفصل.']),
 };
@@ -57,8 +64,8 @@ const serviceSearch: Record<string, { en: Copy; ar: Copy }> = {
     ar: ['خدمات النقل البري الخليجي والشحن عبر الحدود | إيرزون', 'شحن بري بين المملكة والإمارات والكويت وقطر والبحرين وعُمان: شحنات كاملة وبضائع تجارية، مع تأكيد كل مسار لكل شحنة.'],
   },
   '/logistics/heavy-transport': {
-    en: ['Heavy Transport, Flatbed & Curtain-Side Trailers | Airzone', 'Heavy transport in Saudi Arabia and the GCC: heavy-duty trucks with flatbed and curtain-side trailers for machinery, steel, building materials and large cargo.'],
-    ar: ['النقل الثقيل والمقطورات المسطحة وجانبية الستائر | إيرزون', 'النقل الثقيل في المملكة ودول الخليج: شاحنات ثقيلة بمقطورات مسطحة وجانبية الستائر للمعدات والحديد ومواد البناء والبضائع الكبيرة.'],
+    en: ['Heavy Transport: Flatbed & Low-Bed Trailers | Airzone', 'Heavy transport in Saudi Arabia and the GCC: heavy-duty trucks with flatbed, low-bed and curtain-side trailers for machinery, equipment, steel and large cargo.'],
+    ar: ['النقل الثقيل: سطحات ولوبد ومقطورات جانبية الستائر | إيرزون', 'النقل الثقيل في المملكة ودول الخليج: شاحنات ثقيلة بمقطورات مسطحة (سطحات) ومنخفضة (لوبد) وجانبية الستائر للمعدات والآلات والحديد والبضائع الكبيرة.'],
   },
   '/logistics/dayana-local-delivery': {
     en: ['Dayana Local Delivery Services in Saudi Arabia | Airzone', 'Dayana local delivery by Airzone Group: 5-metre and 7-metre trucks and vans for city distribution, store replenishment and business deliveries.'],
@@ -105,13 +112,29 @@ pages['/logistics/request-quote'] = page(
  */
 const contentUpdated: Record<string, string> = {
   '/': '2026-12-22', '/logistics': '2026-10-20', '/travel': '2026-10-19', '/about': '2026-12-22',
-  '/contact': '2026-12-22', '/locations': '2026-12-22', '/destinations': '2026-10-13', '/travel/corporate-travel': '2026-10-13',
+  '/contact': '2026-12-22', '/locations': '2026-12-22', [riyadhOffice.path]: riyadhOffice.updated, '/destinations': '2026-11-04', '/travel/corporate-travel': '2026-10-13',
   ...Object.fromEntries(Object.keys(travel).map(slug => [`/travel/${slug}`, '2026-10-13'])),
 };
 pages['/track'] = page(
   ['Track a Shipment | Airzone Logistics', 'Track an Airzone Logistics shipment: enter your tracking number to see the latest status, route and updates available for your cargo.'],
   ['تتبع شحنة | إيرزون للخدمات اللوجستية', 'تتبّع شحنتك لدى إيرزون للخدمات اللوجستية: أدخل رقم التتبع لعرض أحدث حالة ومسار ومستجدات متاحة لشحنتك.']);
 
+// Travel service pages with search-ready content (config/travel-services.ts) carry their own titles,
+// descriptions and update date; indexability is unchanged.
+for (const [path, c] of Object.entries(travelServices)) {
+  if (pages[path]) pages[path] = { ...pages[path], en: [c.seo.title.en, c.seo.description.en], ar: [c.seo.title.ar, c.seo.description.ar], updated: c.updated };
+}
+// Destination guides (config/travel-destinations.ts): indexable, with their own titles, descriptions and date.
+for (const [path, g] of Object.entries(destinationGuides)) {
+  pages[path] = { en: [g.seo.title.en, g.seo.description.en], ar: [g.seo.title.ar, g.seo.description.ar], indexable: true, updated: g.updated };
+}
+// Added on 4 Nov 2026 (config/guide-index.ts): logistics and travel guides, their hubs and more destination guides.
+for (const [path, g] of [...Object.entries(guideMeta), ...Object.entries(moreDestinationMeta)]) {
+  pages[path] = { en: [g.seo.title.en, g.seo.description.en], ar: [g.seo.title.ar, g.seo.description.ar], indexable: true, updated: g.updated };
+}
+for (const [path, h] of Object.entries(guideHubSeo)) {
+  pages[path] = { en: [h.seo.title.en, h.seo.description.en], ar: [h.seo.title.ar, h.seo.description.ar], indexable: true, updated: '2026-11-04' };
+}
 for (const [path, date] of Object.entries(contentUpdated)) if (pages[path] && !pages[path].updated) pages[path].updated = date;
 
 function shorten(text: string) { return text.length <= 165 ? text : text.slice(0, 162).replace(/\s+\S*$/, '') + '…'; }
@@ -136,8 +159,8 @@ export function schemas(raw: string) {
   const m = metadata(raw);
   if (!m.indexable) return [];
   const groupId = `${siteOrigin}/#organization`, logisticsId = `${siteOrigin}/logistics#organization`, travelId = `${siteOrigin}/travel#organization`;
-  // The business whose team wrote the page: travel pages, logistics pages, otherwise the group.
-  const authorId = (path: string) => (/^\/(travel|destinations)(\/|$)/.test(path) ? travelId : /^\/(logistics|locations|track)(\/|$)/.test(path) ? logisticsId : groupId);
+  // The business whose team wrote the page: travel pages (and the Riyadh travel office), logistics pages, otherwise the group.
+  const authorId = (path: string) => (path === riyadhOffice.path || /^\/(travel|destinations)(\/|$)/.test(path) ? travelId : /^\/(logistics|locations|track)(\/|$)/.test(path) ? logisticsId : groupId);
   const entity = (division: 'logistics' | 'travel') => {
     const c = businessContacts[division];
     const addressParts = c.officeAddress?.split(',').map(p => p.trim()) || [];
@@ -154,6 +177,12 @@ export function schemas(raw: string) {
       contactPoint: c.emails.map(email => ({ '@type': 'ContactPoint', email, contactType: 'customer enquiries' })),
       ...(c.socialLinks.length ? { sameAs: c.socialLinks.map(l => l.url) } : {}),
       ...(division === 'travel' ? { telephone: c.phone?.href.replace(/^tel:/, ''), address } : {}),
+      // The office page adds what the Google Maps listing shows: listing name, coordinates and opening hours (no ratings).
+      ...(division === 'travel' && m.path === riyadhOffice.path ? {
+        alternateName: [riyadhOffice.listingName, 'إيرزون للسفر والسياحة'], hasMap: riyadhOffice.mapsListingUrl,
+        geo: { '@type': 'GeoCoordinates', ...riyadhOffice.geo },
+        openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: riyadhOffice.hours.days, opens: riyadhOffice.hours.opens, closes: riyadhOffice.hours.closes }],
+      } : {}),
     };
   };
   const graph: object[] = [
@@ -167,7 +196,8 @@ export function schemas(raw: string) {
       ...(m.updated ? { dateModified: m.updated } : {}),
       author: { '@id': authorId(m.path), '@type': authorId(m.path) === travelId ? 'TravelAgency' : 'Organization', name: authorId(m.path) === travelId ? businessContacts.travel.name : authorId(m.path) === logisticsId ? businessContacts.logistics.name : 'Airzone Group' },
       publisher: { '@id': groupId },
-      ...(m.path === '/about' ? { about: { '@id': groupId }, mainEntity: { '@id': groupId } } : {}) },
+      ...(m.path === '/about' ? { about: { '@id': groupId }, mainEntity: { '@id': groupId } } : {}),
+      ...(m.path === riyadhOffice.path ? { about: { '@id': travelId }, mainEntity: { '@id': travelId } } : {}) },
   ];
   const data = logisticsContent[m.path as keyof typeof logisticsContent]?.[m.locale];
   if (data) {
@@ -207,13 +237,40 @@ export function schemas(raw: string) {
   const LOGISTICS: [string, string, string] = ['/logistics', 'Logistics services', 'الخدمات اللوجستية'];
   const trails: Record<string, { parents: [string, string, string][]; label: [string, string] }> = {
     '/locations': { parents: [], label: ['Service locations', 'مواقع الخدمة'] },
+    [riyadhOffice.path]: { parents: [['/locations', 'Service locations', 'مواقع الخدمة']], label: ['Riyadh office', 'مكتب الرياض'] },
     '/about': { parents: [], label: ['About', 'من نحن'] },
     '/contact': { parents: [], label: ['Contact', 'اتصل بنا'] },
     '/logistics': { parents: [], label: ['Logistics services', 'الخدمات اللوجستية'] },
     '/logistics/request-quote': { parents: [LOGISTICS], label: ['Request a quote', 'اطلب عرض سعر'] },
     '/track': { parents: [], label: ['Track a shipment', 'تتبع شحنة'] },
     ...Object.fromEntries(Object.entries(travelCrumbsEn).map(([path, en]) => [path, { parents: [['/travel', 'Travel & tourism', 'السفر والسياحة']], label: [en, travelOverviewAr[path]?.[0] ?? en] }])),
+    '/destinations': { parents: [['/travel', 'Travel & tourism', 'السفر والسياحة']], label: ['Destinations', 'الوجهات'] },
+    ...Object.fromEntries(Object.entries(destinationGuides).map(([path, g]) => [path, { parents: [['/travel', 'Travel & tourism', 'السفر والسياحة'], ['/destinations', 'Destinations', 'الوجهات']], label: [g.name.en, g.name.ar] }])),
+    ...Object.fromEntries(Object.entries(moreDestinations).map(([path, g]) => [path, { parents: [['/travel', 'Travel & tourism', 'السفر والسياحة'], ['/destinations', 'Destinations', 'الوجهات']], label: [g.name.en, g.name.ar] }])),
+    '/logistics/guides': { parents: [LOGISTICS], label: ['Guides', 'الأدلة'] },
+    ...Object.fromEntries(Object.entries(logisticsGuides).map(([path, g]) => [path, { parents: [LOGISTICS, ['/logistics/guides', 'Guides', 'الأدلة']], label: [g.name.en, g.name.ar] }])),
+    '/travel/guides': { parents: [['/travel', 'Travel & tourism', 'السفر والسياحة']], label: ['Travel guides', 'أدلة السفر'] },
+    ...Object.fromEntries(Object.entries(travelGuides).map(([path, g]) => [path, { parents: [['/travel', 'Travel & tourism', 'السفر والسياحة'], ['/travel/guides', 'Travel guides', 'أدلة السفر']], label: [g.name.en, g.name.ar] }])),
   };
+  // Travel services described on the page (corporate travel adds its Service above).
+  const ts = travelServices[m.path] ?? destinationGuides[m.path] ?? moreDestinationMeta[m.path];
+  if (ts && m.path !== '/travel/corporate-travel') graph.push({ '@type': 'Service', '@id': `${m.canonical}#service`, name: ts.h1[m.locale], description: m.description, provider: { '@id': travelId }, url: m.canonical });
+  // Guides (4 Nov 2026): an Article written by the division's team.
+  const guide = guideMeta[m.path];
+  if (guide) {
+    const photo: Photo = photos[(logisticsGuides[m.path] ?? travelGuides[m.path]).photo];
+    const w = [...(photo.widths ?? [800, 1400, 1920])].reverse().find(x => x <= 1400) ?? 800;
+    graph.push({ '@type': 'Article', '@id': `${m.canonical}#article`, headline: guide.h1[m.locale], description: m.description, inLanguage: m.locale,
+      image: `${siteOrigin}/assets/photo/${photo.base}-${w}.webp`, datePublished: guide.updated, dateModified: guide.updated,
+      author: { '@id': m.path in logisticsGuides ? logisticsId : travelId }, publisher: { '@id': groupId }, mainEntityOfPage: { '@id': `${m.canonical}#page` } });
+  }
+  // Guide hubs: the guides listed on the page, in the order shown.
+  if (guideHubSeo[m.path]) {
+    const listed = m.path === '/logistics/guides'
+      ? Object.entries(logisticsGuides).map(([path, g]) => [path, g.name] as const)
+      : [...Object.entries(travelGuides), ...Object.entries(destinationGuides), ...Object.entries(moreDestinations)].map(([path, g]) => [path, g.name] as const);
+    graph.push({ '@type': 'ItemList', '@id': `${m.canonical}#guides`, itemListElement: listed.map(([path, name], i) => ({ '@type': 'ListItem', position: i + 1, name: name[m.locale], url: siteOrigin + localizedPath(path, m.locale) })) });
+  }
   const trail = trails[m.path];
   if (trail) graph.push({ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: m.locale === 'ar' ? 'الرئيسية' : 'Home', item: siteOrigin + localizedPath('/', m.locale) },
@@ -235,8 +292,8 @@ export function llmsTxt() {
   };
   const indexable = Object.keys(pages).filter(p => pages[p].indexable);
   const logistics = ['/logistics', ...indexable.filter(p => p.startsWith('/logistics/') && p !== '/logistics/request-quote').sort()];
-  const travelPaths = ['/travel', ...indexable.filter(p => p.startsWith('/travel/')).sort(), '/destinations'];
-  const company = ['/about', '/contact', '/locations', '/logistics/request-quote', '/track'];
+  const travelPaths = ['/travel', ...indexable.filter(p => p.startsWith('/travel/')).sort(), '/destinations', ...indexable.filter(p => p.startsWith('/destinations/')).sort()];
+  const company = ['/about', '/contact', '/locations', riyadhOffice.path, '/logistics/request-quote', '/track'];
   const section = (title: string, paths: string[]) => `## ${title}\n\n${paths.map(entry).filter(Boolean).join('\n')}\n`;
   const l = businessContacts.logistics, t = businessContacts.travel;
   return [

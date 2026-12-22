@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { ArrowRight, ChevronDown, Plane, Truck } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Link, useBarePath, useLocale } from '@/site/locale';
+import { photos, photoUrl } from '@/config/photography';
 import { getLenis } from '@/motion/SmoothScroll';
 import { travelDivisionPath } from './WhatsAppButton';
 
@@ -65,18 +66,23 @@ export function QuoteLink({ kind, className, children, onNavigate }: { kind: 'tr
   return <Link href={kind === 'travel' ? TRAVEL_QUOTE : LOGISTICS_QUOTE} className={className} onClick={onNavigate}>{children}</Link>;
 }
 
+/** Small photos for the two options: an airliner (credited in photography.ts) and a crop of the company's own
+ *  transportation cover photo (the Airzone Logistics trailer). Decorative: the option text names the business. */
+const TRAVEL_THUMB = photoUrl(photos.quoteAirliner, 192);
+const LOGISTICS_THUMB = `${import.meta.env.BASE_URL}assets/photo/quote-trailer-192.webp`;
+
 /** The two business options (Travel & Tourism first), used inside the chooser and the mobile menu. */
 export function QuoteOptions({ onNavigate }: { onNavigate?: () => void }) {
   const { locale } = useLocale();
   const T = (en: string, ar: string) => (locale === 'ar' ? ar : en);
   return <ul className="az-qc-options">
     <li><Link href={TRAVEL_QUOTE} className="az-qc-option" onClick={onNavigate}>
-      <span className="az-qc-icon is-travel"><Plane size={18} aria-hidden="true" /></span>
+      <img className="az-qc-thumb" src={TRAVEL_THUMB} width={64} height={48} alt="" loading="lazy" decoding="async" />
       <span className="az-qc-text"><b>{T('Travel & Tourism quote', 'طلب عرض سعر للسفر')}</b><small>{T('Flights, holidays, visas and hotels · Airzone Travel & Tourism', 'الطيران والعطلات والتأشيرات والفنادق · إيرزون للسفر والسياحة')}</small></span>
       <ArrowRight size={16} aria-hidden="true" className="az-flip az-qc-go" />
     </Link></li>
     <li><Link href={LOGISTICS_QUOTE} className="az-qc-option" onClick={onNavigate}>
-      <span className="az-qc-icon is-logistics"><Truck size={18} aria-hidden="true" /></span>
+      <img className="az-qc-thumb" src={LOGISTICS_THUMB} width={64} height={48} alt="" loading="lazy" decoding="async" />
       <span className="az-qc-text"><b>{T('Logistics quote', 'طلب عرض سعر للخدمات اللوجستية')}</b><small>{T('Customs clearance, transport and warehousing · Airzone Logistics', 'التخليص الجمركي والنقل والتخزين · إيرزون للخدمات اللوجستية')}</small></span>
       <ArrowRight size={16} aria-hidden="true" className="az-flip az-qc-go" />
     </Link></li>

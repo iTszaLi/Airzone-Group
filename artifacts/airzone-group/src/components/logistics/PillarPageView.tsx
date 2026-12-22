@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, ShieldCheck } from 'lucide-react';
 import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
+import { RelatedGuides } from '@/components/RelatedGuides';
 import { PageHero, PhotoImg, SectionHead } from '@/components/ui-kit/Primitives';
 import { CustomsForm } from '@/components/forms/CustomsForm';
 import { FreightForm, type FreightVariant } from '@/components/forms/FreightForm';
@@ -162,5 +163,6 @@ export function PillarPageView({ page }: { page: PillarPage }) {
         ? 'هذه الصفحة معلومات عامة وليست مشورة قانونية أو جمركية. تُقيَّم المتطلبات والتوفر والرسوم والمدد لكل حالة وتُؤكَّد في عرض السعر.'
         : 'This page is general information, not legal or customs advice. Requirements, availability, charges and timings are assessed case by case and confirmed in your quotation.'} {ar ? 'آخر تحديث' : 'Updated'}: <time dateTime={page.updated}>{page.updated}</time></p></div>
     </section>
+    <RelatedGuides path={page.path} />
   </Layout>;
 }

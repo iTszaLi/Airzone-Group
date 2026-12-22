@@ -4,7 +4,7 @@
  * pulses travelling along route arcs. Renders only while visible.
  */
 import {
-  AdditiveBlending, BufferGeometry, CircleGeometry, Color, Float32BufferAttribute, Group, Line, LineBasicMaterial,
+  AdditiveBlending, Box3, BufferGeometry, CircleGeometry, Color, Float32BufferAttribute, Group, Line, LineBasicMaterial,
   Mesh, MeshBasicMaterial, PerspectiveCamera, Points, PointsMaterial, QuadraticBezierCurve3, RingGeometry, Scene,
   Vector3, WebGLRenderer,
 } from 'three';
@@ -30,8 +30,9 @@ export function createNetworkScene(host: HTMLElement, labels: Map<string, HTMLEl
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0, -6.2, 6.4);
-  camera.lookAt(0, 0.2, 0);
+  // A gentle tilt (28° from overhead): steeper angles squeeze the Gulf cities, which sit close together, into one cluster.
+  const TILT = (28 * Math.PI) / 180;
+  const view = new Vector3(0, -Math.sin(TILT), Math.cos(TILT));
 
   // Geography is never mirrored, including in right-to-left layouts.
   const world = new Group();
@@ -45,7 +46,7 @@ export function createNetworkScene(host: HTMLElement, labels: Map<string, HTMLEl
 
   // Dot-grid ground plane.
   const grid: number[] = [];
-  for (let x = -5.6; x <= 5.6; x += 0.22) for (let y = -2.8; y <= 2.8; y += 0.22) grid.push(x, y, 0);
+  for (let x = -8; x <= 8; x += 0.22) for (let y = -5; y <= 5; y += 0.22) grid.push(x, y, 0);
   const gridGeo = new BufferGeometry();
   gridGeo.setAttribute('position', new Float32BufferAttribute(grid, 3));
   const gridMat = new PointsMaterial({ color: 0x5f86b3, size: 0.025, transparent: true, opacity: 0.45 });
@@ -108,16 +109,54 @@ export function createNetworkScene(host: HTMLElement, labels: Map<string, HTMLEl
   };
   host.addEventListener('pointermove', onPointer);
 
+  // Frame the cities rather than the whole peninsula: centre them and bring the camera as close as it can go while
+  // every marker, with room for its label, stays inside these screen-space limits.
+  const nodePoints = [...positions.values()];
+  const nodeBox = new Box3().setFromPoints(nodePoints);
+  const LIMIT_X = 0.8, LIMIT_TOP = 0.66, LIMIT_BOTTOM = -0.7;
+  const q = new Vector3();
+  const place = (target: Vector3, distance: number) => {
+    camera.position.copy(target).addScaledVector(view, distance);
+    camera.lookAt(target);
+    camera.updateMatrixWorld();
+  };
+  const extent = () => {
+    const e = { left: Infinity, right: -Infinity, bottom: Infinity, top: -Infinity };
+    for (const p of nodePoints) {
+      q.copy(p).project(camera);
+      e.left = Math.min(e.left, q.x); e.right = Math.max(e.right, q.x); e.bottom = Math.min(e.bottom, q.y); e.top = Math.max(e.top, q.y);
+    }
+    return e;
+  };
+  const fitCamera = () => {
+    const target = nodeBox.getCenter(new Vector3());
+    const halfHeight = Math.tan((camera.fov * Math.PI) / 360);
+    let distance = 10;
+    for (let pass = 0; pass < 3; pass++) {
+      let near = 1, far = 60;
+      for (let i = 0; i < 24; i++) {
+        distance = (near + far) / 2;
+        place(target, distance);
+        const e = extent();
+        if (e.right <= LIMIT_X && e.left >= -LIMIT_X && e.top <= LIMIT_TOP && e.bottom >= LIMIT_BOTTOM) far = distance; else near = distance;
+      }
+      distance = far;
+      place(target, distance);
+      if (pass === 2) break;
+      // Perspective makes the framing lopsided; nudge the target so the markers sit centred within the limits.
+      const e = extent();
+      target.x += ((e.left + e.right) / 2) * distance * halfHeight * camera.aspect;
+      target.y += ((e.bottom + e.top) / 2 - (LIMIT_TOP + LIMIT_BOTTOM) / 2) * distance * halfHeight;
+    }
+  };
+
   const resize = () => {
     const { width, height } = host.getBoundingClientRect();
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    // Keep the whole region (Jeddah to Muscat) in frame; narrower containers need more distance.
-    const k = width / height < 1.4 ? 1.7 : 1.3;
-    camera.position.set(0, -6.2 * k, 6.4 * k);
-    camera.lookAt(0, 0.1, 0);
     camera.updateProjectionMatrix();
+    fitCamera();
   };
   const ro = new ResizeObserver(resize);
   ro.observe(host);

@@ -13,6 +13,7 @@ import type { PhotoKey } from './photography';
 export type TravelOffer = { id: string; photo: PhotoKey; nights: { en: string; ar: string }; region: { en: string; ar: string }; en: [string, string]; ar: [string, string] };
 export type TravelStyle = { id: string; photo: PhotoKey; en: [string, string]; ar: [string, string] };
 export type TravelDestination = { id: string; photo: PhotoKey; region: { en: string; ar: string }; en: [string, string, string]; ar: [string, string, string] };
+export type TravelCountry = { id: string; photo: PhotoKey; enquiry: string; en: [string, string]; ar: [string, string] };
 
 /** Suggested itineraries (configurable; confirm with the travel team before treating as bookable products). */
 export const travelOffers: TravelOffer[] = [
@@ -48,10 +49,26 @@ export const travelDestinations: TravelDestination[] = [
   { id: 'tokyo', photo: 'tokyo', region: { en: 'Japan', ar: 'اليابان' }, en: ['Tokyo', 'Neighbourhoods, food and city lights.', 'Best for first visits to Japan'], ar: ['طوكيو', 'أحياء ومأكولات وأضواء المدينة.', 'مثالية للزيارة الأولى لليابان'] },
 ];
 
+/** Popular countries on /destinations: a short brief and an enquiry link (the form preselects `enquiry`). No visitor
+ *  figures are shown: the supplied numbers mixed years and sources, so add them only with a cited source and year. */
+export const travelCountries: TravelCountry[] = [
+  { id: 'france', photo: 'paris', enquiry: 'France', en: ['France', 'Paris, the Eiffel Tower and world-famous art museums.'], ar: ['فرنسا', 'باريس وبرج إيفل ومتاحف فنية ذائعة الصيت.'] },
+  { id: 'spain', photo: 'spain', enquiry: 'Spain', en: ['Spain', 'Beaches, striking architecture and vibrant culture.'], ar: ['إسبانيا', 'شواطئ وعمارة لافتة وثقافة نابضة بالحياة.'] },
+  { id: 'united-states', photo: 'usa', enquiry: 'United States', en: ['United States', 'Diverse landscapes, national parks and major cities.'], ar: ['الولايات المتحدة', 'طبيعة متنوعة ومتنزهات وطنية ومدن كبرى.'] },
+  { id: 'turkiye', photo: 'istanbul', enquiry: 'Türkiye', en: ['Türkiye', 'Istanbul, ancient ruins and Mediterranean coasts.'], ar: ['تركيا', 'إسطنبول والآثار القديمة وسواحل البحر المتوسط.'] },
+  { id: 'italy', photo: 'positano', enquiry: 'Italy', en: ['Italy', 'Historic art, Roman ruins and celebrated cuisine.'], ar: ['إيطاليا', 'فن تاريخي وآثار رومانية ومطبخ شهير.'] },
+  { id: 'mexico', photo: 'chichenItza', enquiry: 'Mexico', en: ['Mexico', 'Resort beaches, Mayan ruins and rich food.'], ar: ['المكسيك', 'شواطئ ومنتجعات وآثار المايا ومطبخ غني.'] },
+  { id: 'united-kingdom', photo: 'london', enquiry: 'United Kingdom', en: ['United Kingdom', 'London’s history, castles and culture.'], ar: ['المملكة المتحدة', 'تاريخ لندن والقلاع والثقافة.'] },
+  { id: 'germany', photo: 'neuschwanstein', enquiry: 'Germany', en: ['Germany', 'Historic towns, fairy-tale castles and the Black Forest.'], ar: ['ألمانيا', 'مدن تاريخية وقلاع ساحرة والغابة السوداء.'] },
+  { id: 'japan', photo: 'tokyo', enquiry: 'Japan', en: ['Japan', 'Modern cities, temples and celebrated food.'], ar: ['اليابان', 'مدن حديثة ومعابد ومأكولات شهيرة.'] },
+  { id: 'greece', photo: 'santorini', enquiry: 'Greece', en: ['Greece', 'Ancient history and Aegean islands such as Santorini.'], ar: ['اليونان', 'تاريخ عريق وجزر بحر إيجه مثل سانتوريني.'] },
+];
+
 /** Enquiry preferences only, not a promise of available packages. */
 export const enquiryDestinations: [string, string][] = [
   ['Maldives', 'المالديف'], ['Türkiye', 'تركيا'], ['Georgia', 'جورجيا'], ['Bali', 'بالي'], ['Italy', 'إيطاليا'],
-  ['Greece', 'اليونان'], ['France', 'فرنسا'], ['Japan', 'اليابان'], ['Switzerland', 'سويسرا'], ['United Arab Emirates', 'الإمارات العربية المتحدة'], ['Other', 'وجهة أخرى'],
+  ['Greece', 'اليونان'], ['France', 'فرنسا'], ['Japan', 'اليابان'], ['Switzerland', 'سويسرا'], ['United Arab Emirates', 'الإمارات العربية المتحدة'],
+  ['Spain', 'إسبانيا'], ['United States', 'الولايات المتحدة'], ['Mexico', 'المكسيك'], ['United Kingdom', 'المملكة المتحدة'], ['Germany', 'ألمانيا'], ['Other', 'وجهة أخرى'],
 ];
 /** Destination cards preselect the matching enquiry option (city → its country where the form lists countries). */
 export const destinationToEnquiry: Record<string, string> = { maldives: 'Maldives', santorini: 'Greece', dubai: 'United Arab Emirates', paris: 'France', bali: 'Bali', tokyo: 'Japan' };

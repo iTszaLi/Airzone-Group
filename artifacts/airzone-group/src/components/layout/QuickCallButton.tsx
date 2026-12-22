@@ -18,7 +18,7 @@ export function QuickCallButton() {
   const travelPhone = businessContacts.travel.phone;
   if (path === '/' || path === '/logistics') {
     return <aside className="az-call-dock" aria-label={ar ? 'اتصال سريع' : 'Quick call'}>
-      <a className="az-call" href={logisticsQuickCall.href}>
+      <a className="az-call" href={logisticsQuickCall.href} data-division="logistics">
         <Phone size={20} aria-hidden="true" />
         <span className="az-call-label">{ar ? 'اتصال سريع' : 'Quick Call'}</span>
         <span className="sr-only">{ar ? ' – اتصل بإيرزون للخدمات اللوجستية' : ' – Call Airzone Logistics'} <bdi dir="ltr">{logisticsQuickCall.label}</bdi></span>

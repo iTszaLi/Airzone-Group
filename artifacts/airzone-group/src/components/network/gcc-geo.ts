@@ -13,7 +13,7 @@ export const nodes: NetworkNode[] = [
   { id: 'kuwait', lat: 29.38, lon: 47.99, kind: 'gcc', en: 'Kuwait', ar: 'الكويت', label: 'top' },
   { id: 'manama', lat: 26.23, lon: 50.59, kind: 'gcc', en: 'Bahrain', ar: 'البحرين', label: 'right' },
   { id: 'doha', lat: 25.29, lon: 51.53, kind: 'gcc', en: 'Qatar', ar: 'قطر', label: 'bottom' },
-  { id: 'dubai', lat: 25.2, lon: 55.27, kind: 'gcc', en: 'UAE', ar: 'الإمارات', label: 'top' },
+  { id: 'dubai', lat: 25.2, lon: 55.27, kind: 'gcc', en: 'UAE', ar: 'الإمارات', label: 'right' },
   { id: 'muscat', lat: 23.59, lon: 58.41, kind: 'gcc', en: 'Oman', ar: 'عُمان', label: 'bottom' },
 ];
 

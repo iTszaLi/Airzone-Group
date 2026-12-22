@@ -7,6 +7,7 @@ import { ContactForm } from '@/components/forms/ContactForm';
 import { QuoteForm } from '@/components/forms/QuoteForm';
 import { businessContacts } from '@/config/business-contacts';
 import { gccCountries, serviceCatalog, warehouseCities } from '@/config/service-catalog';
+import { riyadhOffice } from '@/config/office-locations';
 
 export { AboutPage } from './AboutPage';
 
@@ -72,11 +73,32 @@ export function LocationsPage() {
         <ul className="az-link-tiles" data-stagger>{serviceCatalog.filter(s => s.featured).map(s => { const Icon = s.icon; return <li key={s.path}><Link href={s.path}><Icon size={20} aria-hidden="true" /><span>{s[locale].name}</span><ArrowUpRight size={16} aria-hidden="true" className="az-flip" /></Link></li>; })}</ul>
       </div>
     </section>
+
+    {/* Added last: the group's office in Riyadh (the travel business), kept apart from the logistics locations above. */}
+    <section className="az-section-tight az-loc-office" aria-labelledby="loc-office">
+      <div className="az-container">
+        <SectionHead eyebrow={T('Airzone Group office', 'مكتب مجموعة إيرزون')} id="loc-office"
+          title={T('Airzone Travel & Tourism office in Riyadh', 'مكتب إيرزون للسفر والسياحة في الرياض')}
+          text={T('The travel business of Airzone Group has its office in Al Malaz, Riyadh. It handles travel enquiries; logistics enquiries go to the Airzone Logistics team.', 'يقع مكتب إيرزون للسفر والسياحة، نشاط السفر في مجموعة إيرزون، في حي الملز بالرياض. يختص المكتب باستفسارات السفر، أما استفسارات الخدمات اللوجستية فيتولاها فريق إيرزون للخدمات اللوجستية.')} />
+        <SpotCard className="az-location-card az-loc-office-card">
+          <header><span className="az-city-icon"><MapPin size={22} aria-hidden="true" /></span><div><h3>{T('Riyadh office', 'مكتب الرياض')}</h3><p>{riyadhOffice.district[locale]}{T(', Riyadh', '، الرياض')}</p></div></header>
+          <ul className="az-checks">
+            <li><MapPin size={16} aria-hidden="true" />{locale === 'ar' ? riyadhOffice.addressAr : riyadhOffice.contact.officeAddress}</li>
+            <li><Clock size={16} aria-hidden="true" />{riyadhOffice.hoursText[locale]}</li>
+            {riyadhOffice.contact.phone && <li><Phone size={16} aria-hidden="true" /><a href={riyadhOffice.contact.phone.href} dir="ltr">{riyadhOffice.contact.phone.label}</a></li>}
+          </ul>
+          <div className="az-inline-actions">
+            <Link href={riyadhOffice.path} className="az-btn az-btn-navy az-btn-sm">{T('Office details and map', 'بيانات المكتب والخريطة')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
+            <a href={riyadhOffice.mapsListingUrl} className="az-btn az-btn-outline az-btn-sm" target="_blank" rel="noopener noreferrer">{T('Get directions', 'احصل على الاتجاهات')}<ArrowUpRight size={16} aria-hidden="true" className="az-flip" /><span className="sr-only">{T(' on Google Maps (opens in a new tab)', ' عبر خرائط Google (يفتح في نافذة جديدة)')}</span></a>
+          </div>
+        </SpotCard>
+      </div>
+    </section>
   </Layout>;
 }
 
 export function ContactPage() {
-  const { T } = useT();
+  const { locale, T } = useT();
   const logistics = businessContacts.logistics;
   const travel = businessContacts.travel;
   return <Layout closingCta={false}>
@@ -107,6 +129,7 @@ export function ContactPage() {
               {travel.emails.map(e => <li key={e}><Mail size={18} aria-hidden="true" /><span><a href={`mailto:${e}`} dir="ltr">{e}</a></span></li>)}
               {travel.phone && <li><Phone size={18} aria-hidden="true" /><span><a href={travel.phone.href} dir="ltr">{travel.phone.label}</a></span></li>}
               {travel.officeAddress && <li><MapPin size={18} aria-hidden="true" /><span dir="ltr">{travel.officeAddress}</span></li>}
+              <li><Clock size={18} aria-hidden="true" /><span>{riyadhOffice.hoursText[locale]}<Link href={riyadhOffice.path}>{T('Riyadh office: map and directions', 'مكتب الرياض: الخريطة والاتجاهات')}</Link></span></li>
             </ul>
             <Link href="/travel/enquiry" className="az-text-link">{T('Plan a trip', 'خطط لرحلة')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
           </div>

@@ -9,7 +9,7 @@ import { PrivacyChoicesButton } from '@/analytics/ConsentUi';
 import { photos, type Photo } from '@/config/photography';
 
 // Licence names in Arabic; Creative Commons codes stay as written, isolated left-to-right.
-const licenseAr: Record<string, string> = { 'Public domain': 'ملكية عامة', 'Unsplash License': 'رخصة Unsplash', 'Supplied by Airzone Logistics': 'مقدمة من إيرزون للخدمات اللوجستية' };
+const licenseAr: Record<string, string> = { 'Public domain': 'ملكية عامة', 'Unsplash License': 'رخصة Unsplash', 'Supplied by Airzone Logistics': 'مقدمة من إيرزون للخدمات اللوجستية', 'Supplied by Airzone Group': 'مقدمة من مجموعة إيرزون' };
 function License({ name, ar }: { name: string; ar: boolean }) {
   return ar && licenseAr[name] ? <>{licenseAr[name]}</> : <bdi dir="ltr">{name}</bdi>;
 }
@@ -87,6 +87,7 @@ export function Footer() {
           <li><Link href="/travel/enquiry">{T('Request a travel quote', 'اطلب عرض سعر للسفر')}</Link></li>
           <li><Link href="/callback">{T('Request a callback', 'اطلب معاودة الاتصال')}</Link></li>
           <li><Link href="/travel">{T('Airzone Travel & Tourism', 'إيرزون للسفر والسياحة')}</Link></li>
+          <li><Link href="/locations/riyadh">{T('Riyadh travel office', 'مكتب السفر في الرياض')}</Link></li>
         </ul>
       </nav>
       <div className="az-footer-col az-footer-contacts" id="footer-business-contacts">

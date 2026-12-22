@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
+import { RelatedGuides } from '@/components/RelatedGuides';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { Breadcrumbs, PhotoImg, SectionHead, SplitWords } from '@/components/ui-kit/Primitives';
 import { catalogByPath, warehouseCities } from '@/config/service-catalog';
@@ -178,7 +179,7 @@ const C = {
 };
 
 const freightMain: [string, PhotoKey][] = [
-  ['/logistics/air-freight', 'airCargoLoader'], ['/logistics/sea-freight', 'jeddahPort'],
+  ['/logistics/air-freight', 'airCargoLoader'], ['/logistics/sea-freight', 'containerShipSunset'],
   ['/logistics/exhibition-event-logistics', 'exhibitionStand'], ['/logistics/container-destuffing', 'containerYard'],
 ];
 const freightMore: [string, typeof Earth][] = [
@@ -243,7 +244,7 @@ export function LogisticsHub() {
     {/* Hero: a shipment's journey in real photography (LogisticsScene) behind the existing copy */}
     <LogisticsScene label={c.scene}
       shots={[
-        { photo: 'jeddahPort', label: c.shots[0], icon: <Stamp size={16} aria-hidden="true" /> },
+        { photo: 'containerShipSea', label: c.shots[0], icon: <Stamp size={16} aria-hidden="true" /> },
         { photo: 'semiOpenRoad', label: c.shots[1], icon: <Truck size={16} aria-hidden="true" /> },
         { photo: 'warehouseAisle', label: c.shots[2], icon: <Warehouse size={16} aria-hidden="true" /> },
       ]}
@@ -455,6 +456,8 @@ export function LogisticsHub() {
         </div>
       </div>
     </section>
+
+    <RelatedGuides path="/logistics" />
 
     {/* Final CTA */}
     <section className="tv-final lg-final" aria-labelledby="lg-final-title">

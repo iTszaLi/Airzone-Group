@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Compass, ListChecks, Mail, MapPin, MessageCircle, Phone, Plus, Scale,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Clock, Compass, ListChecks, Mail, MapPin, MessageCircle, Phone, Plus, Scale,
 } from 'lucide-react';
 import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
+import { RelatedGuides } from '@/components/RelatedGuides';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { Breadcrumbs, PageHero, PhotoImg, SectionHead, SplitWords } from '@/components/ui-kit/Primitives';
 import { TravelForm, presetTravelForm } from '@/components/forms/TravelForm';
+import { riyadhOffice } from '@/config/office-locations';
 import { goToTravelForm } from '@/components/layout/QuoteCta';
 import { TravelCta, useTravelWhatsApp } from '@/components/travel/TravelCta';
 import { TravelScene } from '@/components/travel/TravelScene';
@@ -385,12 +387,15 @@ export function TravelLanding() {
               {tc.phone && <li><Phone size={17} aria-hidden="true" /><div><small>{c.call}</small><a href={tc.phone.href} dir="ltr">{tc.phone.label}</a></div></li>}
               <li><Mail size={17} aria-hidden="true" /><div><small>{c.email}</small>{tc.emails.map(e => <a key={e} href={`mailto:${e}`} dir="ltr">{e}</a>)}</div></li>
               {tc.officeAddress && <li><MapPin size={17} aria-hidden="true" /><div><small>{c.office}</small><address dir="ltr">{tc.officeAddress}</address>{tc.mapsUrl && <a href={tc.mapsUrl} target="_blank" rel="noopener noreferrer">{c.directions}<ArrowUpRight size={14} aria-hidden="true" className="az-flip" /></a>}</div></li>}
+              <li><Clock size={17} aria-hidden="true" /><div><small>{locale === 'ar' ? 'ساعات العمل' : 'Opening hours'}</small><span>{riyadhOffice.hoursText[locale]}</span><Link href={riyadhOffice.path}>{locale === 'ar' ? 'صفحة مكتب الرياض' : 'Riyadh office page'}<ArrowRight size={14} aria-hidden="true" className="az-flip" /></Link></div></li>
             </ul>
             {wa && <a className="az-btn az-btn-primary" href={wa(c.waHello)} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" />{c.waChat}</a>}
           </div>
         </div>
       </div>
     </section>
+
+    <RelatedGuides path="/travel" />
 
     {/* Final CTA */}
     <section className="tv-final" aria-labelledby="tv-final-title">

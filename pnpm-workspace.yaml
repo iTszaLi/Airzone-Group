@@ -62,7 +62,8 @@ catalog:
   tailwind-merge: ^3.3.1
   tailwindcss: ^4.1.14
   tsx: ^4.21.0
-  vite: ^7.3.2
+  # 7.3.7 fixes dev-server advisories (launch-editor on Windows, server.fs.allow bypass)
+  vite: ^7.3.7
   wouter: ^3.3.5
   zod: ^3.25.76
 
@@ -83,3 +84,9 @@ overrides:
   js-yaml: '4.3.2'
   # GHSA-jqcg-44mw-7w3h: IP spoofing via IPv4-mapped IPv6 trust subnets (express dependency)
   proxy-addr: '^2.0.8'
+  # GHSA-27r3-jxmh-p828: DoS via trailing bytes after a compressed request body (express dependency)
+  body-parser: '^2.4.0'
+  # GHSA-6pq8-jhm2-2vcw: qs.stringify TypeError on crafted array elements (express dependency)
+  qs: '^6.16.1'
+  # GHSA-rxp7-6hxx-x8q5: quadratic-time IPv6 zone parsing (express-rate-limit dependency)
+  ip-address: '^10.7.4'

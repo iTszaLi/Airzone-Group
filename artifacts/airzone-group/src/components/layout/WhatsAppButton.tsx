@@ -2,8 +2,8 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { useBarePath, useLocale } from '@/site/locale';
 import { businessContacts, whatsappLink } from '@/config/business-contacts';
 
-/** Travel & Tourism pages; every other public page belongs to Airzone Logistics. */
-export const travelDivisionPath = (path: string) => path === '/travel' || path.startsWith('/travel/') || path === '/destinations';
+/** Travel & Tourism pages (with the destination guides and the Riyadh travel office); every other public page belongs to Airzone Logistics. */
+export const travelDivisionPath = (path: string) => path === '/travel' || path.startsWith('/travel/') || path === '/destinations' || path.startsWith('/destinations/') || path === '/locations/riyadh';
 
 /** The division the current page belongs to, for division-specific contacts and actions. */
 export function useDivision(): 'travel' | 'logistics' {
@@ -23,8 +23,8 @@ const copy = {
 
 /**
  * Floating WhatsApp button. The division comes from the route, so each page
- * opens its own team's chat: Travel on /travel and /destinations, Logistics
- * elsewhere. Numbers and messages live in config/business-contacts.ts.
+ * opens its own team's chat: Travel on /travel, /destinations and the Riyadh
+ * office page, Logistics elsewhere. Numbers and messages live in config/business-contacts.ts.
  */
 export function WhatsAppButton() {
   const { locale } = useLocale();

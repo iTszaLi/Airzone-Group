@@ -26,7 +26,7 @@ OUT = ROOT / "artifacts/airzone-group/public/assets/photo"
 UA = {"User-Agent": "AirzoneSiteBuild/1.0 (website build script)"}
 WIDTHS = (800, 1400, 1920)
 
-# base name -> Commons file title
+# base name -> Commons file title (and, for small originals, the widths to build)
 PHOTOS = [
     ('maldives-atolls', 'File:Baa atoll islands.JPG'),
     ('maldives-island-villas', 'File:Malediven Atoll Luftbild (28800485916).jpg'),
@@ -67,6 +67,23 @@ PHOTOS = [
     ('interactive-display-wall', 'File:A user performing gesture interactions with a Powerwall display at the University of Leeds.jpg'),
     ('flight-cases-truck', 'File:Nuit Boréale 2013 011.jpg'),
     ('air-cargo-loader', 'File:Aircraft cargo (ULD) loader in operaton.jpg'),
+    # Popular countries on /destinations (added 4 Nov 2026)
+    ('spain-seville-plaza', 'File:Plaza de España (Sevilla) - 01.jpg'),
+    ('usa-statue-of-liberty', 'File:Statue of Liberty 7.jpg', (800, 1400)),
+    # Abu Dhabi offer card (portrait 4:5 card), replaces abu-dhabi-mosque on 4 Nov 2026.
+    ('abu-dhabi-mosque-day', 'File:Abu dhabi, Moschea dello Sceicco Zayed, loggiati, pilastri, intarsi floreali in pietre dure 01.jpg', (640, 800, 1200)),
+    ('istanbul-blue-mosque', 'File:Blue Mosque Courtyard Dusk Wikimedia Commons.jpg'),
+    ('chichen-itza', 'File:Chichen Itza 3.jpg'),
+    ('london-westminster', 'File:Palace of Westminster from the dome on Methodist Central Hall.jpg'),
+    ('neuschwanstein', 'File:Schloss Neuschwanstein 2013.jpg'),
+    # Destination guides added with the master SEO brief (4 Nov 2026)
+    ('georgia-gergeti', 'File:Gergeti Trinity Church, Mountain pasture, Georgia.jpg'),
+    ('baku-old-city', 'File:Baku, Azerbaiyán, 2016-09-26, DD 211.jpg'),
+    ('thailand-phi-phi', 'File:Playa Maya, Ko Phi Phi, Tailandia, 2013-08-19, DD 13.JPG'),
+    ('kuala-lumpur-petronas', 'File:Kuala Lumpur Malaysia Petronas-Twin-Towers-01.jpg'),
+    ('singapore-marina-bay', 'File:Marina Bays Sands Hotel and skyline of the Central Business District Singapore.jpg'),
+    ('giza-pyramids', 'File:All Gizah Pyramids.jpg'),
+    ('taj-mahal', 'File:20191204 Taj Mahal Agra 0641 6555.jpg'),
 ]
 
 
@@ -89,11 +106,11 @@ def thumb_url(title: str) -> str:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     only = set(sys.argv[1:])
-    for base, title in PHOTOS:
+    for base, title, *sizes in PHOTOS:
         if only and base not in only:
             continue
         im = Image.open(io.BytesIO(fetch(thumb_url(title)))).convert("RGB")
-        for w in WIDTHS:
+        for w in (sizes[0] if sizes else WIDTHS):
             h = round(im.height * w / im.width)
             im.resize((w, h), Image.LANCZOS).save(OUT / f"{base}-{w}.webp", "WEBP", quality=74, method=6)
         print(f"{base}: 1920 x {round(im.height * 1920 / im.width)}")

@@ -208,6 +208,7 @@ export function AboutPage() {
             <h3>{t('Airzone Travel & Tourism', 'إيرزون للسفر والسياحة')}</h3>
             <p>{t('A separate business for flights, holidays, hotels and corporate travel, with its own team and Riyadh office. It does not handle cargo enquiries.', 'نشاط مستقل للطيران والعطلات والفنادق وسفر الأعمال، بفريقه ومكتبه في الرياض، ولا يتولى استفسارات الشحن.')}</p>
             <Link href="/travel" className="az-text-link">{t('Travel & Tourism', 'السفر والسياحة')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
+            <Link href="/locations/riyadh" className="az-text-link">{t('Riyadh office', 'مكتب الرياض')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
           </article>
         </div>
       </div>

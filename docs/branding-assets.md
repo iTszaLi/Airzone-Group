@@ -6,14 +6,19 @@ Only the company's supplied artwork is used. Originals stay unchanged in
 | Brand | Source file (original name) | Original pixels | Website treatment |
 | --- | --- | --- | --- |
 | Airzone Group (master identity) | `airzone_group_logo_1791705665605.png` ("airzone group logo.png") | 1738 × 905 | Empty white margins trimmed; proportional resize to 240/480/960 px (WebP + PNG); 1200 px PNG for structured data |
-| Airzone Logistics Services Est | `airzone_logo_1791705278769.png` ("airzone logo.png", letterhead) | 2170 × 725 | English name and globe only (same composition as the previously approved crop); Arabic registration panel and full-width rule excluded; 320/640/1280 px |
+| Airzone Logistics | `airzone_logistics_logo_2026.png` (supplied 22 Dec 2026; replaces the globe logo from the letterhead) | 1024 × 1024 | Even margin of its own navy background kept around the artwork; 160/320/640 px |
 | Airzone Travel and Tourism | `Airzone_travel_Logo_1791705915645.jpg` | 997 × 1024 | Margins trimmed; 160/320/640 px |
 
 Processing is deterministic (trim, proportional Lanczos resize, format
-conversion). Nothing is traced, retyped, recoloured or redrawn. The artwork has
-a white canvas; on dark surfaces (footer, about cards) logos sit on a white
+conversion). Nothing is traced, retyped, recoloured or redrawn. The Group and
+Travel artwork has a white canvas; on dark surfaces (footer, about cards) logos sit on a white
 plate rather than being colour-keyed, because the dark "GROUP" lettering would
-disappear on navy.
+disappear on navy. The Logistics artwork is the opposite: its lettering is white, so
+it is always shown on its own navy background, never on a white plate.
+
+The trailer and the vest in two service photos also carry the Logistics logo.
+`python scripts/rebrand-service-covers.py` rebuilds those photos from the
+originals and the current logo.
 
 ## Browser icons (favicon)
 
@@ -37,7 +42,8 @@ Regenerate all logo and icon files with:
 
 ```
 pip install pillow
-python scripts/prepare-brand-assets.py
+python scripts/prepare-brand-assets.py            # all logos and icons
+python scripts/prepare-brand-assets.py logistics  # only the Logistics logo
 ```
 
 Google decides when to refresh the favicon shown in search results; publishing

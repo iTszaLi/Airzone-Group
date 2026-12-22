@@ -254,7 +254,7 @@ export function LogisticsHub() {
       </div>}>
       <div className="az-container lg-hero-inner">
         <Breadcrumbs light items={[{ href: '/', label: c.crumbs[0] }, { label: c.crumbs[1] }]} />
-        <span className="lg-hero-logo" data-hero-item="eyebrow"><BrandLogo division="logistics" sizes="(max-width: 520px) 220px, 300px" /></span>
+        <span className="lg-hero-logo" data-hero-item="eyebrow"><BrandLogo division="logistics" sizes="140px" /></span>
         <p className="az-eyebrow az-eyebrow-light" data-hero-item="eyebrow">{c.eyebrow}</p>
         <h1 id="lg-hero-title"><SplitWords text={c.h1} start={1} /></h1>
         <p className="lg-hero-lead" data-hero-item="text">{c.lead}</p>

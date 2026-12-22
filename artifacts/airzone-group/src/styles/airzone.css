@@ -619,7 +619,7 @@ html[dir='rtl'] .az-field select { background-position: left 14px center; }
 .az-structure-card { display: grid; align-content: start; gap: 12px; padding: 28px; border-radius: var(--az-radius-lg); border: 1px solid var(--az-line); background: #fff; }
 .az-structure-card.is-group { border-top: 4px solid var(--az-green-500); }
 .az-structure-card .brand-logo-group { height: 72px; width: auto; }
-.az-structure-card .brand-logo-logistics { width: min(260px, 100%); }
+.az-structure-card .brand-logo-logistics { height: 112px; width: auto; border-radius: 12px; }
 .az-structure-card .brand-logo-travel { height: 88px; width: auto; }
 .az-structure-card p { margin: 0; color: var(--az-muted); line-height: 1.65; }
 .az-statement { background: var(--az-surface); }
@@ -900,7 +900,9 @@ html[dir='rtl'] .az-div-head h2 { letter-spacing: 0; line-height: 1.35; }
 .az-div-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(8, 24, 44, 0) 55%, rgba(8, 24, 44, .5) 100%); }
 .az-div-logo { position: absolute; z-index: 2; top: clamp(14px, 1.6vw, 20px); inset-inline-start: clamp(14px, 1.6vw, 20px); display: inline-flex; align-items: center; justify-content: center; padding: 7px 9px; border-radius: 11px; background: #fff; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .6); }
 .az-div-logo img { display: block; width: 64px; height: auto; }
-.az-div-logo-wide img { width: 200px; }
+/* The Logistics logo carries its own navy background (its lettering is white), so it fills the tile. */
+.az-div-logo-navy { padding: 0; overflow: hidden; background: #0f1825; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 12px 30px -14px rgba(0, 0, 0, .7); }
+.az-div-logo-navy img { width: 112px; }
 .az-div-body { flex: 1; display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 34px); }
 .az-div-body h3 { margin: 0; font: 700 clamp(24px, 2.2vw, 31px)/1.15 var(--az-head); letter-spacing: -.02em; }
 html[dir='rtl'] .az-div-body h3 { letter-spacing: 0; line-height: 1.4; }
@@ -976,7 +978,7 @@ html[dir='rtl'] .az-div-body h3 { letter-spacing: 0; line-height: 1.4; }
 @media (max-width: 520px) {
   .az-div-text { font-size: 15px; }
   .az-div-logo img { width: 56px; }
-  .az-div-logo-wide img { width: 168px; }
+  .az-div-logo-navy img { width: 94px; }
   .az-div-media { aspect-ratio: 16 / 10; }
   .az-div-links a { font-size: 14.5px; min-height: 48px; }
 }
@@ -1045,8 +1047,8 @@ html[dir='rtl'] .az-div-body h3 { letter-spacing: 0; line-height: 1.4; }
 html[dir='rtl'] .tv-hero::before { background: linear-gradient(270deg, rgba(6, 26, 51, .88) 0%, rgba(6, 26, 51, .62) 38%, rgba(6, 26, 51, .1) 72%), linear-gradient(0deg, rgba(6, 26, 51, .85) 0%, rgba(6, 26, 51, 0) 45%); }
 .tv-hero-inner { padding-block: clamp(40px, 7vw, 96px) clamp(96px, 11vw, 140px); }
 .tv-hero .az-crumbs { margin-bottom: clamp(20px, 4vw, 40px); }
-.lg-hero-logo { display: flex; width: max-content; max-width: 100%; padding: 10px 16px; border-radius: 12px; background: #fff; margin-bottom: 20px; box-shadow: 0 12px 32px -16px rgba(0, 0, 0, .6); }
-.lg-hero-logo img { display: block; width: clamp(190px, 20vw, 280px); height: auto; }
+.lg-hero-logo { display: flex; width: max-content; max-width: 100%; overflow: hidden; border-radius: 14px; background: #0f1825; margin-bottom: 20px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 12px 32px -16px rgba(0, 0, 0, .6); }
+.lg-hero-logo img { display: block; width: 124px; height: auto; }
 .tv-hero-logo { display: flex; width: max-content; padding: 6px 9px; border-radius: 10px; background: #fff; margin-bottom: 18px; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .55); }
 .tv-hero-logo img { width: 62px; height: auto; display: block; }
 .tv-hero h1 { margin: 10px 0 0; font: 700 clamp(40px, 6.2vw, 86px)/1.02 var(--az-head); letter-spacing: -.035em; max-width: 13ch; text-wrap: balance; color: #fff; }
@@ -2168,8 +2170,6 @@ html[dir='rtl'] .tv-hero.tv-scene-stage::before { background: linear-gradient(27
 .lg-scene-stage .lg-hero-inner { padding-block: calc(var(--az-header-h) + clamp(20px, 3.4vh, 44px)) clamp(24px, 4vh, 40px); }
 .lg-scene-stage .az-crumbs { margin-bottom: clamp(14px, 2.6vh, 30px); }
 .lg-scene-stage h1 { font-size: clamp(38px, min(5.6vw, 7.4vh), 78px); }
-.lg-scene-stage .lg-hero-logo { padding: 8px 14px; margin-bottom: 14px; }
-.lg-scene-stage .lg-hero-logo img { width: clamp(170px, 14vw, 220px); }
 .lg-scene-stage .lg-hero-lead { margin-top: 18px; }
 .lg-scene-stage .lg-hero-lead { text-shadow: 0 1px 14px rgba(6, 26, 51, .5); }
 .lg-scene-foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 16px 22px; border-top: 1px solid rgba(255, 255, 255, .16); }
@@ -2211,7 +2211,12 @@ html[dir='rtl'] .tv-hero.tv-scene-stage::before { background: linear-gradient(27
   .lg-scene-foot { position: static; flex-wrap: nowrap; padding-inline-end: max(0px, 88px - max(var(--az-gutter), (100vw - 1240px) / 2)); }
   .lg-scene-stage .lg-hero-place { position: absolute; z-index: 1; top: calc(var(--az-header-h) + clamp(16px, 2.6vh, 32px)); inset-inline-end: max(var(--az-gutter), (100% - 1240px) / 2); min-height: 34px; padding-inline: 12px 14px; border-radius: 999px; background: rgba(6, 26, 51, .58); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #dbe6f1; }
 }
-@media (max-height: 800px) and (min-width: 761px) { .lg-scene-stage .lg-hero-logo { display: none; } }
+/* Desktop: the logo sits under the place chip in the photograph's top corner, so it takes no height from the headline and fits short laptop screens. */
+@media (min-width: 761px) {
+  .lg-scene-copy { position: static; } /* still above the photographs: a flex item keeps its z-index */
+  .lg-scene-stage .lg-hero-logo { position: absolute; z-index: 1; top: calc(var(--az-header-h) + clamp(16px, 2.6vh, 32px) + 48px); inset-inline-end: max(var(--az-gutter), (100% - 1240px) / 2); margin: 0; }
+  .lg-scene-stage .lg-hero-logo img { width: clamp(96px, 14vh, 140px); }
+}
 /* Short phones: a slightly smaller headline, and the place line (the headline already says
    "Saudi Arabia & the GCC") steps aside so the step caption stays above the action bar. */
 @media (max-width: 760px) and (max-height: 760px) {

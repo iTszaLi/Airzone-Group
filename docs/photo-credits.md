@@ -124,7 +124,8 @@ Supplied by the company on 13 Oct 2026; the originals are kept unedited in `atta
 | quote-trailer-192 | "Request a quote" menu, Logistics option (192 x 144 crop of transportation-cover-1024 showing the Airzone Logistics trailer) | `attached_assets/service-covers/transportation-cover-original.webp` |
 | fleet/* (240/640/1024) | Homepage fleet showroom (nine vehicles) | `attached_assets/fleet/*-original.jpg`; studio background normalised by `artifacts/airzone-group/scripts/prepare-fleet-images.py` |
 
-- The 1024 px cover files are byte-identical to the originals. The 640 px versions are downscaled for phones.
+- The warehousing 1024 px cover is byte-identical to its original; smaller sizes are downscaled for phones.
+- In the customs clearance and transportation covers (and `quote-trailer-192`) the logo printed on the vest and on the trailer was replaced with the current Airzone Logistics logo on 22 Dec 2026 (`scripts/rebrand-service-covers.py`). The originals are unchanged.
 - The originals are 1024 px wide, so on large desktop screens they display slightly enlarged. Higher-resolution exports would be sharper.
 - The cover photos appear in the footer credits as "Supplied by Airzone Logistics". The fleet photos are described in `src/config/fleet.ts`.
 

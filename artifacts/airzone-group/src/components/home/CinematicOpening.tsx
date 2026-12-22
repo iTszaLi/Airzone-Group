@@ -259,7 +259,7 @@ function DivisionCard({ id, c, copy, media, whatsapp, phone }: {
       {media}
       {/* Covers the photo only while the scroll reveal plays (moved out of view by default, so without scripts it never shows). */}
       <span className="az-div-curtain" aria-hidden="true" />
-      <span className={`az-div-logo ${id === 'logistics' ? 'az-div-logo-wide' : ''}`}><BrandLogo division={id} sizes={id === 'logistics' ? '200px' : '64px'} /></span>
+      <span className={`az-div-logo ${id === 'logistics' ? 'az-div-logo-navy' : ''}`}><BrandLogo division={id} sizes={id === 'logistics' ? '112px' : '64px'} /></span>
     </div>
     <div className="az-div-body">
       <h3 id={`az-div-${id}`}><Link href={copy.href} className="az-div-title">{copy.name}<ArrowUpRight size={22} aria-hidden="true" className="az-flip" /></Link></h3>

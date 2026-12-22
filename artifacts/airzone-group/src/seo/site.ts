@@ -173,7 +173,7 @@ export function schemas(raw: string) {
     return { '@type': division === 'travel' ? 'TravelAgency' : 'Organization', '@id': division === 'travel' ? travelId : logisticsId,
       name: c.name, url: `${siteOrigin}/${division}`, parentOrganization: { '@id': groupId },
       ...(division === 'logistics' ? { legalName: 'Airzone Logistics Services Est', areaServed: gccCountries.map(g => ({ '@type': 'Country', name: g.en })) } : {}),
-      logo: `${siteOrigin}/assets/brand/airzone-${division}-logo-${division === 'travel' ? 640 : 1280}.png`,
+      logo: `${siteOrigin}/assets/brand/airzone-${division}-logo-640.png`,
       contactPoint: c.emails.map(email => ({ '@type': 'ContactPoint', email, contactType: 'customer enquiries' })),
       ...(c.socialLinks.length ? { sameAs: c.socialLinks.map(l => l.url) } : {}),
       ...(division === 'travel' ? { telephone: c.phone?.href.replace(/^tel:/, ''), address } : {}),

@@ -5,8 +5,10 @@ resizing and format conversion. No tracing, retyping, recolouring or redrawing.
 The original files in attached_assets/ are never modified.
 
 Usage (from the repository root):  python scripts/prepare-brand-assets.py
+       only the Logistics logo:    python scripts/prepare-brand-assets.py logistics
 Requires Pillow (pip install pillow).
 """
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -17,7 +19,7 @@ OUT = ROOT / "artifacts/airzone-group/public/assets/brand"
 PUBLIC = ROOT / "artifacts/airzone-group/public"
 
 GROUP_SRC = SRC / "airzone_group_logo_1791705665605.png"  # "airzone group logo.png" (1738x905)
-LOGISTICS_SRC = SRC / "airzone_logo_1791705278769.png"  # "airzone logo.png" letterhead (2170x725)
+LOGISTICS_SRC = SRC / "airzone_logistics_logo_2026.png"  # supplied 22 Dec 2026 on its own navy background (1024x1024)
 TRAVEL_SRC = SRC / "Airzone_travel_Logo_1791705915645.jpg"  # (997x1024)
 
 # Bump when favicon artwork changes so browsers do not keep a cached icon.
@@ -125,8 +127,16 @@ def square_icon(logo: Image.Image, size: int, fill_ratio: float) -> Image.Image:
     return canvas
 
 
+def logistics_logo() -> None:
+    """The supplied artwork with an even margin of its own navy background (its lettering is white)."""
+    save_widths(Image.open(LOGISTICS_SRC).convert("RGB").crop((131, 31, 907, 917)), "airzone-logistics-logo", [160, 320, 640])
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1:] == ["logistics"]:
+        logistics_logo()
+        return
 
     group = trim_white(Image.open(GROUP_SRC))
     print(f"Group logo trimmed to {group.size}")
@@ -138,12 +148,7 @@ def main() -> None:
     # Organization schema logo (≥112px, crawlable, stable URL).
     pad(group, 0.04).resize((1200, round(pad(group, 0.04).height * 1200 / pad(group, 0.04).width)), Image.LANCZOS).save(OUT / "airzone-group-logo-1200.png", optimize=True)
 
-    # Logistics: English name + globe only, exactly as previously approved.
-    # The Arabic registration panel and full-width rule are excluded.
-    letterhead = Image.open(LOGISTICS_SRC)
-    logistics = trim_white(letterhead.crop((20, 150, 1330, 465)))
-    print(f"Logistics crop {logistics.size}")
-    save_widths(pad(logistics, 0.02), "airzone-logistics-logo", [320, 640, 1280])
+    logistics_logo()
 
     travel = trim_white(Image.open(TRAVEL_SRC))
     print(f"Travel logo trimmed to {travel.size}")

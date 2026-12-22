@@ -198,7 +198,7 @@ export function AboutPage() {
             <p>{t('The parent group for our logistics business and our separate travel business.', 'المجموعة الأم لنشاطنا اللوجستي ونشاطنا المستقل في السفر.')}</p>
           </article>
           <article className="az-structure-card">
-            <BrandLogo division="logistics" sizes="260px" />
+            <BrandLogo division="logistics" sizes="112px" />
             <h3>{t('Airzone Logistics Services Est', 'مؤسسة إيرزون للخدمات اللوجستية')}</h3>
             <p>{t('Customs clearance support, transportation, freight coordination, warehousing and cargo handling for businesses. Local delivery runs under the Dayana name.', 'دعم التخليص الجمركي والنقل وتنسيق الشحن والتخزين ومناولة البضائع للشركات، ويُقدَّم التوصيل المحلي باسم Dayana.')}</p>
             <Link href="/logistics" className="az-text-link">{t('Logistics services', 'الخدمات اللوجستية')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>

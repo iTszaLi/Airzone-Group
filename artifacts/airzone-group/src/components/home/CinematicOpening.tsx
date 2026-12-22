@@ -251,6 +251,10 @@ function DivisionCard({ id, c, copy, media, whatsapp, phone }: {
   // (GSAP writes inline transforms on what it animates, which would cancel a CSS hover transform).
   return <article className={`az-div-panel az-div-${id}`} aria-labelledby={`az-div-${id}`} data-division={id}>
     <div className="az-div-card">
+      {/* Pointer-only layer that makes the photo and empty areas open the business page. Keyboard and
+          screen-reader users have the same link on the name below. It is separate from that link because
+          the scroll animation transforms the text, which would shrink a stretched link to the heading. */}
+      <Link href={copy.href} className="az-div-cover" tabIndex={-1} aria-hidden="true" />
     <div className="az-div-media">
       {media}
       {/* Covers the photo only while the scroll reveal plays (moved out of view by default, so without scripts it never shows). */}

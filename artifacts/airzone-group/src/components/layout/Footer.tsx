@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, MessageCircle, Linkedin, Instagram, Facebook, Youtube } from 'lucide-react';
+import { scrollToTop } from '@/motion/SmoothScroll';
 import { Link, LanguageSwitcher, useBarePath, useLocale } from '@/site/locale';
 import { usePageUpdated } from '@/seo/page-updated';
 import { BrandLogo } from '@/components/brand/BrandLogo';
@@ -47,7 +48,8 @@ export function Footer() {
   const { locale } = useLocale();
   const ar = locale === 'ar';
   const T = (en: string, a: string) => (ar ? a : en);
-  const updated = usePageUpdated(useBarePath());
+  const path = useBarePath();
+  const updated = usePageUpdated(path);
   const logistics = businessContacts.logistics;
   const travel = businessContacts.travel;
   const social = { LinkedIn: Linkedin, Instagram, Facebook, YouTube: Youtube, X: null } as const;
@@ -57,7 +59,11 @@ export function Footer() {
   return <footer id="site-footer" className="az-footer">
     <div className="az-container az-footer-grid">
       <div className="az-footer-brand">
-        <Link href="/" className="az-footer-logo" aria-label={T('Airzone Group home', 'مجموعة إيرزون — الصفحة الرئيسية')}><BrandLogo sizes="190px" decorative /></Link>
+        <Link href="/" className="az-footer-logo" aria-label={T('Airzone Group home', 'مجموعة إيرزون — الصفحة الرئيسية')}
+          onClick={e => {
+            // Already on the homepage the route does not change, so go back to the top here (as the header logo does).
+            if (path === '/' && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); scrollToTop(); }
+          }}><BrandLogo sizes="190px" decorative /></Link>
         <p>{T('Airzone Group is a Saudi business group. Airzone Logistics coordinates customs clearance, freight, road transportation and warehousing for businesses; Airzone Travel & Tourism is a separate travel business.', 'ترتّب مجموعة إيرزون النقل البري في المملكة ودول الخليج وحلول المقطورات الثقيلة وخدمة Dayana للتوصيل المحلي والتخزين المتحكم بحرارته وتنسيق الجمارك.')}</p>
         <p className="az-footer-place"><MapPin size={15} aria-hidden="true" />{T('Saudi Arabia · Serving the GCC', 'المملكة العربية السعودية · نخدم دول الخليج')}</p>
       </div>

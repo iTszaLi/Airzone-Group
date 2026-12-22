@@ -1,44 +1,42 @@
 /**
- * Approximate city coordinates for the illustrative GCC network graphic.
- * Warehouse cities are those stated by the business; GCC capitals mark
- * cross-border road destinations that are arranged route by route.
+ * Geography for the illustrative GCC network map. Warehouse cities are those stated by the
+ * business; the other markers are GCC destinations arranged route by route (city coordinates).
+ * `label` is where the name sits in map units, moved clear of the crowded Gulf coast and joined
+ * to its marker by a thin line; `side` says which edge of the name touches that point.
  */
-export type NetworkNode = { id: string; lat: number; lon: number; kind: 'warehouse' | 'gcc'; en: string; ar: string; label: 'top' | 'bottom' | 'left' | 'right' };
+export type NetworkNode = {
+  id: string; lat: number; lon: number; kind: 'warehouse' | 'gcc'; en: string; ar: string;
+  label: { x: number; y: number; side: 'left' | 'right' | 'center' };
+};
 
-export const nodes: NetworkNode[] = [
-  { id: 'riyadh', lat: 24.71, lon: 46.68, kind: 'warehouse', en: 'Riyadh', ar: 'الرياض', label: 'bottom' },
-  { id: 'dammam', lat: 26.42, lon: 50.09, kind: 'warehouse', en: 'Dammam', ar: 'الدمام', label: 'left' },
-  { id: 'jeddah', lat: 21.49, lon: 39.19, kind: 'warehouse', en: 'Jeddah', ar: 'جدة', label: 'bottom' },
-  { id: 'jubail', lat: 27.0, lon: 49.66, kind: 'warehouse', en: 'Jubail', ar: 'الجبيل', label: 'top' },
-  { id: 'kuwait', lat: 29.38, lon: 47.99, kind: 'gcc', en: 'Kuwait', ar: 'الكويت', label: 'top' },
-  { id: 'manama', lat: 26.23, lon: 50.59, kind: 'gcc', en: 'Bahrain', ar: 'البحرين', label: 'right' },
-  { id: 'doha', lat: 25.29, lon: 51.53, kind: 'gcc', en: 'Qatar', ar: 'قطر', label: 'bottom' },
-  { id: 'dubai', lat: 25.2, lon: 55.27, kind: 'gcc', en: 'UAE', ar: 'الإمارات', label: 'top' },
-  { id: 'muscat', lat: 23.59, lon: 58.41, kind: 'gcc', en: 'Oman', ar: 'عُمان', label: 'bottom' },
-];
+/** Map size in design units; matches the aspect ratio of .az-net-stage. */
+export const MAP = { width: 800, height: 460 };
 
-export const routes: [string, string][] = [
-  ['riyadh', 'dammam'], ['riyadh', 'jeddah'], ['dammam', 'jubail'],
-  ['dammam', 'kuwait'], ['dammam', 'manama'], ['dammam', 'doha'], ['riyadh', 'dubai'], ['dubai', 'muscat'],
-];
-
-/** Equirectangular projection into a 600 x 300 design space. */
+/** Flat map, about 34.5-61.5 E and 17.3-31.5 N, scaled so distances look right at this latitude. */
 export function project(lat: number, lon: number) {
-  return { x: (lon - 37) * 26, y: (31 - lat) * 26 };
+  return { x: (lon - 34.5) * 29.6, y: (31.5 - lat) * 32.45 };
 }
 
-/**
- * Simplified Arabian Peninsula coastline as [lon, lat] points, from the Gulf of
- * Aqaba around the Red Sea, Arabian Sea and Gulf coasts to the head of the
- * Gulf. Coastlines only (no political borders); approximate, for context.
- */
-export const coastline: [number, number][] = [
-  [34.95, 29.55], [35.3, 28.0], [35.7, 27.3], [36.45, 26.2], [37.27, 25.05], [38.06, 24.09], [39.03, 22.8], [39.17, 21.5],
-  [40.0, 20.4], [40.9, 19.1], [41.6, 18.0], [42.55, 16.9], [42.8, 15.5], [43.25, 13.3], [43.5, 12.65], [45.0, 12.8],
-  [47.0, 13.6], [49.13, 14.54], [52.2, 15.6], [54.1, 17.0], [55.6, 17.9], [56.8, 18.7], [57.8, 19.0], [58.8, 20.6],
-  [59.8, 22.5], [58.6, 23.6], [57.6, 23.9], [56.75, 24.35], [56.35, 25.1], [56.35, 26.0], [56.4, 26.4], [55.95, 25.8],
-  [55.3, 25.25], [54.35, 24.45], [53.6, 24.1], [52.7, 24.15], [51.6, 24.3], [51.6, 24.6], [51.55, 25.3], [51.35, 26.1],
-  [51.05, 26.0], [50.8, 25.5], [50.85, 24.75], [50.2, 25.6], [50.2, 26.2], [50.1, 26.45], [49.65, 27.0], [49.3, 27.4],
-  [48.85, 27.7], [48.5, 28.4], [48.2, 29.1], [48.0, 29.35], [47.9, 29.6], [48.0, 29.95],
+export const nodes: NetworkNode[] = [
+  { id: 'jeddah', lat: 21.49, lon: 39.19, kind: 'warehouse', en: 'Jeddah', ar: 'جدة', label: { x: 160, y: 325, side: 'left' } },
+  { id: 'riyadh', lat: 24.71, lon: 46.68, kind: 'warehouse', en: 'Riyadh', ar: 'الرياض', label: { x: 361, y: 256, side: 'center' } },
+  { id: 'dammam', lat: 26.42, lon: 50.09, kind: 'warehouse', en: 'Dammam', ar: 'الدمام', label: { x: 398, y: 160, side: 'right' } },
+  { id: 'jubail', lat: 27.0, lon: 49.66, kind: 'warehouse', en: 'Jubail', ar: 'الجبيل', label: { x: 376, y: 108, side: 'right' } },
+  { id: 'kuwait', lat: 29.38, lon: 47.99, kind: 'gcc', en: 'Kuwait', ar: 'الكويت', label: { x: 399, y: 34, side: 'center' } },
+  { id: 'manama', lat: 26.23, lon: 50.59, kind: 'gcc', en: 'Bahrain', ar: 'البحرين', label: { x: 520, y: 112, side: 'left' } },
+  { id: 'doha', lat: 25.29, lon: 51.53, kind: 'gcc', en: 'Qatar', ar: 'قطر', label: { x: 538, y: 160, side: 'left' } },
+  { id: 'dubai', lat: 25.2, lon: 55.27, kind: 'gcc', en: 'UAE', ar: 'الإمارات', label: { x: 655, y: 209, side: 'left' } },
+  { id: 'muscat', lat: 23.59, lon: 58.41, kind: 'gcc', en: 'Oman', ar: 'عُمان', label: { x: 708, y: 293, side: 'center' } },
 ];
-export const bahrain: [number, number][] = [[50.45, 26.25], [50.62, 26.25], [50.65, 25.95], [50.55, 25.8], [50.45, 26.0], [50.45, 26.25]];
+
+/** [from, to, bend]: bend curves the line, as a share of its length (positive = towards the south). */
+export const routes: [string, string, number][] = [
+  ['jeddah', 'riyadh', -0.12], ['riyadh', 'dammam', 0.1], ['dammam', 'jubail', 0], ['jubail', 'kuwait', 0.08],
+  ['dammam', 'manama', 0], ['dammam', 'doha', 0.22], ['riyadh', 'dubai', 0.2], ['dubai', 'muscat', 0.12],
+];
+
+/**
+ * Land around the Arabian Peninsula, already in map units. Land only, no political borders.
+ * Generated from Natural Earth 1:50m land (public domain), simplified and clipped to the map.
+ */
+export const LAND = 'M810,206.2L806.4,206.4L800.2,204.6L796.6,207.6L774.4,201.8L772.2,197.5L769.9,196.8L766.6,200.8L755.5,198.4L743.4,197.8L738.7,195.3L726.6,197.4L719.2,192.9L711.3,191.7L701.6,191.7L693.7,188.5L689.6,189.7L687.7,187.4L675.9,185.3L672.1,177.3L672,173.3L669.1,166.4L668.2,156.4L665.5,149.1L660.5,143.1L647,139.5L639.9,141.4L634.7,144.8L626.1,146.7L619.4,153.5L615.5,153L603.7,160.4L596.2,161.9L592.6,159.4L584.5,155.9L579.3,154.7L568.5,154.9L562.6,150.8L561.1,147.9L547.1,141.4L538.5,135.5L535.8,130L532.1,126L523.7,122.7L518.9,119.3L508.1,118.6L503.7,116.5L496.6,109.3L496.6,106.5L491.2,96.9L490.2,90L484.5,85.3L484.8,79.1L478.8,76.4L478.1,67.5L463.8,51.3L460.9,42.2L458.3,41.9L445.7,47.8L441.9,44.4L430.9,38.7L429.3,36.5L434.8,36.5L435.9,33.3L429.3,32.3L430.3,34.1L426.7,35.8L426.8,44.8L424.2,47.5L419.5,47.8L413.1,50.7L403.8,47.4L399.1,48.3L399.7,54L403.9,62.6L398.7,61.1L391.4,67.6L395,69.3L401.1,69.6L405.1,81.8L409.6,88.8L414.3,99L418.2,109.3L422.5,114.9L424.2,120L423.2,122.5L426.4,125.6L436.2,130.1L434.4,131.8L441.2,140.1L445.1,141.1L450.5,147.5L458.3,151.6L463.2,157L459.6,155.8L459.6,161.4L464.3,165.3L465.2,168.5L463.4,175.2L459.7,174.9L462.6,183.5L467.1,192.5L472.3,197.2L475.3,208.1L482.6,217.8L483.8,214.6L481.8,205.2L481.4,196.5L484.6,191.1L488.5,179.1L496.2,173.5L499.9,178.1L504.5,181.7L505.3,185.6L502.8,193.9L506.2,206.1L505.8,212.1L501.1,221.7L496.3,223.7L500.5,224.9L497.6,232.3L508.1,235.2L511.1,235.1L511.8,240.9L515.3,243.9L525.4,243.5L537.2,238.3L548.4,238.6L557.3,240.2L574.1,240.9L589,234.3L593,226.2L599.3,217.1L609.7,209.6L615.7,203.2L616.3,201.2L622.2,194.8L634.7,185.2L641.3,171.7L645.5,170.8L647.6,166.9L649.1,167.9L647.5,184.8L645.3,189.8L647.2,192.4L647.4,210.3L650.9,220.1L655.4,228.1L663.4,238.5L672.5,245.9L684,249.8L699.2,252.6L705.2,255.6L712.7,255L718.5,259.1L726.1,271.6L730.9,276.8L734.4,282.6L741.1,289.5L749.6,291.7L748.8,301.1L744.5,309.9L740.5,315.3L736.2,324.5L727.2,331.3L722.1,337.1L716,347L709.6,360L701.8,359.4L702.9,353.7L698.6,354.7L691.5,365.3L687.1,385.9L688.5,391.6L690,405.1L686,407L671.3,408.8L660.8,413.6L655.8,419L652.7,432.7L647.7,438.5L644.4,439.7L625,441.8L621,443.2L614.4,451.5L615.5,458.1L611.9,465.4L608.7,469.2L606,470L595.3,470L595.3,470L594,469.5L585.7,470L236.5,470L236.5,470L233.4,466.5L230.7,456.4L223.6,448.8L214.6,441.8L207.4,429.8L205.2,423.4L199.2,416.1L195.9,402.9L189.8,389.7L186.2,384.6L185.2,381.1L181.1,378.9L177,373.4L165.2,364.5L159.3,363.7L154.8,360.5L151.3,356.4L147.7,349.3L141.3,341.6L136,330.7L137.6,323.9L132.8,312.1L134.2,301.7L136,295.5L133.4,283.3L127.2,274.3L124.5,265.9L117.4,252.7L112.1,246.3L101.3,237.4L98.3,237.3L95.1,234.4L90.1,233.9L84,223.4L79.3,216.8L81.9,212.2L78.5,201.5L71.6,190.1L66.9,186.6L64.4,177.2L59.7,175.1L51.8,159.2L45.3,149.9L40,143.7L37.4,137.6L32,132L27.3,122.2L20.2,112.4L17.1,110.7L6.5,109.3L3.7,111.5L3.4,108.8L8.2,97.1L8.9,90.2L14.3,65.4L14,63.1L7,72.3L3.4,89L-1.6,102L-3,113L-8.3,121.2L-10,120.5L-10,6.6L-10,6.6L-9.6,6.4L-0.5,-3L3.6,-10L810,-10ZM-10,167.4L-5.1,177.7L1.9,188.5L5.4,196.6L10.5,206.4L20.6,228L28.9,238.3L38,245.4L30.8,245.9L29.8,250.6L30.3,261.5L31.5,267L35.4,277.6L41.8,284.3L51.2,287.8L56.7,295.5L69,305.1L70.1,307.7L70.6,315.8L71.9,321.7L76.4,330.2L80.3,334.7L81.7,339.5L78.5,337.4L79.1,349.4L80.7,355.1L79.5,360.4L79.7,369.3L81.8,380L81.3,386.7L84.7,402.7L87.9,411.4L91.8,414.8L95.6,415.6L101.3,420L109.6,430L113.4,431L120.5,435.7L130.6,456.7L134.6,470L-10,470ZM71.1,198.5L65.8,193.6L71.7,197.1ZM62,187.8L62,187.8L62,187.8ZM557.4,235L553.3,233.9L560.8,231.3ZM717,366.1L714.5,366.3L714.6,362.2L718.9,357.1L721.8,351.1L723.8,356.4L720.3,359.4ZM536.2,234L536.2,234L536.2,234ZM642,148.6L635,155.7L631.9,154.7L619.4,159.6L617.1,157.4L629.4,152.1L629.3,147.7L633.6,148.9L642.7,145.9ZM575,237.6L571.3,239L566.4,237.9L572.3,235ZM476.8,182.3L475.8,184.8L472.6,179.6L472.7,171.1L476.1,170.7ZM407.7,60.9L405,61.3L402,55.2L405.1,49.3L409.9,55.7ZM591,229L591,229L591,229Z';

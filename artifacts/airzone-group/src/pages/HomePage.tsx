@@ -363,7 +363,8 @@ export function HomePage() {
     </section>
 
     {/* FAQ: English only until the Arabic pages are reviewed. Answers restate facts published elsewhere on the site. */}
-    {!ar && <section className="az-section pk-section pk-faq" aria-labelledby="az-faq-title">
+    {/* A region, not a <section>: the language switch matches sections by order in both languages. */}
+    {!ar && <div className="az-section pk-section pk-faq" role="region" aria-labelledby="az-faq-title">
       <div className="az-container pk-faq-grid">
         <SectionHead eyebrow="Questions" title="What businesses ask us" id="az-faq-title" />
         <div className="pk-acc">
@@ -373,7 +374,7 @@ export function HomePage() {
           </details>)}
         </div>
       </div>
-    </section>}
+    </div>}
 
     {/* Contact */}
     <section className="az-section az-home-contact" aria-labelledby="az-contact-title" id="contact">

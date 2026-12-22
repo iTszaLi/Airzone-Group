@@ -11,7 +11,7 @@ and customs support. It also hosts the separate Airzone Travel & Tourism pages.
 | --- | --- |
 | Monorepo | pnpm workspaces (pnpm 10), Node.js 24, TypeScript 5.9 |
 | Website (`artifacts/airzone-group`) | React 19, Vite 7, wouter, Tailwind CSS 4 + custom design system (`src/styles/airzone.css`), SSR prerender of every public route |
-| Motion and media | GSAP + ScrollTrigger, Lenis, Motion for React (`motion/react`), Swiper, Three.js, Lucide icons |
+| Motion and media | GSAP + ScrollTrigger, Lenis, Motion for React (`motion/react`), Swiper, Lucide icons |
 | API (`artifacts/api-server`) | Express 5, Zod (OpenAPI-generated), Drizzle ORM + PostgreSQL, Clerk (admin) |
 | Shared libs (`lib/*`) | OpenAPI spec, generated React Query client, Zod schemas, DB schema |
 

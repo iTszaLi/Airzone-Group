@@ -193,18 +193,18 @@ export function AboutPage() {
       <div className="az-container">
         <div className="az-structure ab-structure" data-stagger>
           <article className="az-structure-card is-group">
-            <BrandLogo sizes="220px" />
+            <BrandLogo sizes="96px" />
             <h3>{t('Airzone Group', 'مجموعة إيرزون')}</h3>
             <p>{t('The parent group for our logistics business and our separate travel business.', 'المجموعة الأم لنشاطنا اللوجستي ونشاطنا المستقل في السفر.')}</p>
           </article>
           <article className="az-structure-card">
-            <BrandLogo division="logistics" sizes="112px" />
+            <span className="az-structure-icon" aria-hidden="true"><Truck size={26} /></span>
             <h3>{t('Airzone Logistics Services Est', 'مؤسسة إيرزون للخدمات اللوجستية')}</h3>
             <p>{t('Customs clearance support, transportation, freight coordination, warehousing and cargo handling for businesses. Local delivery runs under the Dayana name.', 'دعم التخليص الجمركي والنقل وتنسيق الشحن والتخزين ومناولة البضائع للشركات، ويُقدَّم التوصيل المحلي باسم Dayana.')}</p>
             <Link href="/logistics" className="az-text-link">{t('Logistics services', 'الخدمات اللوجستية')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
           </article>
           <article className="az-structure-card">
-            <BrandLogo division="travel" sizes="120px" />
+            <span className="az-structure-icon is-travel" aria-hidden="true"><Plane size={26} /></span>
             <h3>{t('Airzone Travel & Tourism', 'إيرزون للسفر والسياحة')}</h3>
             <p>{t('A separate business for flights, holidays, hotels and corporate travel, with its own team and Riyadh office. It does not handle cargo enquiries.', 'نشاط مستقل للطيران والعطلات والفنادق وسفر الأعمال، بفريقه ومكتبه في الرياض، ولا يتولى استفسارات الشحن.')}</p>
             <Link href="/travel" className="az-text-link">{t('Travel & Tourism', 'السفر والسياحة')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>

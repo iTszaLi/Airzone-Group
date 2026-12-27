@@ -12,8 +12,8 @@ export function seoHead(raw: string, preview = false) {
       meta('og:site_name', 'Airzone Group', true), meta('og:locale', m.locale === 'ar' ? 'ar_SA' : 'en_US', true),
       meta('og:locale:alternate', m.locale === 'ar' ? 'en_US' : 'ar_SA', true),
       meta('twitter:card', 'summary_large_image'), meta('twitter:title', m.title), meta('twitter:description', m.description),
-      meta('og:image', `${siteOrigin}/assets/brand/social-share-v2.png`, true), meta('og:image:width', '1200', true), meta('og:image:height', '630', true),
-      meta('og:image:alt', 'Airzone Group logo', true), meta('twitter:image', `${siteOrigin}/assets/brand/social-share-v2.png`),
+      meta('og:image', `${siteOrigin}/assets/brand/social-share-v3.png`, true), meta('og:image:width', '1200', true), meta('og:image:height', '630', true),
+      meta('og:image:alt', 'Airzone Logistics logo', true), meta('twitter:image', `${siteOrigin}/assets/brand/social-share-v3.png`),
       ...(m.canonical ? [meta('og:url', m.canonical, true), `<link data-airzone-seo rel="canonical" href="${escape(m.canonical)}">`] : []),
       alt, ...schemas(raw).map(s => `<script data-airzone-seo type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`),
     ].join('\n');

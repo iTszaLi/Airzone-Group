@@ -6,7 +6,7 @@ import {
   UpdateAdminSiteSettingsResponse,
 } from "@workspace/api-zod";
 import { databaseConfigured, db, siteSettingsTable } from "@workspace/db";
-import { requireAdmin, type AirzoneAdminRole } from "../middlewares/adminAuth";
+import { logAdminChange, requireAdmin, type AirzoneAdminRole } from "../middlewares/adminAuth";
 
 const router: IRouter = Router();
 
@@ -69,6 +69,7 @@ router.patch("/admin/settings", requireAdmin, async (req, res): Promise<void> =>
       set: { ...values, updatedAt: new Date() },
     })
     .returning();
+  logAdminChange(req, res, "settings.update", 1, keys);
   res.json(UpdateAdminSiteSettingsResponse.parse(publicSettings(row)));
 });
 

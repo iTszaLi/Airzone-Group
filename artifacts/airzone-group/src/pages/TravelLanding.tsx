@@ -235,7 +235,6 @@ export function TravelLanding() {
     <TravelScene label={c.scene} cue={<a href="#tv-planner" className="tv-scroll"><span>{c.scroll}</span><ArrowDown size={16} aria-hidden="true" /></a>}>
       <div className="az-container tv-hero-inner">
         <Breadcrumbs light items={[{ href: '/', label: c.crumbs[0] }, { label: c.crumbs[1] }]} />
-        <span className="tv-hero-logo" data-hero-item="eyebrow"><BrandLogo division="travel" sizes="84px" /></span>
         <p className="az-eyebrow az-eyebrow-light" data-hero-item="eyebrow">{c.eyebrow}</p>
         <h1 id="tv-hero-title"><SplitWords text={c.h1} start={1} /></h1>
         <p className="tv-hero-lead" data-hero-item="text">{c.lead}</p>
@@ -381,7 +380,7 @@ export function TravelLanding() {
             <div className="tv-ticket-form"><TravelForm /></div>
           </div>
           <div className="tv-contact-card" data-division="travel">
-            <span className="tv-contact-logo"><BrandLogo division="travel" sizes="72px" /></span>
+            <span className="tv-contact-logo"><BrandLogo sizes="92px" /></span>
             <h3>{c.contactHead}</h3>
             <ul>
               {tc.phone && <li><Phone size={17} aria-hidden="true" /><div><small>{c.call}</small><a href={tc.phone.href} dir="ltr">{tc.phone.label}</a></div></li>}
@@ -428,7 +427,7 @@ export function TravelEnquiryPage() {
       <div className="az-container tv-contact-grid">
         <div className="tv-ticket"><div className="tv-ticket-form"><TravelForm source="Website travel enquiry page" /></div></div>
         <div className="tv-contact-card" data-division="travel">
-          <span className="tv-contact-logo"><BrandLogo division="travel" sizes="72px" /></span>
+          <span className="tv-contact-logo"><BrandLogo sizes="92px" /></span>
           <h2>{T('Airzone Travel & Tourism', 'إيرزون للسفر والسياحة')}</h2>
           <ul>
             {tc.phone && <li><Phone size={17} aria-hidden="true" /><div><small>{T('Call the travel team', 'اتصل بفريق السفر')}</small><a href={tc.phone.href} dir="ltr">{tc.phone.label}</a></div></li>}

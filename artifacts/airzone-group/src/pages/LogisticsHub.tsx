@@ -6,7 +6,6 @@ import {
 import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
 import { RelatedGuides } from '@/components/RelatedGuides';
-import { BrandLogo } from '@/components/brand/BrandLogo';
 import { Breadcrumbs, PhotoImg, SectionHead, SplitWords } from '@/components/ui-kit/Primitives';
 import { catalogByPath, warehouseCities } from '@/config/service-catalog';
 import { LogisticsScene } from '@/components/logistics/LogisticsScene';
@@ -254,7 +253,6 @@ export function LogisticsHub() {
       </div>}>
       <div className="az-container lg-hero-inner">
         <Breadcrumbs light items={[{ href: '/', label: c.crumbs[0] }, { label: c.crumbs[1] }]} />
-        <span className="lg-hero-logo" data-hero-item="eyebrow"><BrandLogo division="logistics" sizes="140px" /></span>
         <p className="az-eyebrow az-eyebrow-light" data-hero-item="eyebrow">{c.eyebrow}</p>
         <h1 id="lg-hero-title"><SplitWords text={c.h1} start={1} /></h1>
         <p className="lg-hero-lead" data-hero-item="text">{c.lead}</p>

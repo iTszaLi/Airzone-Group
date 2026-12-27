@@ -42,7 +42,7 @@ export function GccNetwork() {
       </div>
     </div>
     <figcaption className="az-net-legend">
-      <span><i className="az-dot az-dot-green" />{ar ? 'مدن المستودعات المتحكم بحرارتها' : 'Temperature-controlled warehouse cities'}</span>
+      <span><i className="az-dot az-dot-orange" />{ar ? 'مدن المستودعات المتحكم بحرارتها' : 'Temperature-controlled warehouse cities'}</span>
       <span><i className="az-dot az-dot-blue" />{ar ? 'وجهات خليجية، تُؤكَّد لكل مسار' : 'GCC destinations, confirmed route by route'}</span>
       <small>{ar ? 'رسم توضيحي؛ المسارات لا تمثل جداول ثابتة.' : 'Illustrative only; routes are not fixed schedules.'}</small>
     </figcaption>

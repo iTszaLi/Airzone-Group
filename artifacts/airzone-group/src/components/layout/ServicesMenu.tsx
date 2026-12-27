@@ -3,7 +3,6 @@ import { m } from 'motion/react';
 import { ArrowRight, BedDouble, BriefcaseBusiness, ChevronDown, Landmark, Palmtree, Plane, Stamp, Truck } from 'lucide-react';
 import { Link, useLocale } from '@/site/locale';
 import { serviceCatalog, serviceGroups, type ServiceGroup } from '@/config/service-catalog';
-import { BrandLogo } from '@/components/brand/BrandLogo';
 
 /** Airzone Travel & Tourism services shown in the menu's travel zone (existing /travel/* pages). */
 const travelServices: [string, typeof Plane, string, string][] = [
@@ -99,7 +98,7 @@ export function ServicesMenu({ path, active, onNavigate, variant }: {
       </div>
       <div className="az-mm-zone is-travel" role="group" aria-labelledby={`${panelId}-tv`}>
         <Link href="/travel" className="az-mm-travel-head" onClick={choose} data-testid="link-business-travel">
-          <span className="az-mm-business-logo"><BrandLogo division="travel" sizes="64px" decorative /></span>
+          <span className="az-mm-icon"><Plane size={20} aria-hidden="true" /></span>
           <span><b id={`${panelId}-tv`}>{ar ? 'إيرزون للسفر والسياحة' : 'Airzone Travel & Tourism'}</b><small>{ar ? 'الطيران والعطلات والفنادق وسفر الأعمال.' : 'Flights, holidays, hotels and corporate travel.'}</small></span>
         </Link>
         <ul>

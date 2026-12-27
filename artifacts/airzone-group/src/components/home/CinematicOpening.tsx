@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Phone, Plane, Truck } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Link, useLocale } from '@/site/locale';
 import { BrandLogo } from '@/components/brand/BrandLogo';
@@ -101,7 +101,7 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
   const divisions = useRef<HTMLElement>(null);
 
   // The header's look over the scene (transparent, then glass that follows the section underneath)
-  // is handled by the Header itself (data-tone / data-lift).
+  // is handled by the Header itself (data-lift).
 
   useEffect(() => {
     if (reduced) return;
@@ -215,8 +215,7 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
       <div className="az-div-glow" aria-hidden="true" />
       <div className="az-container az-div-inner">
         <div className="az-div-head">
-          {/* Parent brand: the official Airzone Group logo on its white plate (its dark lettering needs a light ground). */}
-          <span className="az-div-brand"><BrandLogo division="group" sizes="(max-width: 520px) 180px, 220px" /></span>
+          <span className="az-div-brand"><BrandLogo sizes="150px" /></span>
           <h2 id="az-div-title">{c.title}</h2>
           <p className="az-div-lead">{c.lead}</p>
         </div>
@@ -237,7 +236,7 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
 type Copy = (typeof C)['en'] | (typeof C)['ar'];
 
 /**
- * One business of the group: photo and official logo, what it does, its main services
+ * One business of the group: photo, what it does, its main services
  * (crawlable links), one primary enquiry and direct WhatsApp / phone contacts for that
  * business only. data-division keeps the click analytics attributed to the right team.
  */
@@ -259,7 +258,7 @@ function DivisionCard({ id, c, copy, media, whatsapp, phone }: {
       {media}
       {/* Covers the photo only while the scroll reveal plays (moved out of view by default, so without scripts it never shows). */}
       <span className="az-div-curtain" aria-hidden="true" />
-      <span className={`az-div-logo ${id === 'logistics' ? 'az-div-logo-navy' : ''}`}><BrandLogo division={id} sizes={id === 'logistics' ? '112px' : '64px'} /></span>
+      <span className="az-div-mark" aria-hidden="true">{id === 'travel' ? <Plane size={24} /> : <Truck size={24} />}</span>
     </div>
     <div className="az-div-body">
       <h3 id={`az-div-${id}`}><Link href={copy.href} className="az-div-title">{copy.name}<ArrowUpRight size={22} aria-hidden="true" className="az-flip" /></Link></h3>

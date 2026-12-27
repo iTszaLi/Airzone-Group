@@ -59,11 +59,11 @@ export function Footer() {
   return <footer id="site-footer" className="az-footer">
     <div className="az-container az-footer-grid">
       <div className="az-footer-brand">
-        <Link href="/" className="az-footer-logo" aria-label={T('Airzone Group home', 'مجموعة إيرزون — الصفحة الرئيسية')}
+        <Link href="/" className="az-footer-logo" aria-label={T('Airzone Logistics — Home', 'إيرزون للخدمات اللوجستية — الصفحة الرئيسية')}
           onClick={e => {
             // Already on the homepage the route does not change, so go back to the top here (as the header logo does).
             if (path === '/' && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); scrollToTop(); }
-          }}><BrandLogo sizes="190px" decorative /></Link>
+          }}><BrandLogo sizes="172px" decorative /></Link>
         <p>{T('Airzone Group is a Saudi business group. Airzone Logistics coordinates customs clearance, freight, road transportation and warehousing for businesses; Airzone Travel & Tourism is a separate travel business.', 'ترتّب مجموعة إيرزون النقل البري في المملكة ودول الخليج وحلول المقطورات الثقيلة وخدمة Dayana للتوصيل المحلي والتخزين المتحكم بحرارته وتنسيق الجمارك.')}</p>
         <p className="az-footer-place"><MapPin size={15} aria-hidden="true" />{T('Saudi Arabia · Serving the GCC', 'المملكة العربية السعودية · نخدم دول الخليج')}</p>
       </div>

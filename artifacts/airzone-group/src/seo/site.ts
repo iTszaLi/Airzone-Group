@@ -16,6 +16,8 @@ import { photos, type Photo } from '../config/photography';
 
 // User-selected target hostname. Publishing/DNS/TLS must be verified separately.
 export const siteOrigin = 'https://airzonegroup.com';
+/** The one official logo, for every organization in the structured data. */
+const officialLogo = `${siteOrigin}/assets/brand/airzone-logo-v3-1024.png`;
 export type Locale = 'en' | 'ar';
 type Copy = [string, string];
 export type Page = { en: Copy; ar: Copy; indexable: boolean; updated?: string };
@@ -173,7 +175,7 @@ export function schemas(raw: string) {
     return { '@type': division === 'travel' ? 'TravelAgency' : 'Organization', '@id': division === 'travel' ? travelId : logisticsId,
       name: c.name, url: `${siteOrigin}/${division}`, parentOrganization: { '@id': groupId },
       ...(division === 'logistics' ? { legalName: 'Airzone Logistics Services Est', areaServed: gccCountries.map(g => ({ '@type': 'Country', name: g.en })) } : {}),
-      logo: `${siteOrigin}/assets/brand/airzone-${division}-logo-640.png`,
+      logo: officialLogo,
       contactPoint: c.emails.map(email => ({ '@type': 'ContactPoint', email, contactType: 'customer enquiries' })),
       ...(c.socialLinks.length ? { sameAs: c.socialLinks.map(l => l.url) } : {}),
       ...(division === 'travel' ? { telephone: c.phone?.href.replace(/^tel:/, ''), address } : {}),
@@ -186,7 +188,7 @@ export function schemas(raw: string) {
     };
   };
   const graph: object[] = [
-    { '@type': 'Organization', '@id': groupId, name: 'Airzone Group', alternateName: 'مجموعة إيرزون', url: siteOrigin, logo: `${siteOrigin}/assets/brand/airzone-group-logo-1200.png`,
+    { '@type': 'Organization', '@id': groupId, name: 'Airzone Group', alternateName: 'مجموعة إيرزون', url: siteOrigin, logo: officialLogo,
       description: m.locale === 'ar' ? 'مجموعة أعمال سعودية تضم إيرزون للخدمات اللوجستية وإيرزون للسفر والسياحة.' : 'Saudi business group comprising Airzone Logistics and Airzone Travel & Tourism.',
       subOrganization: [{ '@id': logisticsId }, { '@id': travelId }] },
     entity('logistics'), entity('travel'),

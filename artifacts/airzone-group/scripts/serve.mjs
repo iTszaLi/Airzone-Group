@@ -54,8 +54,8 @@ http.createServer(async (req, res) => {
     const auth = route.match(/^\/(ar\/)?(sign-in|sign-up)\//);
     let file = routes.has(route) ? path.join(root, route, 'index.html') : auth ? path.join(root, auth[1] || '', auth[2], 'index.html') : path.resolve(root, '.' + p);
     if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(400); return res.end(); }
-    let status = 200;
-    try { if (!(await fs.stat(file)).isFile()) throw new Error('Not a file'); }
+    let status = 200, modified = 0;
+    try { const s = await fs.stat(file); if (!s.isFile()) throw new Error('Not a file'); modified = s.mtimeMs; }
     catch { file = path.join(root, '404.html'); status = 404; }
     if (status === 404 || /^\/(?:ar\/)?(?:admin|portal|sign-in|sign-up)(?:\/|$)/.test(route)) res.setHeader('X-Robots-Tag', 'noindex, follow');
     res.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
@@ -66,7 +66,8 @@ http.createServer(async (req, res) => {
     const accepts = req.headers['accept-encoding'] || '';
     if (/\btext\/|xml|json|svg/.test(String(res.getHeader('Content-Type'))) && content.length > 1024 && /\b(br|gzip)\b/.test(accepts)) {
       const encoding = /\bbr\b/.test(accepts) ? 'br' : 'gzip';
-      const key = `${encoding}:${file}`;
+      // The file's date is part of the key, so a rebuild is picked up without restarting the server.
+      const key = `${encoding}:${modified}:${file}`;
       if (!compressed.has(key)) compressed.set(key, await (encoding === 'br' ? brotli(content) : compress(content)));
       content = compressed.get(key);
       res.setHeader('Content-Encoding', encoding);

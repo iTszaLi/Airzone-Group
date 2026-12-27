@@ -25,13 +25,16 @@ export function TrackPage() {
   const [submitted, setSubmitted] = useState('');
   // Deep link from the homepage tracking box: /track?n=<number> runs the lookup on arrival.
   useEffect(() => {
-    const n = new URLSearchParams(window.location.search).get('n')?.trim().slice(0, 60);
+    const n = new URLSearchParams(window.location.search).get('n')?.trim().slice(0, 40);
     if (n) { setNumber(n); setSubmitted(n); }
   }, []);
   const query = useGetShipmentTracking(submitted, { query: { enabled: !!submitted, queryKey: getGetShipmentTrackingQueryKey(submitted), retry: false } });
   const shipment = query.data;
-  // Only a 404 means the number is unknown; any other failure is ours. (Arabic wording follows with the Arabic pages.)
-  const notFound = (query.error as { status?: number } | null)?.status === 404;
+  // Only a 404 means the number is unknown, and a 429 means too many lookups; any other failure is ours.
+  const failure = (query.error as { status?: number } | null)?.status;
+  // Riyadh time and Western digits in both languages, as on the rest of the site.
+  const when = (iso: string, time = true) => new Date(iso).toLocaleString(ar ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB',
+    time ? { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh' } : { dateStyle: 'long', timeZone: 'UTC' });
   const onSubmit = (e: FormEvent) => { e.preventDefault(); setSubmitted(number.trim()); };
   const logistics = businessContacts.logistics;
 
@@ -50,7 +53,7 @@ export function TrackPage() {
               <div className="az-track-input">
                 <PackageSearch size={18} aria-hidden="true" />
                 <input id={inputId} data-testid="input-tracking-number" value={number} onChange={e => setNumber(e.target.value)}
-                  required maxLength={60} autoComplete="off" spellCheck={false} dir="ltr" placeholder={T('Enter your tracking number', 'أدخل رقم التتبع')} />
+                  required minLength={3} maxLength={40} autoComplete="off" spellCheck={false} dir="ltr" placeholder={T('Enter your tracking number', 'أدخل رقم التتبع')} />
               </div>
             </div>
             <button type="submit" className="az-btn az-btn-primary" disabled={query.isFetching} aria-disabled={query.isFetching}>
@@ -71,18 +74,21 @@ export function TrackPage() {
           {query.isFetching && <div className="az-track-skeleton" aria-label={T('Loading', 'جارٍ التحميل')}><i /><i /><i /><i /></div>}
           {query.isError && !query.isFetching && <div className="az-track-state is-error" role="alert">
             <CircleHelp size={30} aria-hidden="true" />
-            {notFound || ar ? <>
+            {failure === 404 ? <>
             <h2>{T('We could not find that number', 'لم نعثر على هذا الرقم')}</h2>
             <p className="az-muted">{T('Check the number on your confirmation and try again. If it still does not appear, our logistics team can help.', 'تحقق من الرقم في التأكيد وحاول مرة أخرى. إذا لم يظهر، يمكن لفريق الخدمات اللوجستية مساعدتك.')}</p>
+            </> : failure === 429 ? <>
+              <h2>{T('Too many lookups', 'عدد كبير من عمليات البحث')}</h2>
+              <p className="az-muted">{T('Please wait a few minutes before trying again, or send the number to our logistics team.', 'يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى، أو إرسال الرقم إلى فريق الخدمات اللوجستية.')}</p>
             </> : <>
-              <h2>Tracking is unavailable right now</h2>
-              <p className="az-muted">This is a problem on our side and does not mean your number is wrong. Please try again later, or send the number to our logistics team.</p>
+              <h2>{T('Tracking is unavailable right now', 'خدمة التتبع غير متاحة حالياً')}</h2>
+              <p className="az-muted">{T('This is a problem on our side and does not mean your number is wrong. Please try again later, or send the number to our logistics team.', 'المشكلة من جهتنا ولا تعني أن رقمك غير صحيح. يرجى المحاولة لاحقاً أو إرسال الرقم إلى فريق الخدمات اللوجستية.')}</p>
             </>}
             <Link href="/contact" className="az-text-link">{T('Contact the logistics team', 'تواصل مع فريق الخدمات اللوجستية')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
           </div>}
           {shipment && !query.isFetching && <div className="az-shipment">
             <p className="az-shipment-number">{T('Tracking number', 'رقم التتبع')} <b data-testid="text-tracking-number" dir="ltr">{shipment.trackingNumber}</b></p>
-            <div className="az-shipment-status"><span className="az-status-dot" aria-hidden="true" /><div><small>{T('Current status', 'الحالة الحالية')}</small><h2>{shipment.status}</h2></div></div>
+            <div className="az-shipment-status"><span className="az-status-dot" aria-hidden="true" /><div><small>{T('Latest recorded status', 'آخر حالة مسجلة')}</small><h2>{shipment.status}</h2></div></div>
             <div className="az-shipment-route">
               <span><small>{T('Origin', 'المنشأ')}</small><b>{shipment.origin}</b></span>
               <MoveRight size={20} aria-hidden="true" className="az-flip" />
@@ -91,15 +97,16 @@ export function TrackPage() {
             <dl className="az-shipment-meta">
               <div><dt>{T('Shipment type', 'نوع الشحنة')}</dt><dd>{shipment.shipmentType}</dd></div>
               {shipment.currentLocation && <div><dt>{T('Current location', 'الموقع الحالي')}</dt><dd>{shipment.currentLocation}</dd></div>}
-              {shipment.estimatedDelivery && <div><dt>{T('Estimated delivery', 'موعد التسليم المتوقع')}</dt><dd>{shipment.estimatedDelivery}</dd></div>}
+              {shipment.estimatedDelivery && <div><dt>{T('Estimated delivery', 'موعد التسليم المتوقع')}</dt><dd>{when(shipment.estimatedDelivery, false)}</dd></div>}
             </dl>
+            {shipment.events[0] && <p className="az-shipment-updated"><Clock size={15} aria-hidden="true" />{T('Last updated', 'آخر تحديث')}: <time dateTime={shipment.events[0].occurredAt}>{when(shipment.events[0].occurredAt)}</time> {T('(Riyadh time)', '(بتوقيت الرياض)')}</p>}
             {shipment.events.length > 0 && <>
               <h3>{T('Shipment updates', 'مستجدات الشحنة')}</h3>
               <ol className="az-shipment-events">{shipment.events.map((ev, i) => <li key={`${ev.occurredAt}-${i}`} className={i === 0 ? 'is-current' : undefined}>
                 <b>{ev.status}</b>
                 {ev.location && <span>{ev.location}</span>}
                 {ev.note && <p>{ev.note}</p>}
-                <time dateTime={ev.occurredAt}>{new Date(ev.occurredAt).toLocaleString(locale === 'ar' ? 'ar-SA' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</time>
+                <time dateTime={ev.occurredAt}>{when(ev.occurredAt)}</time>
               </li>)}</ol>
             </>}
           </div>}

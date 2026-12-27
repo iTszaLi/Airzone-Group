@@ -9,35 +9,8 @@ import { ServicesMenu } from './ServicesMenu';
 import { useDivision } from './WhatsAppButton';
 import { QuoteChooser, QuoteLink, QuoteOptions, useQuoteKind } from './QuoteCta';
 
-/** Pages whose hero runs under the header: there it starts fully transparent over the photography. */
+/** Pages whose hero photography runs behind the header (the header is fixed there, sticky elsewhere). */
 const OVERLAY_PATHS = new Set(['/', '/logistics', '/travel']);
-
-const luminance = (color: string) => {
-  const m = color.match(/[\d.]+/g);
-  if (!m) return null;
-  const [r, g, b, a = 1] = m.map(Number);
-  return { l: (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255, a };
-};
-
-/**
- * True when the section-level backdrop at or above `start` is dark. Only elements at least 60% of
- * the viewport wide count (a button or card crossing the line does not flip the header). An opaque
- * background colour decides; a section without one (photo, gradient or canvas behind it) is judged
- * by its text colour, since light text only ever sits on a dark backdrop.
- */
-function onDarkBackground(start: Element | null) {
-  const minWidth = window.innerWidth * 0.6;
-  for (let n = start; n && n !== document.documentElement; n = n.parentElement) {
-    if (n.getBoundingClientRect().width < minWidth) continue;
-    const cs = getComputedStyle(n);
-    const bg = luminance(cs.backgroundColor);
-    if (bg && bg.a >= 0.5) return bg.l < 0.5;
-    const text = luminance(cs.color);
-    if (text && text.l > 0.7) return true;
-    if (cs.backgroundImage !== 'none') return false;
-  }
-  return false;
-}
 
 export function Header() {
   const { locale } = useLocale();
@@ -72,44 +45,10 @@ export function Header() {
     return () => ro.disconnect();
   }, []);
 
-  // The header always stays on screen and blends with what is behind it:
-  //  - at the top of the homepage, /logistics and /travel it is fully transparent over the hero
-  //    (data-tone="clear"); at the top of other pages it is the standard white bar ("solid");
-  //  - once scrolled, the announcement strip slides away (data-lift) and the bar turns to frosted
-  //    glass whose tone follows the section underneath: "dark" glass with white text over dark
-  //    sections, "light" glass with navy text over light ones.
-  // Attributes are set straight on the element from a rAF-throttled scroll check (no React state per frame).
+  // The header is the same white bar on every page and always stays on screen. Once scrolled, the
+  // announcement strip slides away and the logo plate shrinks into the bar (data-lift).
   useEffect(() => {
-    const el = bar.current;
-    if (!el) return;
-    const nav = el.querySelector<HTMLElement>('.az-navbar');
-    let raf = 0;
-    let lastHit: Element | null = null;
-    let lastDark = false;
-    const update = () => {
-      raf = 0;
-      const y = window.scrollY;
-      let tone = overlay ? 'clear' : 'solid';
-      if (y > 8) {
-        const line = (nav?.getBoundingClientRect().bottom ?? 80) + 2;
-        const hit = document.elementsFromPoint(window.innerWidth / 2, line)
-          .find(n => !el.contains(n) && !n.closest('.az-wa-dock, .az-call-dock, .az-mobile-bar')) ?? null;
-        if (hit !== lastHit) { lastHit = hit; lastDark = onDarkBackground(hit); }
-        tone = lastDark ? 'dark' : 'light';
-      }
-      if (el.dataset.tone !== tone) el.dataset.tone = tone;
-      const lift = y > 40;
-      if (lift !== ('lift' in el.dataset)) { if (lift) el.dataset.lift = ''; else delete el.dataset.lift; }
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
-  }, [overlay, path]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => { setScrolled(window.scrollY > 12); bar.current?.toggleAttribute('data-lift', window.scrollY > 40); };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -167,7 +106,7 @@ export function Header() {
   const linkCur = (href: string) => (href.includes('#') ? undefined : cur(href));
 
   return <header ref={bar} className={`az-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-menu-open' : ''}`}
-    data-overlay={overlay ? '' : undefined} data-tone={overlay ? 'clear' : 'solid'}>
+    data-overlay={overlay ? '' : undefined}>
     <a className="az-skip" href="#main">{ar ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
     <div className="az-topbar">
       <div className="az-container az-topbar-inner">
@@ -186,13 +125,13 @@ export function Header() {
     </div>
     <div className="az-navbar">
       <div className="az-container az-navbar-inner">
-        <Link href="/" className="az-brand" aria-label={ar ? 'مجموعة إيرزون — الصفحة الرئيسية' : 'Airzone Group — Home'} data-testid="link-home"
+        <Link href="/" className="az-brand" aria-label={ar ? 'إيرزون للخدمات اللوجستية — الصفحة الرئيسية' : 'Airzone Logistics — Home'} data-testid="link-home"
           onClick={e => {
             // Already on the homepage (either language): the route would not change,
             // so return to the top here; the scroll-driven opening resets itself.
             if (path === '/' && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); setOpen(false); scrollToTop(); }
           }}>
-          <BrandLogo eager sizes="(max-width: 760px) 110px, 140px" decorative />
+          <span className="az-brand-plate"><BrandLogo eager sizes="122px" decorative /></span>
         </Link>
         <nav className="az-nav-desktop" aria-label={ar ? 'التنقل الرئيسي' : 'Main'}>
           {travel

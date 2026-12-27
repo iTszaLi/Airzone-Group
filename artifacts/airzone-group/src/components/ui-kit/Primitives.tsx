@@ -99,6 +99,6 @@ export function ServiceCard({ entry, large = false }: { entry: CatalogEntry; lar
  * borders and shadows are kept; the component honours reduced motion.
  */
 export function SpotCard({ className, children }: { className: string; children: ReactNode }) {
-  return <SpotlightCard className={className} theme="light" spotlightColor="#0d5fc4" intensity={0.5} spotlightSize={260} borderGlow={0.9} proximity={0} smoothing={0.25}
+  return <SpotlightCard className={className} theme="light" spotlightColor="#1c4fae" intensity={0.5} spotlightSize={260} borderGlow={0.9} proximity={0} smoothing={0.25}
     style={{ '--spotlight-card-border': 'transparent', '--spotlight-card-shadow': 'none' } as CSSProperties}>{children}</SpotlightCard>;
 }

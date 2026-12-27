@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import { eq, asc } from "drizzle-orm";
-import { db, shipmentsTable, shipmentEventsTable } from "@workspace/db";
+import { databaseConfigured, db, shipmentsTable, shipmentEventsTable } from "@workspace/db";
 import {
   GetShipmentTrackingParams,
   GetShipmentTrackingResponse,
@@ -12,6 +12,10 @@ router.get("/shipments/:trackingNumber", async (req, res): Promise<void> => {
   const params = GetShipmentTrackingParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
+    return;
+  }
+  if (!databaseConfigured) {
+    res.status(503).json({ error: "Tracking is unavailable" });
     return;
   }
   const [shipment] = await db

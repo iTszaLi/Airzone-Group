@@ -65,7 +65,7 @@ catalog:
   # 7.3.7 fixes dev-server advisories (launch-editor on Windows, server.fs.allow bypass)
   vite: ^7.3.7
   wouter: ^3.3.5
-  zod: ^3.25.76
+  zod: ^4.6.6
 
 autoInstallPeers: false
 

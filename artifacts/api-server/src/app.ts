@@ -1,10 +1,12 @@
-import express, { type Express } from "express";
+import express, { type ErrorRequestHandler, type Express } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import helmet from "helmet";
 import { clerkMiddleware } from "@clerk/express";
 import { publishableKeyFromHost } from "@clerk/shared/keys";
 import router from "./routes";
+import { safeError } from "./lib/errors";
+import { signInConfigured } from "./middlewares/adminAuth";
 import { logger } from "./lib/logger";
 import {
   CLERK_PROXY_PATH,
@@ -60,15 +62,29 @@ app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(
-  clerkMiddleware((req) => ({
-    publishableKey: publishableKeyFromHost(
-      getClerkProxyHost(req) ?? "",
-      process.env.CLERK_PUBLISHABLE_KEY,
-    ),
-  })),
-);
+// Without Clerk keys the middleware rejects every request, so it is only mounted when sign-in is set up.
+// Admin and portal routes then answer 503; the public forms and tracking are unaffected.
+if (signInConfigured) {
+  app.use(
+    clerkMiddleware((req) => ({
+      publishableKey: publishableKeyFromHost(
+        getClerkProxyHost(req) ?? "",
+        process.env.CLERK_PUBLISHABLE_KEY,
+      ),
+    })),
+  );
+}
 
 app.use("/api", router);
+
+// Last resort: a JSON answer without internal details, and a log line without submitted values.
+const onError: ErrorRequestHandler = (error, req, res, next) => {
+  if (res.headersSent) return next(error);
+  const status = Number((error as { status?: unknown })?.status);
+  const clientError = status >= 400 && status < 500;
+  if (!clientError) req.log.error({ error: safeError(error) }, "Unhandled API error");
+  res.status(clientError ? status : 500).json({ error: clientError ? "Invalid request" : "Something went wrong. Please try again later." });
+};
+app.use(onError);
 
 export default app;

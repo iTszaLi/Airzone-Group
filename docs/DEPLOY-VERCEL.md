@@ -36,9 +36,9 @@ Set these in **Project → Settings → Environment Variables**. Build-time vari
 
 | Variable | When | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | Required, runtime | PostgreSQL connection string. Use a pooled connection string (for example Neon's `-pooler` host), because serverless functions open many short connections. Without it every `/api` call fails. |
-| `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Required, runtime | Clerk production keys; the admin API checks Clerk sessions and roles. |
-| `RESEND_API_KEY`, `EMAIL_FROM` | Runtime | Enquiry emails (see `docs/LAUNCH-READINESS.md`, item B3). Without them, enquiries are stored but not emailed, and the site says so. |
+| `DATABASE_URL` | Runtime; needed for tracking, admin and stored enquiries | PostgreSQL connection string. Use a pooled connection string (for example Neon's `-pooler` host), because serverless functions open many short connections. Without it enquiries are only emailed, and tracking answers "unavailable". |
+| `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Runtime; needed for admin and portal | Clerk production keys; the admin API checks Clerk sessions and roles. Without both, admin and portal answer 503 and the rest works. |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Runtime; the minimum for working forms | Enquiry emails (see `docs/LAUNCH-READINESS.md`, item B3). Without them, enquiries are stored but not emailed, and the site says so. With neither these nor a database, visitors are told that nothing was sent. |
 | `TRAVEL_QUOTE_EMAIL`, `LOGISTICS_QUOTE_EMAIL`, `FLEET_QUOTE_EMAIL`, `GENERAL_ENQUIRY_EMAIL` | Optional, runtime | Override the default recipients set on the server. |
 | `ALLOWED_ORIGINS`, `LOG_LEVEL` | Optional, runtime | Cross-origin API access (normally not needed) and log detail. |
 | `ENABLE_EXPERIMENTAL_COREPACK` | Recommended, build | `1`, to pin pnpm (above). |

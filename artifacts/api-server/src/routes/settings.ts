@@ -5,7 +5,7 @@ import {
   UpdateAdminSiteSettingsBody,
   UpdateAdminSiteSettingsResponse,
 } from "@workspace/api-zod";
-import { db, siteSettingsTable } from "@workspace/db";
+import { databaseConfigured, db, siteSettingsTable } from "@workspace/db";
 import { requireAdmin, type AirzoneAdminRole } from "../middlewares/adminAuth";
 
 const router: IRouter = Router();
@@ -26,6 +26,10 @@ function publicSettings(row?: typeof siteSettingsTable.$inferSelect) {
 }
 
 router.get("/site/settings", async (_req, res): Promise<void> => {
+  if (!databaseConfigured) {
+    res.json(publicSettings());
+    return;
+  }
   const [row] = await db
     .select()
     .from(siteSettingsTable)

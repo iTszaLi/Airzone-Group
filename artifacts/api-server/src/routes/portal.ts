@@ -3,10 +3,15 @@ import { and, desc, eq, inArray } from "drizzle-orm";
 import { Router, type IRouter } from "express";
 import { ListMyEnquiriesResponseItem } from "@workspace/api-zod";
 import { db, enquiriesTable } from "@workspace/db";
+import { signInConfigured } from "../middlewares/adminAuth";
 
 const router: IRouter = Router();
 
 router.get("/portal/enquiries", async (req, res): Promise<void> => {
+  if (!signInConfigured) {
+    res.status(503).json({ error: "Sign-in is not set up" });
+    return;
+  }
   const { userId } = getAuth(req);
   if (!userId) {
     res.status(401).json({ error: "Sign in to view your enquiries" });

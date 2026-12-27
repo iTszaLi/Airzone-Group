@@ -1,6 +1,9 @@
 import { clerkClient, getAuth } from "@clerk/express";
 import type { RequestHandler } from "express";
 
+/** Admin and customer sign-in needs both Clerk keys. */
+export const signInConfigured = Boolean(process.env.CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY);
+
 export const AIRZONE_ADMIN_ROLES = [
   "super_admin",
   "logistics_admin",
@@ -11,6 +14,10 @@ export const AIRZONE_ADMIN_ROLES = [
 export type AirzoneAdminRole = (typeof AIRZONE_ADMIN_ROLES)[number];
 
 export const requireAdmin: RequestHandler = async (req, res, next) => {
+  if (!signInConfigured) {
+    res.status(503).json({ error: "Sign-in is not set up" });
+    return;
+  }
   const { userId } = getAuth(req);
   if (!userId) {
     res.status(401).json({ error: "Authentication required" });

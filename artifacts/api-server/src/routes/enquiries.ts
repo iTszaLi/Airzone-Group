@@ -16,10 +16,14 @@ import type { Request } from "express";
 import type { Enquiry } from "@workspace/db";
 import { addEnquiryDetails, newReference, saveEnquiry, type EnquiryRecord } from "../lib/enquiry";
 import { safeError } from "../lib/errors";
+import { createOncePerSubmission } from "../lib/recent-submissions";
 import { buildFleetEmail } from "../lib/fleet-email";
 import { buildCallbackEmail, buildContactEmail, buildLogisticsEmail, buildTravelEmail } from "../lib/enquiry-emails";
 import { sendMail } from "../lib/mailer";
 import { businessForDepartment, businessName, recipientsFor } from "../lib/recipients";
+
+type Received = { id: number; reference: string; emailed: boolean };
+const oncePerSubmission = createOncePerSubmission<Received>();
 
 type MailContent = { subject: string; html: string; text: string };
 
@@ -29,15 +33,25 @@ const NOT_STORED = "This enquiry was NOT saved in the website database. Keep thi
  * Take in one enquiry: store it and email the responsible team. Either one succeeding is enough, so a
  * missing or failing database does not lose enquiries. Returns null when neither worked, and the visitor
  * is then told that nothing was sent. Recipients come from server configuration only (lib/recipients.ts).
- * Logs never contain form contents.
+ * Logs never contain form contents. An identical submission within ten minutes gets the same reference.
  */
-async function receiveEnquiry(
+function receiveEnquiry(
   req: Request,
   record: EnquiryRecord,
   to: string[],
   buildMail: (reference: string, createdAt: Date) => MailContent,
   replyTo?: string | null,
-): Promise<{ id: number; reference: string; emailed: boolean } | null> {
+): Promise<Received | null> {
+  return oncePerSubmission([record.kind, to, record.details], () => storeAndEmail(req, record, to, buildMail, replyTo));
+}
+
+async function storeAndEmail(
+  req: Request,
+  record: EnquiryRecord,
+  to: string[],
+  buildMail: (reference: string, createdAt: Date) => MailContent,
+  replyTo?: string | null,
+): Promise<Received | null> {
   const reference = newReference(record.kind);
   let enquiry: Enquiry | null = null;
   try {

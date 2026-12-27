@@ -1,8 +1,9 @@
 import { clerkClient, getAuth } from "@clerk/express";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { Router, type IRouter } from "express";
 import { ListMyEnquiriesResponseItem } from "@workspace/api-zod";
 import { db, enquiriesTable } from "@workspace/db";
+import { safeError } from "../lib/errors";
 import { signInConfigured } from "../middlewares/adminAuth";
 
 const router: IRouter = Router();
@@ -39,7 +40,8 @@ router.get("/portal/enquiries", async (req, res): Promise<void> => {
       .from(enquiriesTable)
       .where(
         and(
-          eq(enquiriesTable.email, primary.emailAddress),
+          // Forms keep the address as typed, so capitals must not hide a customer's own enquiries.
+          eq(sql`lower(${enquiriesTable.email})`, primary.emailAddress.toLowerCase()),
           inArray(enquiriesTable.kind, ["logistics", "travel", "contact"]),
         ),
       )
@@ -54,7 +56,7 @@ router.get("/portal/enquiries", async (req, res): Promise<void> => {
       ),
     );
   } catch (error) {
-    req.log.error({ err: error }, "Unable to load customer enquiries");
+    req.log.error({ error: safeError(error) }, "Unable to load customer enquiries");
     res.status(503).json({ error: "Customer records are temporarily unavailable" });
   }
 });

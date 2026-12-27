@@ -24,9 +24,12 @@ import {
 } from "@workspace/db";
 import {
   canManageEnquiryKind,
+  logAdminChange,
   requireAdmin,
   type AirzoneAdminRole,
 } from "../middlewares/adminAuth";
+import { safeError } from "../lib/errors";
+import { secureTrackingNumber } from "../lib/tracking-number";
 
 const router: IRouter = Router();
 const logisticsStatuses = [
@@ -225,6 +228,7 @@ router.patch("/admin/enquiries/:id", requireAdmin, async (req, res): Promise<voi
     res.status(404).json({ error: "Enquiry not found" });
     return;
   }
+  logAdminChange(req, res, "enquiry.update", updated.reference, Object.keys(body.data));
   res.json(UpdateAdminEnquiryResponse.parse(toAdminEnquiry(updated)));
 });
 
@@ -278,12 +282,17 @@ router.post("/admin/shipments", requireAdmin, async (req, res): Promise<void> =>
     return;
   }
   const input = parsed.data;
+  const trackingNumber = secureTrackingNumber(input.trackingNumber);
+  if (!trackingNumber) {
+    res.status(400).json({ error: "Use a shipment reference of 31 characters or fewer; a random ending is added to it" });
+    return;
+  }
   try {
     const shipment = await db.transaction(async (tx) => {
       const [created] = await tx
         .insert(shipmentsTable)
         .values({
-          trackingNumber: input.trackingNumber,
+          trackingNumber,
           status: input.status,
           origin: input.origin,
           destination: input.destination,
@@ -303,6 +312,7 @@ router.post("/admin/shipments", requireAdmin, async (req, res): Promise<void> =>
       });
       return created;
     });
+    logAdminChange(req, res, "shipment.create", shipment.id, Object.keys(input));
     res.status(201).json(
       CreateAdminShipmentResponse.parse({
         trackingNumber: shipment.trackingNumber,
@@ -328,7 +338,7 @@ router.post("/admin/shipments", requireAdmin, async (req, res): Promise<void> =>
       res.status(409).json({ error: "That tracking number already exists" });
       return;
     }
-    req.log.error({ err: error }, "Failed to create shipment");
+    req.log.error({ error: safeError(error) }, "Failed to create shipment");
     res.status(500).json({ error: "Unable to create shipment right now" });
   }
 });
@@ -407,6 +417,7 @@ router.patch(
       res.status(404).json({ error: "Shipment not found" });
       return;
     }
+    logAdminChange(req, res, "shipment.update", updated.shipment.id, Object.keys(input));
     res.json(
       UpdateAdminShipmentResponse.parse({
         trackingNumber: updated.shipment.trackingNumber,

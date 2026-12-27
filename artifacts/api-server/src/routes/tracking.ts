@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
-import { eq, asc } from "drizzle-orm";
+import rateLimit from "express-rate-limit";
+import { desc, eq, inArray } from "drizzle-orm";
 import { databaseConfigured, db, shipmentsTable, shipmentEventsTable } from "@workspace/db";
 import {
   GetShipmentTrackingParams,
@@ -8,7 +9,16 @@ import {
 
 const router: IRouter = Router();
 
-router.get("/shipments/:trackingNumber", async (req, res): Promise<void> => {
+// Slows down anyone trying numbers one after another.
+const lookupLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: "Too many tracking lookups. Please try again later." },
+});
+
+router.get("/shipments/:trackingNumber", lookupLimit, async (req, res): Promise<void> => {
   const params = GetShipmentTrackingParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
@@ -18,10 +28,11 @@ router.get("/shipments/:trackingNumber", async (req, res): Promise<void> => {
     res.status(503).json({ error: "Tracking is unavailable" });
     return;
   }
+  const typed = params.data.trackingNumber.trim();
   const [shipment] = await db
     .select()
     .from(shipmentsTable)
-    .where(eq(shipmentsTable.trackingNumber, params.data.trackingNumber))
+    .where(inArray(shipmentsTable.trackingNumber, [...new Set([typed, typed.toUpperCase()])]))
     .limit(1);
   if (!shipment) {
     res.status(404).json({ error: "Shipment not found" });
@@ -31,7 +42,7 @@ router.get("/shipments/:trackingNumber", async (req, res): Promise<void> => {
     .select()
     .from(shipmentEventsTable)
     .where(eq(shipmentEventsTable.shipmentId, shipment.id))
-    .orderBy(asc(shipmentEventsTable.occurredAt));
+    .orderBy(desc(shipmentEventsTable.occurredAt), desc(shipmentEventsTable.id));
 
   res.json(
     GetShipmentTrackingResponse.parse({

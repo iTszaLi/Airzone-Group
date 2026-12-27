@@ -1,5 +1,6 @@
 import { clerkClient, getAuth } from "@clerk/express";
-import type { RequestHandler } from "express";
+import type { Request, RequestHandler, Response } from "express";
+import { safeError } from "../lib/errors";
 
 /** Admin and customer sign-in needs both Clerk keys. */
 export const signInConfigured = Boolean(process.env.CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY);
@@ -35,12 +36,21 @@ export const requireAdmin: RequestHandler = async (req, res, next) => {
       return;
     }
     res.locals.airzoneRole = rawRole as AirzoneAdminRole;
+    res.locals.airzoneUserId = userId;
     next();
   } catch (error) {
-    req.log.error({ err: error }, "Unable to verify Airzone administrator role");
+    req.log.error({ error: safeError(error) }, "Unable to verify Airzone administrator role");
     res.status(503).json({ error: "Administrator access could not be verified" });
   }
 };
+
+/** One log line per staff change: who, what and which record. Never the customer's details or note texts. */
+export function logAdminChange(req: Request, res: Response, action: string, target: string | number, fields: string[]): void {
+  req.log.info(
+    { audit: { action, target, fields, userId: res.locals.airzoneUserId, role: res.locals.airzoneRole } },
+    "Admin change",
+  );
+}
 
 export function canManageEnquiryKind(
   role: AirzoneAdminRole,

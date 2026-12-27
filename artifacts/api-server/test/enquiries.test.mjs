@@ -41,8 +41,8 @@ async function withApi(env, run) {
       const r = await fetch(`${base}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: typeof body === "string" ? body : JSON.stringify(body) });
       return { status: r.status, body: await r.json() };
     };
-    const get = async (path) => { const r = await fetch(`${base}${path}`); return { status: r.status, body: await r.json() }; };
-    await run({ post, get, log: () => log });
+    const get = async (path) => { const r = await fetch(`${base}${path}`); return { status: r.status, headers: r.headers, body: await r.json() }; };
+    await run({ base, post, get, log: () => log });
   } finally { child.kill(); }
 }
 
@@ -100,9 +100,66 @@ test("database unreachable: email still goes out; both failing is reported", () 
     assert.equal(mails.length, 1);
     assert.equal((await get("/shipments/ABC123")).status, 500);
     mailStatus = 500;
-    assert.equal((await post("/enquiries/contact", contact)).status, 503);
+    const second = { ...contact, message: "Secret cargo message, second enquiry" };
+    assert.equal((await post("/enquiries/contact", second)).status, 503);
+    mailStatus = 200;
+    assert.equal((await post("/enquiries/contact", second)).status, 201, "a failed submission can be sent again");
     noLeaks(log());
   }));
+
+test("sending the same form twice gives one email and one reference", () => withApi(mail(), async ({ post }) => {
+  const [a, b] = await Promise.all([post("/enquiries/contact", contact), post("/enquiries/contact", contact)]);
+  const later = await post("/enquiries/contact", contact);
+  assert.deepEqual([a.status, b.status, later.status], [201, 201, 201]);
+  assert.equal(new Set([a.body.reference, b.body.reference, later.body.reference]).size, 1);
+  assert.equal(mails.length, 1);
+  const other = await post("/enquiries/contact", { ...contact, name: "Another Person" });
+  assert.notEqual(other.body.reference, a.body.reference);
+  assert.equal(mails.length, 2);
+}));
+
+test("answers are never cached and an HTML form from another site is refused", () => withApi(mail(), async ({ base, get }) => {
+  assert.equal((await get("/shipments/ABC123")).headers.get("cache-control"), "private, no-store");
+  const r = await fetch(`${base}/enquiries/contact`, {
+    method: "POST", headers: { origin: "https://other-site.example" }, body: new URLSearchParams(contact),
+  });
+  assert.equal(r.status, 400);
+  assert.equal(r.headers.get("access-control-allow-origin"), null);
+  assert.equal(mails.length, 0);
+}));
+
+test("tracking lookups are limited per visitor; forms are counted separately", () => withApi(mail(), async ({ post, get }) => {
+  const codes = [];
+  for (let i = 0; i < 31; i++) codes.push((await get(`/shipments/GUESS-${i}`)).status);
+  assert.deepEqual(new Set(codes.slice(0, 30)), new Set([503]));
+  assert.equal(codes[30], 429);
+  assert.equal((await post("/enquiries/contact", contact)).status, 201);
+}));
+
+test("staff and customer records need a sign-in", () => {
+  const made = (prefix, value) => [prefix, "test", value].join("_"); // invented keys: no request leaves this computer
+  const env = {
+    CLERK_PUBLISHABLE_KEY: made("pk", Buffer.from("example.clerk.accounts.dev$").toString("base64")),
+    CLERK_SECRET_KEY: made("sk", "0".repeat(24)),
+  };
+  return withApi(env, async ({ base, get, post }) => {
+    for (const path of ["/admin/overview", "/admin/enquiries", "/admin/shipments", "/portal/enquiries"]) assert.equal((await get(path)).status, 401, path);
+    assert.equal((await post("/admin/shipments", { trackingNumber: "AZL-1", status: "Booked", origin: "Riyadh", destination: "Dubai", shipmentType: "GCC" })).status, 401);
+    for (const path of ["/admin/enquiries/1", "/admin/shipments/AZL-1", "/admin/settings"]) {
+      const r = await fetch(`${base}${path}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: "{}" });
+      assert.ok([401, 404].includes(r.status), `${path}: ${r.status}`);
+    }
+  });
+});
+
+test("tracking numbers cannot be guessed from the staff reference", async () => {
+  const { secureTrackingNumber } = await import("../src/lib/tracking-number.ts");
+  const made = Array.from({ length: 2000 }, () => secureTrackingNumber(" azl 1024 "));
+  assert.ok(made.every((n) => /^AZL-1024-[2-9A-HJKMNP-Z]{8}$/.test(n)), made[0]);
+  assert.equal(new Set(made).size, made.length);
+  assert.equal(secureTrackingNumber("X".repeat(31)).length, 40);
+  assert.equal(secureTrackingNumber("X".repeat(32)), null);
+});
 
 test("database working: stored with or without email", { skip: !testDb }, async () => {
   await withApi({ ...mail(), DATABASE_URL: testDb }, async ({ post, get, log }) => {

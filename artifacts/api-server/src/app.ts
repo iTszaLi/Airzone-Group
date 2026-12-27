@@ -59,8 +59,14 @@ app.use(
   }),
 );
 app.use(helmet());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// JSON only: an HTML form on another website cannot submit here without a CORS check.
+app.use(express.json({ limit: "64kb" }));
+
+// Answers can hold shipment, customer or staff data, so no browser or proxy keeps a copy.
+app.use("/api", (_req, res, next) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  next();
+});
 
 // Without Clerk keys the middleware rejects every request, so it is only mounted when sign-in is set up.
 // Admin and portal routes then answer 503; the public forms and tracking are unaffected.

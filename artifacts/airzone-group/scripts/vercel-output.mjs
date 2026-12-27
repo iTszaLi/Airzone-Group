@@ -32,7 +32,7 @@ const securityHeaders = {
   ...baseSecurityHeaders,
   // Unlike the Replit preview, nothing needs to frame the site on Vercel.
   'X-Frame-Options': 'SAMEORIGIN',
-  [cspHeaderName(process.env.CSP_ENFORCE === 'true')]: contentSecurityPolicy("'self'"),
+  [cspHeaderName()]: contentSecurityPolicy("'self'"),
 };
 // Vercel sends HSTS itself on custom domains (max-age=63072000), so ENABLE_HSTS is not needed here.
 

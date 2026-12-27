@@ -8,8 +8,8 @@ const cspDirectives = "default-src 'self'; script-src 'self' https://www.googlet
 /** The page policy plus the hosts allowed to frame the site (the Replit preview needs its own domains). */
 export const contentSecurityPolicy = frameAncestors => `${cspDirectives}; frame-ancestors ${frameAncestors}`;
 
-/** Monitor first (report-only); CSP_ENFORCE=true switches to enforcement once the reports are clean. */
-export const cspHeaderName = enforce => (enforce ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only');
+/** Enforced unless CSP_ENFORCE=false, which goes back to report-only while a new outside service is being added. */
+export const cspHeaderName = (setting = process.env.CSP_ENFORCE) => (setting !== 'false' ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only');
 
 export const baseSecurityHeaders = {
   'X-Content-Type-Options': 'nosniff',

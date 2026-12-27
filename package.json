@@ -13,6 +13,7 @@
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
     "qa:rtl": "pnpm --filter @workspace/scripts run qa:rtl",
+    "qa:site": "pnpm --filter @workspace/scripts run qa:site",
     "qa:visual": "pnpm --filter @workspace/scripts run qa:visual",
     "qa:visual:update": "pnpm --filter @workspace/scripts run qa:visual:update",
     "qa:lighthouse": "pnpm --filter @workspace/scripts run qa:lighthouse"

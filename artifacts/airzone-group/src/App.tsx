@@ -25,7 +25,7 @@ import { guideHubs, guidePaths, moreDestinations } from './config/guide-index';
 import { travelCountries, travelOffers } from './config/travel-content';
 import { SmoothScroll } from './motion/SmoothScroll';
 import { useSiteSettings } from './components/ReviewInvitation';
-import { privacyEn, termsEn, type LegalSection } from './config/legal-content';
+import { privacyAr, privacyEn, termsAr, termsEn, type LegalSection } from './config/legal-content';
 import { HomePage } from './pages/HomePage';
 
 // Every page except the homepage loads on demand (route-level code splitting). See lazy-page.tsx.
@@ -225,11 +225,10 @@ function Reviews() {
     <section className="az-section-tight"><div className="az-container az-prose">
       {url
         ? <a href={url} className="az-btn az-btn-navy" target="_blank" rel="noreferrer" onClick={() => trackEvent('google_review_click')}>{t(locale, 'common.review')}<Star size={16} aria-hidden="true" /><span className="sr-only">{ar ? ' (يفتح في نافذة جديدة)' : ' (opens in a new tab)'}</span></a>
-        : !ar ? <>
-          <p className="az-lead">Send your feedback through the contact form and choose “Something else”. Include your shipment reference or travel dates so we can find the job.</p>
-          <p>We do not publish customer reviews on this website yet. When we do, they will be genuine and shown with the customer’s permission.</p>
-        </>
-        : <p className="az-muted">{settings.isLoading ? (ar ? 'جارٍ تحميل الرابط…' : 'Loading review link…') : t(locale, 'common.reviewNotSet')}</p>}
+        : <>
+          <p className="az-lead">{ar ? 'أرسل ملاحظاتك عبر نموذج التواصل واختر «موضوع آخر». اذكر مرجع الشحنة أو تواريخ السفر لنتمكن من العثور على الطلب.' : 'Send your feedback through the contact form and choose “Something else”. Include your shipment reference or travel dates so we can find the job.'}</p>
+          <p>{ar ? 'لا ننشر تقييمات العملاء على هذا الموقع حالياً. وعندما نفعل ذلك ستكون تقييمات حقيقية تُعرض بإذن أصحابها.' : 'We do not publish customer reviews on this website yet. When we do, they will be genuine and shown with the customer’s permission.'}</p>
+        </>}
       <div className="az-inline-actions"><Link href="/contact" className="az-text-link">{t(locale, 'common.contact')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link></div>
     </div></section>
   </Layout>;
@@ -245,25 +244,28 @@ const guides: [href: string, label: string, title: string, text: string][] = [
   ['/logistics/warehousing', 'Warehousing', 'Choosing storage', 'Storage types and the details a warehouse needs before it can quote.'],
 ];
 
+const guidesAr: Record<string, [label: string, title: string, text: string]> = {
+  '/logistics/customs-clearance': ['التخليص الجمركي', 'التخليص الجمركي خطوة بخطوة', 'من يقدّم البيان الجمركي، وما المستندات المطلوبة، وما الذي تقرره الجهات المختصة.'],
+  '/logistics/customs-documentation': ['المستندات الجمركية', 'مستندات الاستيراد والتصدير', 'ما الذي تغطيه سابر وهيئة الغذاء والدواء وهيئة المواصفات وغيرها، ومتى تنطبق متطلباتها.'],
+  '/logistics/air-freight': ['الشحن الجوي', 'التخطيط لشحنة جوية', 'المستندات وتفاصيل البضاعة وما يؤثر في المساحة والمواعيد.'],
+  '/logistics/sea-freight': ['الشحن البحري', 'التخطيط لشحنة بحرية', 'الحاويات الكاملة والمشتركة والمستندات والتسليم من الميناء.'],
+  '/logistics/gcc-transportation': ['النقل البري الخليجي', 'الشحن البري في دول الخليج', 'الدول التي نصل إليها براً وما يلزم تأكيده لكل مسار.'],
+  '/logistics/warehousing': ['التخزين', 'اختيار التخزين المناسب', 'أنواع التخزين والتفاصيل التي يحتاج إليها المستودع قبل تقديم عرض السعر.'],
+};
+
 function Insights() {
   const { locale } = useLocale();
   const ar = locale === 'ar';
-  if (!ar) return <Layout>
-    <PageHero compact eyebrow="Airzone Logistics" title="Logistics guides for businesses in Saudi Arabia" intro="Practical starting points for importing, exporting, moving and storing cargo."
-      crumbs={[{ href: '/', label: 'Home' }, { label: 'Logistics guides' }]} />
-    <section className="az-section-tight" aria-label="Guides"><div className="az-container">
-      <ul className="pk-cards cols-3">{guides.map(([href, label, title, text]) => <li key={href} className="pk-card"><div className="pk-card-body">
+  return <Layout>
+    <PageHero compact eyebrow={ar ? 'إيرزون للخدمات اللوجستية' : 'Airzone Logistics'} title={ar ? 'أدلة لوجستية للشركات في المملكة العربية السعودية' : 'Logistics guides for businesses in Saudi Arabia'}
+      intro={ar ? 'نقاط بداية عملية للاستيراد والتصدير ونقل البضائع وتخزينها.' : 'Practical starting points for importing, exporting, moving and storing cargo.'}
+      crumbs={[{ href: '/', label: ar ? 'الرئيسية' : 'Home' }, { label: ar ? 'الأدلة اللوجستية' : 'Logistics guides' }]} />
+    <section className="az-section-tight" aria-label={ar ? 'الأدلة' : 'Guides'}><div className="az-container">
+      <ul className="pk-cards cols-3">{guides.map(([href, ...en]) => { const [label, title, text] = ar ? guidesAr[href] : en; return <li key={href} className="pk-card"><div className="pk-card-body">
         <h2 className="az-guide-title">{title}</h2><p>{text}</p>
         <div className="pk-links"><Link href={href} className="az-text-link">{label}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link></div>
-      </div></li>)}</ul>
+      </div></li>; })}</ul>
     </div></section>
-  </Layout>;
-  return <Layout closingCta={false}>
-    <PageHero compact eyebrow={ar ? 'مجموعة إيرزون' : 'Airzone Group'} title={t(locale, 'nav.insights')} intro={ar ? 'لم يتم نشر مقالات بعد.' : 'No articles have been published yet.'}
-      crumbs={[{ href: '/', label: ar ? 'الرئيسية' : 'Home' }, { label: t(locale, 'nav.insights') }]}>
-      <Link href="/logistics" className="az-btn az-btn-primary">{ar ? 'الخدمات اللوجستية' : 'Logistics services'}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
-      <Link href="/contact" className="az-btn az-btn-outline-light">{t(locale, 'common.contact')}</Link>
-    </PageHero>
   </Layout>;
 }
 
@@ -289,28 +291,22 @@ function Portal() {
 
 function Privacy() {
   const { locale } = useLocale();
-  return <Legal title={locale === 'ar' ? 'إشعار الخصوصية' : 'Privacy notice'} label={locale === 'ar' ? 'الخصوصية' : 'Privacy'} paragraphs={locale === 'ar' ? [
-    'تُستخدم المعلومات التي تقدمها في نماذج الشحن والسفر والتواصل ومعاودة الاتصال لفهم طلبك والرد عليه. يرجى إرسال المعلومات الضرورية للاستفسار فقط.',
-    'التحليلات اختيارية. عند إعداد Google Analytics 4 لا يتم تحميله إلا بعد موافقتك. يمكنك رفض التحليلات أو تغيير اختيارك عبر زر خيارات الخصوصية أدناه.',
-    'تقيس التحليلات المشاهدات والنقرات وبدء النماذج والاستفسارات المرسلة بنجاح، دون إرسال أسماء أو عناوين بريد أو أرقام هواتف أو رسائل أو مستندات أو مراجع الطلبات. لا تُرسل معلمات روابط الصفحات إلى التحليلات، ولا نتتبع صفحات الحساب والإدارة.',
-    'تُحفظ تفضيلات التحليلات محلياً في متصفحك. عند السماح قد يستخدم Google Analytics ملفات تعريف ارتباط للتحليلات. يؤدي رفض التحليلات لاحقاً إلى إيقاف إرسال الأحداث ومحاولة حذف ملفات تعريف الارتباط التي أنشأها الموقع للتحليلات.',
-    'تعمل الإعدادات اللازمة لتقديم الخدمة بشكل منفصل عن التحليلات. للاستفسارات المتعلقة بالخصوصية استخدم نموذج التواصل واختر استفساراً عاماً. يلزم مراجعة هذه المعلومات قبل نشر الموقع.'
-  ] : []} sections={locale === 'ar' ? undefined : privacyEn}><PrivacyChoicesButton locale={locale}/></Legal>;
+  const ar = locale === 'ar';
+  return <Legal title={ar ? 'إشعار الخصوصية' : 'Privacy notice'} label={ar ? 'الخصوصية' : 'Privacy'} sections={ar ? privacyAr : privacyEn}><PrivacyChoicesButton locale={locale}/></Legal>;
 }
 function Terms() {
   const { locale } = useLocale();
-  const ar = ['يقدم هذا الموقع معلومات عامة عن مجموعة إيرزون وخدماتها في الخدمات اللوجستية والسفر والسياحة. المحتوى مقدم لأغراض إعلامية ولا يُعد عرضاً للخدمة أو التزاماً بها.','يعتمد توفر الخدمات والمتطلبات والترتيبات المنطبقة على الطلب المحدد وظروفه. وأي ارتباط بخدمة يخضع للتأكيد وللشروط المعمول بها.','توافق على استخدام هذا الموقع بصورة مشروعة، وعدم التدخل في تشغيله أو محاولة الوصول إلى المناطق المقيدة دون تصريح.','قد تقوم مجموعة إيرزون بتحديث هذا الموقع وهذه الشروط من حين لآخر.'];
-  return locale === 'ar' ? <Legal title="شروط الاستخدام" label="الشروط" paragraphs={ar}/> : <Legal title="Terms of use" label="Terms" paragraphs={[]} sections={termsEn}/>;
+  const ar = locale === 'ar';
+  return <Legal title={ar ? 'شروط الاستخدام' : 'Terms of use'} label={ar ? 'الشروط' : 'Terms'} sections={ar ? termsAr : termsEn}/>;
 }
-function Legal({ title, label, paragraphs, sections, children }: { title: string; label: string; paragraphs: string[]; sections?: LegalSection[]; children?: React.ReactNode }) {
+function Legal({ title, label, sections, children }: { title: string; label: string; sections: LegalSection[]; children?: React.ReactNode }) {
   const { locale } = useLocale();
   const ar = locale === 'ar';
   return <Layout closingCta={false}>
     <PageHero compact eyebrow={label} title={title} intro={ar ? 'معلومات الموقع' : 'Website information'}
       crumbs={[{ href: '/', label: ar ? 'الرئيسية' : 'Home' }, { label: title }]} />
     <section className="az-section-tight"><div className="az-container az-prose">
-      {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-      {sections?.map(s => <Fragment key={s.title}><h2>{s.title}</h2>{s.body.map(p => <p key={p}>{p}</p>)}</Fragment>)}
+      {sections.map(s => <Fragment key={s.title}><h2>{s.title}</h2>{s.body.map(p => <p key={p}>{p}</p>)}</Fragment>)}
       {children}
       <div className="az-inline-actions"><Link href="/contact" className="az-text-link">{ar ? 'تواصل مع مجموعة إيرزون' : 'Contact Airzone Group'}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link></div>
     </div></section>

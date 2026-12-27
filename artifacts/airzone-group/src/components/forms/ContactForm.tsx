@@ -5,28 +5,20 @@ import { recordLead } from '@/analytics/runtime';
 import { departmentDivision } from '@/analytics/events';
 import { Field, FailedNotice, PHONE_PATTERN, Honeypot, PrivacyNote, SentPanel, SubmitButton, attribution, useValidatedForm } from './FormKit';
 
-const departments: { value: ContactEnquiryInput['department']; en: string; ar: string }[] = [
-  { value: 'Logistics', en: 'Transportation, warehousing or delivery', ar: 'النقل أو التخزين أو التوصيل' },
-  { value: 'Customs Clearance', en: 'Customs support', ar: 'دعم الجمارك' },
-  { value: 'Travel & Tourism', en: 'Travel & Tourism', ar: 'السفر والسياحة' },
-  { value: 'Corporate Travel', en: 'Corporate travel', ar: 'سفر الأعمال' },
-  { value: 'General Enquiry', en: 'General enquiry', ar: 'استفسار عام' },
-];
-
 /**
- * English topics by service. The API accepts only the departments above, so each topic maps to one
- * and its name is added to the message, where the team can see it.
+ * Topics by service. The API accepts a fixed list of departments, so each topic maps to one
+ * and its English name is added to the message, where the team can see it.
  */
-const topics: { value: string; department: ContactEnquiryInput['department'] }[] = [
-  { value: 'Customs clearance', department: 'Customs Clearance' },
-  { value: 'Air or sea freight', department: 'Logistics' },
-  { value: 'Road and GCC transportation', department: 'Logistics' },
-  { value: 'Heavy transport', department: 'Logistics' },
-  { value: 'Warehousing', department: 'Logistics' },
-  { value: 'Local delivery', department: 'Logistics' },
-  { value: 'Travel & Tourism', department: 'Travel & Tourism' },
-  { value: 'Corporate travel', department: 'Corporate Travel' },
-  { value: 'Something else', department: 'General Enquiry' },
+const topics: { value: string; ar: string; department: ContactEnquiryInput['department'] }[] = [
+  { value: 'Customs clearance', ar: 'التخليص الجمركي', department: 'Customs Clearance' },
+  { value: 'Air or sea freight', ar: 'الشحن الجوي أو البحري', department: 'Logistics' },
+  { value: 'Road and GCC transportation', ar: 'النقل البري والخليجي', department: 'Logistics' },
+  { value: 'Heavy transport', ar: 'النقل الثقيل', department: 'Logistics' },
+  { value: 'Warehousing', ar: 'التخزين', department: 'Logistics' },
+  { value: 'Local delivery', ar: 'التوصيل المحلي', department: 'Logistics' },
+  { value: 'Travel & Tourism', ar: 'السفر والسياحة', department: 'Travel & Tourism' },
+  { value: 'Corporate travel', ar: 'سفر الأعمال', department: 'Corporate Travel' },
+  { value: 'Something else', ar: 'موضوع آخر', department: 'General Enquiry' },
 ];
 
 /** General enquiry. Submits to the existing /api/enquiries/contact endpoint. */
@@ -41,7 +33,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
   const { errors, onSubmit, onInput, onBlur, Summary } = useValidatedForm((f, form) => {
     const chosen = String(f.get('department'));
-    const topic = ar ? undefined : topics.find(x => x.value === chosen);
+    const topic = topics.find(x => x.value === chosen);
     const message = String(f.get('message')).trim();
     const data: ContactEnquiryInput = {
       name: String(f.get('name')).trim(),
@@ -75,9 +67,9 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       <Field label={L('Email', 'البريد الإلكتروني')} name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" dir="ltr" error={errors.email} />
       <Field label={L('Phone number', 'رقم الهاتف')} name="phone" type="tel" pattern={PHONE_PATTERN} maxLength={40} autoComplete="tel" inputMode="tel" dir="ltr" error={errors.phone} />
       <Field label={L('Topic', 'الموضوع')} name="department" required wide error={errors.department}
-        options={ar ? departments.map(d => ({ value: d.value, label: d.ar })) : topics.map(x => ({ value: x.value, label: x.value }))} />
+        options={topics.map(x => ({ value: x.value, label: ar ? x.ar : x.value }))} />
     </div>
-    <Field label={L('How can we help?', 'كيف يمكننا مساعدتك؟')} name="message" rows={compact ? 4 : 6} required minLength={2} maxLength={ar ? 4000 : 3900} wide error={errors.message} />
+    <Field label={L('How can we help?', 'كيف يمكننا مساعدتك؟')} name="message" rows={compact ? 4 : 6} required minLength={2} maxLength={3900} wide error={errors.message} />
     <Honeypot />
     <FailedNotice show={failed !== null} division={failed ?? 'logistics'} />
     <div className="az-form-footer">

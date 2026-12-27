@@ -39,8 +39,7 @@ http.createServer(async (req, res) => {
       return res.end();
     }
     for (const [name, value] of Object.entries(baseSecurityHeaders)) res.setHeader(name, value);
-    // Monitor first; review actual auth/analytics origins before enforcing.
-    res.setHeader(cspHeaderName(process.env.CSP_ENFORCE === 'true'), csp);
+    res.setHeader(cspHeaderName(), csp);
     if (process.env.ENABLE_HSTS === 'true' && host === 'airzonegroup.com' && req.headers['x-forwarded-proto'] === 'https') res.setHeader('Strict-Transport-Security', 'max-age=300');
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
     if (p === '/ar') { res.writeHead(301, { Location: '/ar/' }); return res.end(); }

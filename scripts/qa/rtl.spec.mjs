@@ -165,6 +165,11 @@ for (const p of PAGES) {
       await page.goto(en);
       await settle(page);
       await page.evaluate(() => window.scrollTo(0, Math.round(document.documentElement.scrollHeight * 0.45)));
+      // Not right on the border between two sections, where a rounding of one pixel would decide the answer.
+      await page.evaluate(() => {
+        const line = (document.querySelector('.az-header')?.offsetHeight || 96) + 1;
+        if ([...document.querySelectorAll('main section')].some(s => Math.abs(s.getBoundingClientRect().top - line) < 30)) window.scrollBy(0, 80);
+      });
       await page.waitForTimeout(300);
       // Index of the innermost section under the sticky header (the "reading line").
       const sectionAt = () => page.evaluate(() => {

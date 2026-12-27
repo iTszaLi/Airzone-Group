@@ -1,7 +1,8 @@
 import { Truck } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useCreateLogisticsEnquiry, type LogisticsEnquiryInput } from '@workspace/api-client-react';
 import { useLocale } from '@/site/locale';
+import { quoteKind, quotePlans } from '@/config/quote-fields';
 import { serviceCatalog } from '@/config/service-catalog';
 import { recordLead } from '@/analytics/runtime';
 import { Field, FailedNotice, PHONE_PATTERN, Honeypot, PrivacyNote, SentPanel, SubmitButton, attribution, useValidatedForm } from './FormKit';
@@ -14,17 +15,10 @@ const shipmentTypes: { value: LogisticsEnquiryInput['shipmentType']; en: string;
   { value: 'Export', en: 'Export from Saudi Arabia', ar: 'تصدير من المملكة' },
   { value: 'International', en: 'Other international', ar: 'شحن دولي آخر' },
 ];
-const equipment: [string, string][] = [
-  ['Heavy-duty truck', 'شاحنة ثقيلة'], ['Flatbed trailer', 'مقطورة مسطحة'], ['Curtain-side trailer', 'مقطورة جانبية الستائر'],
-  ['Other commercial trailer', 'مقطورة تجارية أخرى'], ['Specialised / oversized transport', 'نقل متخصص أو كبير الحجم'],
-  ['Dayana 7-metre truck', 'شاحنة Dayana بطول 7 أمتار'], ['Dayana 5-metre truck', 'شاحنة Dayana بطول 5 أمتار'], ['Dayana van', 'عربة فان من Dayana'],
-  ['Not sure, please advise', 'غير متأكد، أرجو الإرشاد'],
-];
-const temperatures: [string, string][] = [
-  ['No temperature control needed', 'لا يلزم التحكم بالحرارة'], ['Temperature-controlled', 'متحكم بدرجة الحرارة'], ['Not sure yet', 'لم أحدد بعد'],
-];
-
-/** Logistics quotation request. Submits to the existing /api/enquiries/logistics endpoint. */
+/**
+ * Logistics quotation request. Submits to the existing /api/enquiries/logistics endpoint.
+ * The questions follow the chosen service (config/quote-fields.ts).
+ */
 export function QuoteForm({ presetService }: { presetService?: string }) {
   const { locale } = useLocale();
   const ar = locale === 'ar';
@@ -32,25 +26,28 @@ export function QuoteForm({ presetService }: { presetService?: string }) {
   const [sent, setSent] = useState<{ reference: string; emailed: boolean } | null>(null);
   const [failed, setFailed] = useState(false);
   const serviceSelect = useRef<HTMLDivElement>(null);
+  const [service, setService] = useState('');
+  // Answers carried in the link (vehicle cards, warehouse city pages); their fields appear with the service.
+  const [preset, setPreset] = useState<Record<string, string>>({});
+  const plan = quotePlans[quoteKind(service)];
 
   // Preselect a service from ?service=<slug> without affecting server output.
   useEffect(() => {
-    const slug = presetService ?? new URLSearchParams(window.location.search).get('service');
+    const q = new URLSearchParams(window.location.search);
+    const slug = presetService ?? q.get('service');
     const entry = slug && serviceCatalog.find(s => s.path.endsWith(`/${slug}`));
     const select = serviceSelect.current?.querySelector('select');
-    if (entry && select) select.value = entry.en.name;
-    const eq = new URLSearchParams(window.location.search).get('equipment');
-    const eqSelect = select?.form?.elements.namedItem('equipment') as HTMLSelectElement | null;
-    if (eq && eqSelect && Array.from(eqSelect.options).some(o => o.value === eq)) eqSelect.value = eq;
+    if (!entry || !select) return;
+    select.value = entry.en.name;
+    setService(entry.en.name);
+    setPreset({ equipment: q.get('equipment') ?? '', destination: q.get('city') ?? '' });
   }, [presetService]);
 
   const { errors, onSubmit, onInput, onBlur, Summary } = useValidatedForm((f, form) => {
     const service = String(f.get('service'));
     const entry = serviceCatalog.find(s => s.en.name === service);
-    const extras = [
-      f.get('equipment') && `Preferred vehicle/equipment: ${f.get('equipment')}`,
-      f.get('temperature') && `Temperature requirement: ${f.get('temperature')}`,
-    ].filter(Boolean).join('\n');
+    const extras = quotePlans[quoteKind(service)].fields
+      .flatMap(q => { const v = String(f.get(q.name) || '').trim(); return q.line && v ? [`${q.line}: ${v}`] : []; }).join('\n');
     const details = [extras, String(f.get('details') || '').trim()].filter(Boolean).join('\n\n').slice(0, 4000);
     const data: LogisticsEnquiryInput = {
       fullName: String(f.get('fullName')).trim(),
@@ -73,7 +70,7 @@ export function QuoteForm({ presetService }: { presetService?: string }) {
     };
     setFailed(false);
     mutation.mutate({ data }, {
-      onSuccess: r => { recordLead('logistics', r.reference, 'logistics', service); setSent({ reference: r.reference, emailed: r.emailed === true }); form.reset(); },
+      onSuccess: r => { recordLead('logistics', r.reference, 'logistics', service); setService(''); setPreset({}); setSent({ reference: r.reference, emailed: r.emailed === true }); form.reset(); },
       onError: () => setFailed(true),
     });
   });
@@ -85,7 +82,15 @@ export function QuoteForm({ presetService }: { presetService?: string }) {
   </SentPanel>;
 
   const L = (en: string, a: string) => (ar ? a : en);
-  return <form className="az-form" noValidate onSubmit={onSubmit} onInput={onInput} onBlur={onBlur} aria-describedby="az-quote-req">
+  const pick = (options: readonly (readonly [string, string])[]) => options.map(([en, a]) => ({ value: en, label: ar ? a : en }));
+  // A link can only preselect an answer that is on the list.
+  const presetFor = (name: string, options?: readonly (readonly [string, string])[]) => options?.find(([v]) => v.toLowerCase() === preset[name]?.toLowerCase())?.[0];
+  const input = (e: FormEvent<HTMLFormElement>) => {
+    onInput(e);
+    const el = e.target as unknown as HTMLSelectElement;
+    if (el.name === 'service') setService(el.value);
+  };
+  return <form className="az-form" noValidate onSubmit={onSubmit} onInput={input} onBlur={onBlur} aria-describedby="az-quote-req">
     <p className="az-form-for" data-division="logistics"><Truck size={16} aria-hidden="true" />{L('Logistics quotation request · Airzone Logistics', 'طلب عرض سعر للخدمات اللوجستية · إيرزون للخدمات اللوجستية')}</p>
     <p id="az-quote-req" className="az-form-req">{L('Fields marked * are required.', 'الحقول المعلّمة بـ * مطلوبة.')}</p>
     <Summary />
@@ -103,23 +108,22 @@ export function QuoteForm({ presetService }: { presetService?: string }) {
       <div className="az-form-grid">
         <div ref={serviceSelect} className="az-field-wrap">
           <Field label={L('Requested service', 'الخدمة المطلوبة')} name="service" required error={errors.service}
+            hint={L('The questions below change to match the service.', 'تتغير الأسئلة أدناه بحسب الخدمة المختارة.')}
             options={[...serviceCatalog.map(s => ({ value: s.en.name, label: s[locale].name })), { value: 'Not sure yet', label: L('Not sure yet', 'لم أحدد بعد') }]} />
         </div>
         <Field label={L('Shipment type', 'نوع الشحنة')} name="shipmentType" required error={errors.shipmentType}
           options={shipmentTypes.map(s => ({ value: s.value, label: ar ? s.ar : s.en }))} />
-        <Field label={L('Origin', 'نقطة الانطلاق')} name="origin" required minLength={2} maxLength={180} placeholder={L('City, country', 'المدينة، الدولة')} error={errors.origin} />
-        <Field label={L('Destination', 'الوجهة')} name="destination" required minLength={2} maxLength={180} placeholder={L('City, country', 'المدينة، الدولة')} error={errors.destination} />
-        <Field label={L('Preferred vehicle or equipment', 'المركبة أو المعدات المفضلة')} name="equipment" error={errors.equipment}
-          options={equipment.map(([en, a]) => ({ value: en, label: ar ? a : en }))} />
-        <Field label={L('Temperature requirement', 'متطلبات الحرارة')} name="temperature" error={errors.temperature}
-          options={temperatures.map(([en, a]) => ({ value: en, label: ar ? a : en }))} />
+        <Field label={plan.origin[locale]} name="origin" required minLength={2} maxLength={180} placeholder={L('City, country', 'المدينة، الدولة')} error={errors.origin} />
+        {plan.destinationOptions
+          ? <Field key={`city-${preset.destination}`} label={plan.destination[locale]} name="destination" required options={pick(plan.destinationOptions)} defaultValue={presetFor('destination', plan.destinationOptions)} error={errors.destination} />
+          : <Field key="destination" label={plan.destination[locale]} name="destination" required minLength={2} maxLength={180} placeholder={L('City, country', 'المدينة، الدولة')} error={errors.destination} />}
         <Field label={L('Cargo description', 'وصف البضاعة')} name="cargoType" maxLength={120} placeholder={L('e.g. palletised food products', 'مثال: مواد غذائية على منصات')} error={errors.cargoType} />
-        <Field label={L('Pallets or packages', 'عدد المنصات أو الطرود')} name="packages" type="number" inputMode="numeric" min={1} max={100000} error={errors.packages} />
-        <Field label={L('Total weight', 'الوزن الإجمالي')} name="weight" maxLength={80} placeholder={L('e.g. 12,000 kg', 'مثال: 12,000 كغ')} error={errors.weight} />
-        <Field label={L('Dimensions', 'الأبعاد')} name="dimensions" maxLength={120} placeholder={L('L × W × H per piece', 'الطول × العرض × الارتفاع لكل قطعة')} error={errors.dimensions} />
+        {service && plan.fields.map(q => <Field key={q.options ? `${q.name}-${preset[q.name] ?? ''}` : q.name} label={q.label[locale]} name={q.name} type={q.type} placeholder={q.placeholder?.[locale]} maxLength={q.maxLength}
+          {...(q.type === 'number' ? { inputMode: 'numeric' as const, min: 1, max: 100000 } : {})}
+          options={q.options && pick(q.options)} defaultValue={presetFor(q.name, q.options)} error={errors[q.name]} />)}
         <Field label={L('Required date', 'التاريخ المطلوب')} name="expectedDate" type="date" error={errors.expectedDate} />
       </div>
-      <Field label={L('Additional requirements', 'متطلبات إضافية')} name="details" rows={5} maxLength={3500} wide
+      <Field label={L('Additional requirements', 'متطلبات إضافية')} name="details" rows={5} maxLength={3000} wide
         hint={L('Loading or unloading conditions, permits, storage period, delivery windows or anything else we should know.', 'ظروف التحميل أو التفريغ، التصاريح، مدة التخزين، نوافذ التسليم أو أي معلومات أخرى.')} error={errors.details} />
     </fieldset>
     <Honeypot />

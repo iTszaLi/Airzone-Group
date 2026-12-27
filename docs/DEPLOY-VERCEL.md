@@ -44,7 +44,7 @@ Set these in **Project → Settings → Environment Variables**. Build-time vari
 | `ENABLE_EXPERIMENTAL_COREPACK` | Recommended, build | `1`, to pin pnpm (above). |
 | `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `INDEXNOW_KEY` | Optional, build | Webmaster verification tags and the IndexNow key file. |
 | `VITE_GA4_MEASUREMENT_ID`, `VITE_SHOW_ADMIN_LINK` | Optional, build | Analytics after consent; footer admin link. |
-| `CSP_ENFORCE` | Optional, build | `true` switches the Content-Security-Policy from report-only to enforced. |
+| `CSP_ENFORCE` | Optional, build | The Content-Security-Policy is enforced. `false` goes back to report-only, for example while adding a new outside service. |
 | `VERCEL_API_REGIONS` | Optional, build | Region(s) for the API function, for example `fra1`, to sit next to the database. You can set the region in **Settings → Functions** instead. |
 
 These are not used on Vercel:

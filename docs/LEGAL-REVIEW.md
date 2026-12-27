@@ -2,7 +2,7 @@
 
 Status: **not reviewed**. The English text (`artifacts/airzone-group/src/config/legal-content.ts`) describes what the
 website does today. A qualified Saudi lawyer should approve both pages before `airzonegroup.com` goes live. The Arabic
-pages still carry the previous text, including its draft note.
+pages are a translation of the same text (27 Dec 2026); the lawyer or a legal translator should check that too.
 
 ## Privacy: decisions needed
 

@@ -1,5 +1,5 @@
 /**
- * Paths of the data-driven logistics pages, kept separate from their (large) page data so
+ * Paths of the data-driven logistics and travel pages, kept separate from their (large) page data so
  * the router can match them without loading every page's copy. config/pillars/index.ts and
  * config/logistics-content.ts verify these lists at build time, so they cannot drift.
  */
@@ -14,6 +14,16 @@ export const pillarPaths = [
 export const logisticsContentPaths = [
   '/logistics/freight-forwarding', '/logistics/import-export',
   '/logistics/gcc-transportation', '/logistics/heavy-transport', '/logistics/dayana-local-delivery',
+] as const;
+
+export const travelServicePaths = [
+  '/travel/flights', '/travel/holiday-packages', '/travel/international-tours', '/travel/domestic-tours',
+  '/travel/hotels', '/travel/visa-assistance', '/travel/umrah', '/travel/corporate-travel',
+  '/travel/airport-transfers',
+] as const;
+
+export const destinationPaths = [
+  '/destinations/turkiye', '/destinations/maldives', '/destinations/bali',
 ] as const;
 
 /** Throws when a route list and its page data disagree (caught by the build and prerender). */

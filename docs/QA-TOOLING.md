@@ -9,6 +9,7 @@ already running). The checks use the installed Google Chrome; on a machine witho
 | Command | What it does | Time |
 | --- | --- | --- |
 | `pnpm run qa:rtl` | English/Arabic checks on 10 key pages, desktop and mobile | ~1–2 min |
+| `pnpm run qa:site` | Every page in both languages: the one official logo, nothing blocked by the security policy, no script errors. Also the quote form per service, the document checker (all 156 choices), tracking messages and the staff area. All answers from the server are simulated; nothing is sent | ~1–2 min |
 | `pnpm run qa:visual` | Full-page screenshots compared with the committed baselines | ~35 s |
 | `pnpm run qa:visual:update` | Rewrites the baselines after an intended design change | ~35 s |
 | `pnpm run qa:lighthouse` | Lighthouse / Core Web Vitals audit with budgets | ~3–4 min |

@@ -77,7 +77,7 @@ PORT=8080 node artifacts/api-server/dist/index.mjs
 | What | File |
 | --- | --- |
 | Routes | `artifacts/airzone-group/src/App.tsx` (`Routes`) |
-| Pages | `src/pages/HomePage.tsx`, `LogisticsPages.tsx`, `CompanyPages.tsx`; travel, tracking, legal and admin remain in `App.tsx` |
+| Pages | `src/pages/HomePage.tsx`, `LogisticsPages.tsx`, `CompanyPages.tsx`; travel, tracking is in `UtilityPages.tsx`, the staff area in `StaffPages.tsx`, legal pages in `App.tsx` |
 | Service names, groups, icons, warehouse cities, GCC states, legacy redirects | `src/config/service-catalog.ts` |
 | Service page copy (EN/AR, FAQ) | `src/config/logistics-content-core.ts` (transport, Dayana, warehousing) and `src/config/logistics-content.ts` |
 | Company contact details | `src/config/business-contacts.ts` (single source; edit here only) |

@@ -903,6 +903,6 @@ On Vercel, follow `docs/DEPLOY-VERCEL.md`. On Replit or another Node host:
 3. Connect `airzonegroup.com` and `www` (the server already 301s www → apex) and verify HTTPS.
 4. Check `/`, `/ar/`, a service page, a legacy URL (301), an unknown URL (404), `/robots.txt` and `/sitemap.xml` on the live domain.
 5. Submit an enquiry and confirm it appears in Admin.
-6. Review the CSP report-only console output, then optionally set `CSP_ENFORCE=true`; enable HSTS after HTTPS is stable.
+6. Enable HSTS after HTTPS is stable. The Content-Security-Policy is enforced since 27 Dec 2026 (`CSP_ENFORCE=false` turns it back to report-only).
 7. Verify the domain in Search Console and Bing, then submit the sitemap. Favicon and listing updates in Google happen on Google's schedule.
 8. Measure field Core Web Vitals after launch.

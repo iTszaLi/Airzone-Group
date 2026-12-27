@@ -10,7 +10,9 @@ layer only; do not mix the two on one surface.
 
 ## Colour
 
-Palette derived from the official logo (navy, Airzone blue, green). Contrast targets set in the
+Palette taken from the official Airzone Logistics logo: navy, royal blue, orange and white. Orange
+is kept for actions, indicators and small highlights. The only green is WhatsApp's own colour and
+the "sent" tick (`--az-success`). Contrast targets set in the
 CSS: body text at least 7:1, muted text at least 4.5:1, white on buttons at least 4.5:1.
 
 | Token | Value | Use |
@@ -19,14 +21,15 @@ CSS: body text at least 7:1, muted text at least 4.5:1, white on buttons at leas
 | `--az-navy-900` | `#0b2545` | Navy buttons, outline buttons, mobile action bar, icon buttons on hover |
 | `--az-navy-800` | `#12345e` | Navy button hover |
 | `--az-navy-700` | `#1b4677` | Secondary navy |
-| `--az-blue-600` | `#0d5fc4` | Text links, eyebrow numbers, active ghost buttons |
-| `--az-blue-500` | `#1a8be0` | Focus ring |
-| `--az-blue-100` / `--az-blue-50` | `#d6e8fb` / `#eef5fd` | Tinted backgrounds |
-| `--az-green-800` | `#186616` | Primary button hover |
-| `--az-green-700` | `#1f7a1d` | Primary buttons, eyebrow text, first mobile-bar action |
-| `--az-green-600` / `--az-green-500` | `#2c9028` / `#3aa635` | Accents, eyebrow gradient end |
-| `--az-green-300` | `#7cc556` | Accents on dark backgrounds (light eyebrow, strip icons, focus on dark) |
-| `--az-green-50` | `#edf7e9` | Green tint |
+| `--az-blue-600` | `#1c4fae` | Text links, ticks, active ghost buttons, the travel accent (`--tv-accent`) |
+| `--az-blue-500` | `#3a74d8` | Focus ring |
+| `--az-blue-100` / `--az-blue-50` | `#d8e4f8` / `#eef3fc` | Tinted backgrounds |
+| `--az-orange-800` | `#9c3c00` | Primary button hover |
+| `--az-orange-700` | `#c04800` | Primary buttons (white text 5.0:1), eyebrow text, first mobile-bar action |
+| `--az-orange-600` / `--az-orange-500` | `#d85400` / `#f06000` | Accents, eyebrow gradient end; not for small text on white |
+| `--az-orange-300` | `#ffa564` | Accents on dark backgrounds (light eyebrow, strip icons, focus on dark) |
+| `--az-orange-50` | `#fff2e8` | Orange tint |
+| `--az-success` | `#1f7a3d` | "Sent" and "done" icons only |
 | `--az-ink` | `#0f1d2e` | Headings |
 | `--az-text` | `#2e3f52` | Body text |
 | `--az-muted` | `#556677` | Secondary text |
@@ -56,7 +59,7 @@ Google Fonts.
 | Section `h3` | 19px, line-height 1.3 |
 | Lead (`.az-lead`) | `clamp(17px, 1.4vw, 19px)`, line-height 1.7 |
 | Long-form prose | 16px, line-height 1.75 |
-| Eyebrow (`.az-eyebrow`) | 12.5px, 700, uppercase, 0.14em tracking, green-700, with a 26px blue→green bar |
+| Eyebrow (`.az-eyebrow`) | 12.5px, 700, uppercase, 0.14em tracking, orange-700, with a 26px blue→orange bar |
 
 Arabic rules: no letter-spacing and no uppercase transforms on Arabic text, and headings get a
 taller line-height (1.25–1.4). Every `html[dir='rtl']` override in the CSS follows this.
@@ -82,34 +85,27 @@ layouts mirror in Arabic.
 
 | Component | Class | Notes |
 | --- | --- | --- |
-| Button | `.az-btn` + variant | Min height 48px (`-sm` 40px, `-lg` 54px), radius 10px, 650 weight. Variants: `-primary` (green), `-navy`, `-outline`, `-outline-light` (on dark), `-ghost` (also marks the current page). |
+| Button | `.az-btn` + variant | Min height 48px (`-sm` 40px, `-lg` 54px), radius 10px, 650 weight. Variants: `-primary` (orange), `-navy`, `-outline`, `-outline-light` (on dark), `-ghost` (also marks the current page). |
 | Text link | `.az-text-link` | Blue-600, underline on hover, trailing arrow with `az-flip`. |
 | Icon button | `.az-icon-btn` | 44px circle; carousel controls (dims when disabled). |
-| Eyebrow | `.az-eyebrow` | Short label with a blue→green bar. No decorative section numbers: use numbers only where order matters (process steps, shipment updates, carousel position). Pillar sections, service rows, accordions, FAQs, hub lists and travel cards are unnumbered. Process grids of 7–8 steps use two rows of four (`.pk-steps[data-count]`). |
+| Eyebrow | `.az-eyebrow` | Short label with a blue→orange bar. No decorative section numbers: use numbers only where order matters (process steps, shipment updates, carousel position). Pillar sections, service rows, accordions, FAQs, hub lists and travel cards are unnumbered. Process grids of 7–8 steps use two rows of four (`.pk-steps[data-count]`). |
 | Card | `.az-card`, `.az-card-muted` | White or surface panel, 20px radius, 1px line border. |
 | Service card | `.az-service-card` | Photo card, min height 300px, text over a navy gradient. |
 | Service strip | `.az-svc-strip` / `.az-svc` | Homepage strip: four cards (1.3fr + 3 × 1fr), first one highlighted (`.is-primary`). No metrics. |
 | Page hero | `.az-page-hero` | Navy, min height 460px (`-compact` 340px), photo with directional gradient. Without a photo (`PageHero` with no `photo`) it renders as a plain navy band (`.az-page-hero-plain`) for legal, utility and 404 pages. With `split` (`heroSplit: true` in a pillar config, used by customs clearance, transportation and warehousing), the cover photo is never cropped or darkened. From 1100px up it sits beside the text at its own shape, bleeding off the reading-end edge and feathered into the navy with a CSS mask. Below 1100px it is a full-width banner above the text. |
 | Dark section | `.az-dark` | Navy-950 background with light text tokens. |
-| Header | `.az-header` (`Header.tsx`) | Always on screen, blending with what is behind it. The state lives in attributes, set from a rAF-throttled scroll check:
-`data-overlay` (homepage, `/logistics`, `/travel`): the header is fixed over the hero.
-`data-tone`:
-• `clear` — top of an overlay page: transparent, with a soft top gradient so white links stay legible over bright sky.
-• `solid` — top of other pages: the white bar.
-• `dark` / `light` — once scrolled: frosted glass whose tone follows the first opaque background under the bar.
-`data-lift` (past 40px): the strip slides away; only the bar (`--az-nav-h`) stays.
-Under reduced transparency, or without `backdrop-filter`, the bars are near-opaque. The logo always sits on its white badge. |
+| Header | `.az-header` (`Header.tsx`) | Always on screen, white on every page so the navy logo plate stands out. The official logo hangs from the bar on `.az-brand-plate` (navy, thin orange edge) and shrinks once the visitor scrolls. `data-overlay` (homepage, `/logistics`, `/travel`): the header is fixed over the hero. `data-lift` (past 40px): the strip slides away; only the bar (`--az-nav-h`) stays. |
 | Main navigation | `.az-nav-desktop`, `[data-nav-extra]` | Group and logistics pages: Home · Services ▾ · Vehicles (`/#vehicles`, the homepage showroom) · Locations · About · Contact, then Track, the language toggle (`LanguageToggle`: one button naming the other language, in the bar so it stays reachable on scroll) and Request a quote. Travel pages: their own travel links. Phones have no announcement strip. The full bar shows from 1024px. Between 1024 and 1279px it is compact: `[data-nav-extra]` items (Home, Locations; About on travel pages) step aside and Track is icon-only (label kept, plus a tooltip). Below 1024px: the menu button. Links to a section of the page already open render as plain anchors (`Link` in `site/locale.tsx`), so SmoothScroll scrolls below the header. |
-| Services menu | `.az-mm-*` (`ServicesMenu.tsx`) | Two zones: Airzone Logistics (Customs clearance & freight as a double column, Transportation, Warehousing; a row with Vehicles & trailers, Industries and Service locations; "All logistics services") and Airzone Travel & Tourism (its own lagoon-tinted card: logo, six services, "Explore travel & tourism"). Names only, no descriptions, so the panel stays short. It is capped at the screen height below the header and scrolls inside if needed. |
-| Mobile action bar | `.az-mobile-bar` | Phones only, fixed bottom, two actions (green quote, navy callback). |
+| Services menu | `.az-mm-*` (`ServicesMenu.tsx`) | Two zones: Airzone Logistics (Customs clearance & freight as a double column, Transportation, Warehousing; a row with Vehicles & trailers, Industries and Service locations; "All logistics services") and Airzone Travel & Tourism (its own blue-tinted card: plane icon, six services, "Explore travel & tourism"). Names only, no descriptions, so the panel stays short. It is capped at the screen height below the header and scrolls inside if needed. |
+| Mobile action bar | `.az-mobile-bar` | Phones only, fixed bottom, two actions (orange quote, navy callback). |
 | Form field | `.az-field` | Label above input; selects mirror their arrow in Arabic. Validation via `useValidatedForm` (FormKit): inline errors plus a focused error summary. |
 | Long-form text | `.az-prose` | Children limited to 72ch, aligned with the page heading. Used by privacy, terms, reviews and portal. |
 | Principles list | `.az-why-list` | Open four-column list under one rule (icon, heading, text). Replaces boxed hover cards. |
 | City rows | `.az-city` | Each warehouse city is a link to its own page, with a mirrored arrow. Rows that look interactive must be links. |
 | Photo focal point | `img[data-focus]` | `focus` and `focusMobile` (up to 640px) in `config/photography.ts` set the photo's `object-position` wherever it is cropped (cards, heroes), so the subject stays in view. Photos can also list their own `widths` when they exist only in smaller sizes. |
 | Fleet showroom | `.az-sr-*` (`FleetShowroom.tsx`) | Homepage. One vehicle on a studio stage (`--az-stage: #eceef0`), with previous/next controls on the stage edges (under the photo on phones), swipe, a grouped picker (tablist with roving focus), and facts and actions beside the stage. Photos are normalised to the stage colour by `scripts/prepare-fleet-images.py`, so keep the token and the script's `STAGE` identical. Data lives in `src/config/fleet.ts`. |
-| Group divisions | `.az-div-*` (`CinematicOpening.tsx`) | Homepage, after the opening scene. The Airzone Group logo, `h2` and lead branch into the two businesses: a stem, a bar and one drop per card (desktop, `aria-hidden`). Each card (`DivisionCard`) has a photo with the official logo, the business name as an `h3` link to its hub, what it does, four service links, one primary enquiry, and WhatsApp + call for that business only (`data-division` keeps analytics attribution right). Accents: travel `--az-blue-500` / text `#8fbfff` / button `--az-blue-600`; logistics `--az-green-500` / `--az-green-300` / `--az-green-700`. The article is what GSAP moves; the inner `.az-div-card` carries the surface and the hover lift (GSAP writes inline transforms on what it animates). The hover glow is a separate layer whose opacity fades. The call number shows only when the card is at least 470px wide (container query); otherwise it stays in the link's accessible name. |
-| Travel hero scene | `.tv-scene*` (`TravelScene.tsx`) | `/travel`. The homepage flight frame sequence (shared sets in `cinematic-assets.ts`) on a short sticky stage that starts at the top of the page, under the transparent header (its copy is padded by `--az-header-h`). The stage uses `min-height`, never `height`, so long copy grows it instead of clipping. On phones the logo tile steps aside and the copy ends above the floating buttons. Followed by the trip planner (`.tv-planner*`), which fills the enquiry form, and the section bar (`.tv-subnav*`). Travel accents: `--tv-lagoon`, `--tv-sand`. |
+| Group divisions | `.az-div-*` (`CinematicOpening.tsx`) | Homepage, after the opening scene. The logo, `h2` and lead branch into the two businesses: a stem, a bar and one drop per card (desktop, `aria-hidden`). Each card (`DivisionCard`) has a photo with the official logo, the business name as an `h3` link to its hub, what it does, four service links, one primary enquiry, and WhatsApp + call for that business only (`data-division` keeps analytics attribution right). Accents: travel `--az-blue-500` / text `#8fbfff` / button `--az-blue-600`; logistics `--az-green-500` / `--az-green-300` / `--az-green-700`. The article is what GSAP moves; the inner `.az-div-card` carries the surface and the hover lift (GSAP writes inline transforms on what it animates). The hover glow is a separate layer whose opacity fades. The call number shows only when the card is at least 470px wide (container query); otherwise it stays in the link's accessible name. |
+| Travel hero scene | `.tv-scene*` (`TravelScene.tsx`) | `/travel`. The homepage flight frame sequence (shared sets in `cinematic-assets.ts`) on a short sticky stage that starts at the top of the page, under the fixed header (its copy is padded by `--az-header-h`). The stage uses `min-height`, never `height`, so long copy grows it instead of clipping. On phones the copy ends above the floating buttons. Followed by the trip planner (`.tv-planner*`), which fills the enquiry form, and the section bar (`.tv-subnav*`). Travel accents: `--tv-accent` (royal blue), `--tv-sand`. |
 | Logistics journey scene | `.lg-scene*` (`LogisticsScene.tsx`) | `/logistics`. Three photographs (port, road, warehouse) stacked on a short sticky stage, with a step list underneath (`data-active` marks the current step; without it all steps are at full contrast). Desktop: the steps and scroll cue sit on one row kept clear of the floating-button lane, and the place line is a glass caption chip in the photo's top inline-end corner. Phones: one step caption at a time, and the copy leaves the inline-end lane to the stacked call and WhatsApp buttons. Reduced motion: the first photo only (the others are `display: none`, so never downloaded). |
 | Customs groups | `.lg-cu-groups` / `.lg-cu-group` | The 15 customs categories under five `h3` headings in CSS columns (`columns: 3 260px`, groups never split). Group order (`CU_GROUPS` in `LogisticsHub.tsx`) is chosen so the columns balance. |
 | Quote with preset | `.lg-fr-quote`, fleet "Request this equipment" | Pill links beside "Service details" open `/logistics/request-quote?service=<slug>` (and `&equipment=<value>` from the fleet). The quote form preselects only values it offers. |

@@ -1,50 +1,41 @@
-# Official Airzone artwork
+# Official Airzone logo
 
-Only the company's supplied artwork is used. Originals stay unchanged in
-`attached_assets/`; website files are generated from them.
+The website shows **one logo only: Airzone Logistics** (owner's brief, 27 Dec 2026). The Airzone
+Group and Airzone Travel & Tourism names remain as text, but neither has a logo on the website. Do
+not add a second logo, and do not redraw, recolour or crop this one.
 
-| Brand | Source file (original name) | Original pixels | Website treatment |
-| --- | --- | --- | --- |
-| Airzone Group (master identity) | `airzone_group_logo_1791705665605.png` ("airzone group logo.png") | 1738 × 905 | Empty white margins trimmed; proportional resize to 240/480/960 px (WebP + PNG); 1200 px PNG for structured data |
-| Airzone Logistics | `airzone_logistics_logo_2026.png` (supplied 22 Dec 2026; replaces the globe logo from the letterhead) | 1024 × 1024 | Even margin of its own navy background kept around the artwork; 160/320/640 px |
-| Airzone Travel and Tourism | `Airzone_travel_Logo_1791705915645.jpg` | 997 × 1024 | Margins trimmed; 160/320/640 px |
+| | |
+| --- | --- |
+| Source file | `attached_assets/airzone_logistics_logo_2026.png` (1024 × 1024, supplied by the owner) |
+| Website files | `artifacts/airzone-group/public/assets/brand/`, all with `v3` in the name |
+| Component | `src/components/brand/BrandLogo.tsx` (the only place that shows the logo) |
 
-Processing is deterministic (trim, proportional Lanczos resize, format
-conversion). Nothing is traced, retyped, recoloured or redrawn. The Group and
-Travel artwork has a white canvas; on dark surfaces (footer, about cards) logos sit on a white
-plate rather than being colour-keyed, because the dark "GROUP" lettering would
-disappear on navy. The Logistics artwork is the opposite: its lettering is white, so
-it is always shown on its own navy background, never on a white plate.
+The artwork has white lettering, so it always sits on its own navy background, never on a white
+plate. In the header it hangs from the bar on a navy plate (`.az-brand-plate`).
 
-The trailer and the vest in two service photos also carry the Logistics logo.
-`python scripts/rebrand-service-covers.py` rebuilds those photos from the
-originals and the current logo.
+`scripts/prepare-brand-assets.py` makes every file from the source by trimming the outer margin
+evenly, resizing in proportion and converting the format. Nothing is traced or retyped.
 
-## Browser icons (favicon)
+| File | Use |
+| --- | --- |
+| `airzone-logo-v3-160/320/640.webp` | Logo on the pages |
+| `airzone-logo-v3-1024.png` | Structured data for search engines |
+| `favicon-v3-*.png`, `favicon-v3.ico`, `/favicon.ico`, `apple-touch-icon-v3.png` | Browser tab and phone home screen |
+| `icon-v3-192/512.png`, `icon-v3-maskable-512.png` | Installed web app |
+| `social-share-v3.png` (1200 × 630) | Preview when a link is shared |
 
-Decision confirmed with the business owner (11 Oct 2026): the browser tab icon
-uses the **Airzone Group** logo ("airzone group logo.png"), not the Logistics
-letterhead file named "airzone logo.png".
-
-* Whole logo centred in a white disc with transparent corners. The scale is the
-  largest at which essentially none of the logo's ink touches the disc edge, so
-  nothing is cropped or distorted.
-* 16/32/48 px variants are rendered individually with light sharpening;
-  `favicon-v2.ico` and `/favicon.ico` embed 16, 32 and 48 px.
-* `favicon-v2-96.png` and `favicon-v2-192.png` (multiples of 48 px, as Google
-  Search requires for site favicons), `apple-touch-icon-v2.png` (opaque, 180 px)
-  and PWA icons `icon-v2-192/512.png` plus a maskable 512 px icon.
-* Filenames carry a version (`v2`) so browsers do not keep showing the previous
-  cached icon. Bump `ICON_VERSION` in the script for any future change.
-* Social sharing card: `social-share-v2.png` (1200 × 630, logo on white).
-
-Regenerate all logo and icon files with:
+To regenerate them:
 
 ```
 pip install pillow
-python scripts/prepare-brand-assets.py            # all logos and icons
-python scripts/prepare-brand-assets.py logistics  # only the Logistics logo
+python scripts/prepare-brand-assets.py
 ```
 
-Google decides when to refresh the favicon shown in search results; publishing
-these files does not update search results immediately.
+If the logo ever changes, raise the version in the script and in the file names, so browsers do
+not keep showing the old one. Google decides when to refresh the icon in search results.
+
+The earlier Group, Travel and Logistics artwork is kept in `attached_assets/` and in the Git
+history, but nothing on the website uses it. The trailer and the vest in two service photos carry
+the current logo; `python scripts/rebrand-service-covers.py` rebuilds those photos.
+
+`pnpm run qa:site` checks every page for the logo, its proportions and any other logo.

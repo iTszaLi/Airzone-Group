@@ -11,8 +11,8 @@ export function BrandLogo({ sizes = '160px', eager = false, decorative = false }
   sizes?: string; eager?: boolean; decorative?: boolean;
 }) {
   const { locale } = useLocale();
-  // An eager logo is not marked high priority: the hero image is the LCP element and needs the bandwidth.
+  // The logo gives way to the hero image, the LCP element, which needs the bandwidth first.
   return <img className="brand-logo" src={file(320)} srcSet={[160, 320, 640].map(w => `${file(w)} ${w}w`).join(', ')}
     sizes={sizes} width={736} height={844} alt={decorative ? '' : locale === 'ar' ? 'إيرزون للخدمات اللوجستية' : 'Airzone Logistics'}
-    loading={eager ? 'eager' : 'lazy'} decoding="async" />;
+    loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'low' : undefined} decoding="async" />;
 }

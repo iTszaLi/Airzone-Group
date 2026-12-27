@@ -240,3 +240,36 @@ for (const [name, answer, selector, en, ar] of TRACKING) {
     expect(texts[0]).not.toBe(texts[1]);
   });
 }
+
+const staffRecord = { id: 7, reference: 'AZL-TEST-7', kind: 'logistics', name: 'Automated Test', company: null, email: 'test@example.com', phone: null, department: 'Logistics', status: 'New', priority: 'Normal', leadSource: null, internalNotes: null, createdAt: '2026-12-20T10:00:00.000Z', updatedAt: '2026-12-20T10:00:00.000Z', details: {} };
+
+test('staff area: statuses match the server, changes are sent, refused access is explained', async ({ page }) => {
+  // The lists offered to staff must be the ones the API accepts.
+  const api = readFileSync(new URL('../../artifacts/api-server/src/routes/admin.ts', import.meta.url), 'utf8');
+  const accepted = Object.fromEntries(['logistics', 'travel', 'contact', 'callback'].map(k => [k, [...api.match(new RegExp(`${k}Statuses = \\[([^\\]]+)\\]`))[1].matchAll(/"([^"]+)"/g)].map(m => m[1])]));
+  let record = { ...staffRecord };
+  const sent = [];
+  await simulate(page, {
+    '/api/admin/overview': json(200, { logistics: 1, travel: 0, contact: 0, shipments: 0 }),
+    '/api/admin/enquiries': req => {
+      if (req.method() === 'PATCH') { sent.push(req.postDataJSON()); record = { ...record, ...req.postDataJSON() }; return { json: record }; }
+      return { json: [record] };
+    },
+  });
+  await page.goto('/admin');
+  const select = page.getByLabel('Status of AZL-TEST-7');
+  await expect(select.locator('option')).toHaveText(accepted.logistics);
+  await select.selectOption('In Progress');
+  await expect(page.locator('.status-pill')).toHaveText('In Progress');
+  expect(sent).toEqual([{ status: 'In Progress' }]);
+  for (const [kind, list] of Object.entries(accepted)) {
+    await page.getByLabel('Filter by type').selectOption(kind);
+    await expect(page.getByLabel('Filter by status').locator('option')).toHaveText(['All statuses', ...list]);
+  }
+
+  await page.unroute('**/api/**');
+  await simulate(page); // staff data refused: not signed in
+  await page.goto('/admin');
+  await expect(page.locator('.admin-error')).toContainText('You are not signed in');
+  await expect(page.locator('table')).toHaveCount(0);
+});

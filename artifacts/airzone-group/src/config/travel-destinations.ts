@@ -1,4 +1,5 @@
 import type { PhotoKey } from './photography';
+import { assertSamePaths, destinationPaths } from './route-paths';
 import { travelRequestFaq, travelRequestSteps, type Text, type TravelServiceContent } from './travel-services';
 
 /**
@@ -195,3 +196,5 @@ export const destinationGuides: Record<string, DestinationGuide> = {
     updated,
   },
 };
+
+assertSamePaths('destinationPaths', destinationPaths, Object.keys(destinationGuides));

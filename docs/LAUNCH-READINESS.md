@@ -9,14 +9,14 @@ Legend: ✅ checked and passing · 🔧 fixed during this review · ⏳ needs th
 | # | Item | Why it blocks | What to do |
 | --- | --- | --- | --- |
 | B1 | **Domain points to a GoDaddy parking page** | airzonegroup.com answers with a parking page that redirects to `/lander`. Its A records (15.197.148.33, 3.33.130.190) are GoDaddy forwarding. | Publish the site on the host (Vercel: `docs/DEPLOY-VERCEL.md`; or a Replit deployment), then in GoDaddy DNS replace the apex A records and `www` with the records the host gives. **Keep the email records:** MX `airzonegroup-com.mail.protection.outlook.com`, TXT `NETORGFT13613062.onmicrosoft.com`, SPF `v=spf1 include:secureserver.net -all`. Removing them stops company email (Microsoft 365). |
-| B2 | **Production secrets** | Forms need the database; the admin area needs real Clerk keys. | Set `DATABASE_URL` (production PostgreSQL) and Clerk production `CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` in the host's secrets. |
-| B3 | **Enquiry emails** | Without an email provider, enquiries are stored but **not emailed**. The site says so honestly; it never claims an email was sent. | Create a Resend account and verify a sending subdomain, for example `send.airzonegroup.com`, by adding the DNS records Resend gives. This leaves the Microsoft 365 records untouched. Then set `RESEND_API_KEY` and `EMAIL_FROM`. |
+| B2 | **Production secrets** | Tracking and the staff records need the database. The forms work with either the database or email (B3); with neither, they tell the visitor that nothing was sent. | Set `DATABASE_URL` (production PostgreSQL) and Clerk production `CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` in the host's secrets. The website also needs a sign-in form connected to that Clerk account: `/sign-in` currently says that staff sign-in is not available. |
+| B3 | **Enquiry emails** | Without an email provider, enquiries are not emailed: they are stored if the database works, and refused with a clear message if it does not. | Create a Resend account and verify a sending subdomain, for example `send.airzonegroup.com`, by adding the DNS records Resend gives. This leaves the Microsoft 365 records untouched. Then set `RESEND_API_KEY` and `EMAIL_FROM`. |
 
 ## 2. After the domain is live (owner, about 30 minutes)
 
 1. Check HTTPS on `https://airzonegroup.com` and that `www` redirects to it. The server already sends www → apex 301s.
 2. HSTS: on Vercel it is on by default for custom domains. On the Node server (Replit), set `ENABLE_HSTS=true`; it starts at 5 minutes, so raise it after a week of stable HTTPS.
-3. Enforce the Content-Security-Policy: set `CSP_ENFORCE=true`. It currently runs in report-only mode, and the review found no violations (section 5).
+3. Content-Security-Policy: enforced since 27 Dec 2026; `pnpm run qa:site` found nothing blocked on any page. After adding an outside service (analytics, sign-in, chat), check that it still loads.
 4. **Search Console:**
    - add the property and verify it with `GOOGLE_SITE_VERIFICATION`, then rebuild;
    - submit `https://airzonegroup.com/sitemap.xml`;
@@ -42,12 +42,12 @@ Everything below is already worded cautiously on the site. Confirm or correct it
 | Check | Result |
 | --- | --- |
 | Secrets in the browser bundle | ✅ None. The built files were scanned for API keys, database URLs and private keys. Only `VITE_*` variables reach the browser. |
-| Web server headers | ✅ `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`; CSP in report-only mode until `CSP_ENFORCE=true`; HSTS behind `ENABLE_HSTS`. |
+| Web server headers | ✅ `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`; CSP enforced (`CSP_ENFORCE=false` for report-only); HSTS behind `ENABLE_HSTS`. |
 | API headers | ✅ Helmet defaults: CSP, HSTS, `X-Frame-Options`, COOP/CORP and more. |
 | Admin data | ✅ The API answers 401 without a signed-in admin. Admin, portal and sign-in pages are `noindex` and blocked in robots.txt. |
 | Form input | ✅ Every enquiry endpoint validates with Zod on the server. 12 submissions per 15 minutes per visitor. Recipients are fixed on the server. |
-| Dependencies (`pnpm audit --prod`) | ⚠️ 1 high: `braces` ≤3.0.3 (GHSA-vfj7-8cjw-p6xm, 18 Sep 2026) through `http-proxy-middleware` in the API's Clerk proxy. **No fixed version exists yet.** It is not reachable here: `braces` expands patterns from server config, never from requests, and the proxy is configured without any. Re-run `pnpm audit` before launch and upgrade when a fix ships. |
-| Clickjacking | On Vercel: ✅ `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'`. On Replit: ⚠️ the CSP's `frame-ancestors` allows Replit domains (needed for the Replit preview), and it takes effect once CSP is enforced. |
+| Dependencies (`pnpm audit --prod`) | ✅ No known vulnerabilities (27 Dec 2026). |
+| Clickjacking | On Vercel: ✅ `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'`. On Replit: ⚠️ the CSP's `frame-ancestors` allows Replit domains (needed for the Replit preview), and it is now enforced. |
 
 ## 5. Admin workspace (decision needed)
 

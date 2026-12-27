@@ -3,10 +3,14 @@ import { ArrowRight, ArrowUpRight, ChevronDown, Clock, Mail, MapPin, MessageCirc
 import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
 import { PageHero, SectionHead } from '@/components/ui-kit/Primitives';
-import { whatsappLink } from '@/config/business-contacts';
+import { businessContacts, whatsappLink } from '@/config/business-contacts';
 import { officeMapEmbedUrl, riyadhOffice } from '@/config/office-locations';
 
 type Text = { en: string; ar: string };
+// The single source for these is business-contacts.ts.
+const phone = businessContacts.travel.phone?.label;
+const email = businessContacts.travel.emails[0];
+const whatsapp = businessContacts.travel.whatsappNumber;
 const t = (en: string, ar: string): Text => ({ en, ar });
 
 const services: [string, Text][] = [
@@ -33,8 +37,8 @@ const faqs: { q: Text; a: Text }[] = [
     a: t('Saturday to Thursday, 9:00 am to 6:00 pm. The office is closed on Friday. Hours can change during Ramadan and public holidays, so please call before visiting.',
       'من السبت إلى الخميس، من 9:00 صباحاً حتى 6:00 مساءً، والمكتب مغلق يوم الجمعة. قد تتغير ساعات العمل في رمضان والإجازات الرسمية، لذا يُفضَّل الاتصال قبل الزيارة.') },
   { q: t('How can I contact the Riyadh office?', 'كيف أتواصل مع مكتب الرياض؟'),
-    a: t('Call +966 59 356 7526, email Ticketing@airzonetravel.net, send a WhatsApp message to +966 54 345 7665, or use the online travel enquiry form.',
-      'اتصل على +966 59 356 7526، أو راسلنا على Ticketing@airzonetravel.net، أو أرسل رسالة واتساب إلى +966 54 345 7665، أو استخدم نموذج استفسار السفر على الموقع.') },
+    a: t(`Call ${phone}, email ${email}, send a WhatsApp message to ${whatsapp}, or use the online travel enquiry form.`,
+      `اتصل على ${phone}، أو راسلنا على ${email}، أو أرسل رسالة واتساب إلى ${whatsapp}، أو استخدم نموذج استفسار السفر على الموقع.`) },
   { q: t('How do I get directions to the office?', 'كيف أصل إلى المكتب؟'),
     a: t('Open the "AirZone Travel & Tourism" listing on Google Maps from the directions button on this page. The office coordinates are 24.6536512, 46.7298481 (plus code MP3H+FW, Al Malaz, Riyadh).',
       'افتح موقع المكتب على خرائط Google من زر الاتجاهات في هذه الصفحة. إحداثيات المكتب 24.6536512, 46.7298481 (رمز الموقع MP3H+FW، الملز، الرياض).') },
@@ -77,8 +81,8 @@ export function RiyadhOfficePage() {
   return <Layout closingCta={false}>
     <PageHero compact photo="riyadh" eyebrow={T('Airzone Group · Riyadh office', 'مجموعة إيرزون · مكتب الرياض')}
       title={T('Airzone Travel & Tourism in Riyadh', 'إيرزون للسفر والسياحة في الرياض')}
-      intro={withLtr(T('Airzone Travel & Tourism, the travel business of Airzone Group, has its office in Al Malaz, Riyadh. Visit Saturday to Thursday from 9:00 am to 6:00 pm, call +966 59 356 7526, or send a travel enquiry online.',
-        'يقع مكتب إيرزون للسفر والسياحة، نشاط السفر في مجموعة إيرزون، في حي الملز بالرياض. تفضّل بزيارتنا من السبت إلى الخميس من 9:00 صباحاً حتى 6:00 مساءً، أو اتصل على +966 59 356 7526، أو أرسل استفسار سفر عبر الموقع.'))}
+      intro={withLtr(T(`Airzone Travel & Tourism, the travel business of Airzone Group, has its office in Al Malaz, Riyadh. Visit Saturday to Thursday from 9:00 am to 6:00 pm, call ${phone}, or send a travel enquiry online.`,
+        `يقع مكتب إيرزون للسفر والسياحة، نشاط السفر في مجموعة إيرزون، في حي الملز بالرياض. تفضّل بزيارتنا من السبت إلى الخميس من 9:00 صباحاً حتى 6:00 مساءً، أو اتصل على ${phone}، أو أرسل استفسار سفر عبر الموقع.`))}
       crumbs={[{ href: '/', label: T('Home', 'الرئيسية') }, { href: '/locations', label: T('Service locations', 'مواقع الخدمة') }, { label: T('Riyadh office', 'مكتب الرياض') }]}>
       {directions}
       {c.phone && <a href={c.phone.href} className="az-btn az-btn-outline-light"><Phone size={16} aria-hidden="true" />{T('Call the office', 'اتصل بالمكتب')}</a>}

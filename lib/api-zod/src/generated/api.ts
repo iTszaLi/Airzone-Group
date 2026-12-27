@@ -572,7 +572,7 @@ export const createAdminShipmentBodyEventNoteMax = 500;
 
 
 export const CreateAdminShipmentBody = zod.object({
-  "trackingNumber": zod.string().min(createAdminShipmentBodyTrackingNumberMin).max(createAdminShipmentBodyTrackingNumberMax),
+  "trackingNumber": zod.string().min(createAdminShipmentBodyTrackingNumberMin).max(createAdminShipmentBodyTrackingNumberMax).describe('Anyone with this number can see the shipment, so include random letters or digits rather than a simple sequence.'),
   "status": zod.string().min(createAdminShipmentBodyStatusMin).max(createAdminShipmentBodyStatusMax),
   "origin": zod.string().min(createAdminShipmentBodyOriginMin).max(createAdminShipmentBodyOriginMax),
   "destination": zod.string().min(createAdminShipmentBodyDestinationMin).max(createAdminShipmentBodyDestinationMax),

@@ -336,7 +336,7 @@ export function LogisticsHub() {
     <section id="lg-warehousing" className="az-section az-dark lg-warehousing" aria-labelledby="lg-wh-title">
       <div className="az-container lg-wh-grid">
         <div className="lg-wh-media" data-img-reveal>
-          <PhotoImg photo="warehouseAisle" sizes="(min-width: 1000px) 50vw, 100vw" />
+          <PhotoImg photo="warehouseAisle" sizes="(min-width: 1000px) 76vw, 100vw" />
           <span className="lg-wh-badge"><Clock size={16} aria-hidden="true" />{c.whOps}</span>
         </div>
         <div className="lg-wh-body">

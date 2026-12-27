@@ -334,7 +334,7 @@ export function TravelLanding() {
     {/* About */}
     <section className="az-section tv-about" aria-labelledby="tv-about-title">
       <div className="az-container tv-about-grid">
-        <div className="tv-about-media" data-img-reveal><PhotoImg photo="airportTerminal" sizes="(min-width: 1000px) 50vw, 100vw" /></div>
+        <div className="tv-about-media" data-img-reveal><PhotoImg photo="airportTerminal" sizes="(min-width: 1000px) 76vw, 100vw" /></div>
         <div className="tv-about-body">
           <SectionHead eyebrow={c.aboutEyebrow} title={c.aboutTitle} id="tv-about-title" />
           {c.about.map(p => <p key={p.slice(0, 20)} className="az-lead" data-reveal>{p}</p>)}

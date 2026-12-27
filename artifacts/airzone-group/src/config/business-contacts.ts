@@ -22,6 +22,12 @@ export type BusinessContact = {
   socialLinks: readonly SocialContact[];
 };
 
+/*
+ * OWNER TO CONFIRM (27 Dec 2026): the two logistics phone numbers below are different.
+ * Both came from the owner and neither may be changed or merged until the owner says which one
+ * customers should call. Everything else on the site reads its numbers from this file.
+ */
+
 /** Floating "Quick Call" button on the homepage: one-tap call to the logistics team (owner request, 13 Oct 2026). */
 export const logisticsQuickCall = { label: '+966 50 226 0256', href: 'tel:+966502260256' } as const;
 

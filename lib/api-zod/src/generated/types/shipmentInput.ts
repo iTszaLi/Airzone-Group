@@ -8,6 +8,7 @@
 
 export interface ShipmentInput {
   /**
+     * Anyone with this number can see the shipment, so include random letters or digits rather than a simple sequence.
      * @minLength 3
      * @maxLength 40
      */

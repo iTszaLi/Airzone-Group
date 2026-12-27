@@ -1456,6 +1456,7 @@ html[dir='rtl'] .lg-fleet-line { letter-spacing: 0; text-transform: none; }
 .pk-checker-out { padding: clamp(20px, 3vw, 32px); border-radius: 20px; background: var(--az-navy-950); color: #dbe6f1; }
 .pk-checker-out h3 { margin: 0 0 18px; font: 700 22px/1.3 var(--az-head); color: #fff; }
 .pk-checker-out h3 span { color: #9fb3c8; font-weight: 500; }
+.pk-checker-for { margin: -10px 0 18px; font-size: 14.5px; line-height: 1.6; color: #c3d0de; }
 .pk-checker-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .pk-checker-groups section { padding: 18px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); }
 .pk-checker-groups h4 { margin: 0 0 10px; font: 700 15.5px/1.35 var(--az-head); color: var(--az-orange-300); }

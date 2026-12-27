@@ -159,9 +159,67 @@ test('a failed quote request says so, keeps the answers and can be sent again', 
   await expect(page.locator('.az-sent')).toContainText('AZ-RETRY');
 });
 
-const shipment = { trackingNumber: 'AZ-1-ABCDEFGH', status: 'In transit', origin: 'Jeddah', destination: 'Riyadh', currentLocation: 'Taif', estimatedDelivery: '2026-03-05', events: [
-  { status: 'In transit', location: 'Taif', description: 'On the road', occurredAt: '2026-03-02T21:30:00.000Z' },
-  { status: 'Collected', location: 'Jeddah', description: 'Collected', occurredAt: '2026-03-01T08:00:00.000Z' }] };
+for (const [locale, prefix] of [['English', ''], ['Arabic', '/ar']]) {
+  test(`document checker gives a matching list for every choice (${locale})`, async ({ page }) => {
+    await simulate(page);
+    await page.goto(`${prefix}/logistics/customs-documentation`);
+    const form = page.locator('.pk-checker-form');
+    await form.locator('[name=origin]').fill('Hamburg');
+    await form.locator('[name=destination]').fill('Riyadh');
+    await form.locator('[name=hs]').fill('8471.30');
+    // Every direction, transport mode and goods type: 4 x 3 x 13.
+    const lists = await page.evaluate(async () => {
+      const f = document.querySelector('.pk-checker-form');
+      const pick = (name, value) => {
+        const el = f.querySelector(`[name=${name}]`);
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(el, value);
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+      const values = name => [...f.querySelector(`[name=${name}]`).options].map(o => o.value);
+      const frame = () => new Promise(r => setTimeout(r));
+      const all = [];
+      for (const direction of values('direction')) {
+        pick('direction', direction);
+        await frame();
+        const carnetAsked = !!f.querySelector('[name=carnet]');
+        for (const mode of values('mode')) {
+          pick('mode', mode);
+          for (const box of f.querySelectorAll('[name=category]')) {
+            f.querySelectorAll('[name=category]').forEach(b => { b.checked = b === box; });
+            f.requestSubmit();
+            await frame();
+            const out = document.querySelector('.pk-checker-out');
+            all.push({ direction, mode, carnetAsked, category: box.value, label: box.parentElement.innerText.trim(), summary: out.querySelector('.pk-checker-for').innerText, items: out.querySelectorAll('li').length, text: out.innerText, note: !!out.querySelector('.pk-checker-note'), quote: out.querySelector('a.az-btn').getAttribute('href') });
+          }
+        }
+      }
+      return all;
+    });
+    expect(lists).toHaveLength(4 * 3 * 13);
+    for (const r of lists) {
+      const id = `${r.direction} ${r.mode} ${r.category}`;
+      expect(r.items, id).toBeGreaterThanOrEqual(5);
+      expect(r.note, `${id} says the list is indicative`).toBe(true);
+      expect(r.summary, id).toMatch(/Hamburg.*Riyadh.*8471\.30/);
+      expect(r.carnetAsked, `${id} asks about a carnet`).toBe(r.direction === 'temporary');
+      expect(r.quote, id).toContain(`direction=${r.direction}`);
+      expect(r.text, `${id} has an unfinished text`).not.toMatch(/undefined|null|\$\{/);
+      // Goods leaving the Kingdom are not given Saudi import certificates.
+      if (['export', 'reexport'].includes(r.direction)) {
+        expect(r.text, id).not.toMatch(/SABER|سابر|SFDA|IECEE/);
+        expect(r.text, id).toContain(r.label);
+      }
+    }
+    for (const mode of ['road', 'sea', 'air']) expect(new Set(lists.filter(r => r.mode === mode).map(r => r.text)).size, `every ${mode} choice has its own list`).toBe(4 * 13);
+    await form.locator('[name=hs]').fill('unknown');
+    await form.locator('button[type=submit]').click();
+    await expect(page.locator('.pk-checker-for')).not.toContainText('unknown');
+  });
+}
+
+const shipment = { trackingNumber: 'AZ-1-ABCDEFGH', status: 'In transit', origin: 'Jeddah', destination: 'Riyadh', shipmentType: 'Road freight', currentLocation: 'Taif', estimatedDelivery: '2026-03-05', events: [
+  { status: 'In transit', location: 'Taif', note: 'On the road', occurredAt: '2026-03-02T21:30:00.000Z' },
+  { status: 'Collected', location: 'Jeddah', note: 'Collected', occurredAt: '2026-03-01T08:00:00.000Z' }] };
 const TRACKING = [
   ['found', json(200, shipment), '.az-shipment-updated', /Last updated: 3 Mar 2026, 00:30/, /آخر تحديث: .*2026/],
   ['unknown number', json(404, { error: 'x' }), '.az-track-state.is-error h2', /not found|no shipment|could not find/i, /./],

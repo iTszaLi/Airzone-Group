@@ -510,7 +510,11 @@ components:
       type: object
       required: [trackingNumber, status, origin, destination, shipmentType]
       properties:
-        trackingNumber: { type: string, minLength: 3, maxLength: 40 }
+        trackingNumber:
+          type: string
+          minLength: 3
+          maxLength: 40
+          description: Anyone with this number can see the shipment, so include random letters or digits rather than a simple sequence.
         status: { type: string, minLength: 2, maxLength: 80 }
         origin: { type: string, minLength: 2, maxLength: 180 }
         destination: { type: string, minLength: 2, maxLength: 180 }

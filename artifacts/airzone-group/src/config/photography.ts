@@ -95,8 +95,9 @@ export const photos = {
     altAr: 'شاحنة خفيفة بيضاء بصندوق مغلق متوقفة بجانب مبنى',
     credit: 'Maxim Tolchinskiy', ...UNSPLASH, source: 'https://unsplash.com/photos/crHhZlES310',
   },
+  // The terminal's name boards on the cranes are painted over, so no other company's name shows (28 Dec 2026).
   portCranes: {
-    base: 'port-cranes', width: 2048, height: 1365,
+    base: 'port-cranes-plain', width: 1920, height: 1280,
     alt: 'Ship-to-shore cranes standing over a container terminal',
     altAr: 'رافعات رصيف ضخمة فوق محطة حاويات',
     credit: 'Robinson Niñal / Presidential Photojournalists Division (PPD)', license: 'Public domain',

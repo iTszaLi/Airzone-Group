@@ -1,9 +1,8 @@
 import {
-  ArrowRight, ArrowUpRight, Check, Compass, FileText, Mail, MapPin, Plane, Ship, Stamp, Truck, Warehouse,
+  ArrowRight, ArrowUpRight, Building2, Check, Compass, FileText, Mail, MapPin, Plane, Ship, Stamp, Truck, Warehouse,
 } from 'lucide-react';
 import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
-import { BrandLogo } from '@/components/brand/BrandLogo';
 import { Eyebrow, PageHero, PhotoImg, SectionHead } from '@/components/ui-kit/Primitives';
 import { GccNetwork } from '@/components/network/GccNetwork';
 import { businessContacts } from '@/config/business-contacts';
@@ -134,7 +133,7 @@ const process: [Pair, Pair][] = [
 ];
 
 const reasons: [Pair, Pair][] = [
-  [['One group, specialist businesses', 'مجموعة واحدة وأنشطة متخصصة'], ['Logistics and travel run as separate businesses, each with its own team.', 'يعمل نشاطا الخدمات اللوجستية والسفر بشكل مستقل، ولكل منهما فريقه.']],
+  [['One group, two specialist divisions', 'مجموعة واحدة وقسمان متخصصان'], ['Logistics and travel are two divisions of the same group, each with its own team.', 'الخدمات اللوجستية والسفر قسمان في المجموعة نفسها، ولكل منهما فريقه.']],
   [['Coordinated services', 'خدمات منسقة'], ['Transportation, storage and customs-related steps planned together.', 'التخطيط للنقل والتخزين والخطوات الجمركية معاً.']],
   [['Cargo-specific planning', 'تخطيط خاص بكل شحنة'], ['Vehicles, storage and documents matched to the actual cargo.', 'اختيار المركبات والتخزين والمستندات بما يناسب البضاعة الفعلية.']],
   [['Written quotations', 'عروض أسعار مكتوبة'], ['Scope, charges, exclusions and responsibilities set out clearly.', 'نطاق ورسوم واستثناءات ومسؤوليات موضحة بجلاء.']],
@@ -165,7 +164,7 @@ export function AboutPage() {
     {/* A. Introduction */}
     <PageHero photo="riyadh" eyebrow={t('About Airzone Group', 'عن مجموعة إيرزون')}
       title={t('About Airzone Group — Logistics Services in Saudi Arabia & the GCC', 'عن مجموعة إيرزون: خدمات لوجستية في المملكة العربية السعودية ودول الخليج')}
-      intro={t('Airzone Group brings together two distinct specialist businesses. Airzone Logistics Services Est supports business cargo movements through customs clearance support, transportation, freight coordination, warehousing and delivery across Saudi Arabia and confirmed GCC routes. We start by understanding each shipment, identify its handling and documentation requirements, coordinate the right services and confirm responsibilities before work begins.', 'تجمع مجموعة إيرزون نشاطين متخصصين مستقلين. تدعم مؤسسة إيرزون للخدمات اللوجستية حركة البضائع التجارية من خلال دعم التخليص الجمركي والنقل وتنسيق الشحن والتخزين والتوصيل في أنحاء المملكة وعلى مسارات خليجية مؤكدة. نبدأ بفهم كل شحنة، ونحدد متطلبات مناولتها ومستنداتها، وننسق الخدمات المناسبة، ونؤكد المسؤوليات قبل بدء العمل.')}
+      intro={t('Airzone Group brings together two specialist divisions, logistics and travel. Airzone Logistics Services Est supports business cargo movements through customs clearance support, transportation, freight coordination, warehousing and delivery across Saudi Arabia and confirmed GCC routes. We start by understanding each shipment, identify its handling and documentation requirements, coordinate the right services and confirm responsibilities before work begins.', 'تجمع مجموعة إيرزون قسمين متخصصين: الخدمات اللوجستية والسفر. تدعم مؤسسة إيرزون للخدمات اللوجستية حركة البضائع التجارية من خلال دعم التخليص الجمركي والنقل وتنسيق الشحن والتخزين والتوصيل في أنحاء المملكة وعلى مسارات خليجية مؤكدة. نبدأ بفهم كل شحنة، ونحدد متطلبات مناولتها ومستنداتها، وننسق الخدمات المناسبة، ونؤكد المسؤوليات قبل بدء العمل.')}
       crumbs={[{ href: '/', label: t('Home', 'الرئيسية') }, { label: t('About', 'من نحن') }]}>
       <Link href="/logistics/request-quote" className="az-btn az-btn-primary az-btn-lg" data-hero-item="cta">{t('Request a logistics quote', 'اطلب عرض سعر لوجستي')}<ArrowRight size={17} aria-hidden="true" className="az-flip" /></Link>
       <Link href="/contact" className="az-btn az-btn-outline-light az-btn-lg" data-hero-item="cta">{t('Contact the logistics team', 'تواصل مع فريق الخدمات اللوجستية')}</Link>
@@ -181,9 +180,9 @@ export function AboutPage() {
     {/* B. Who we are */}
     <section className="az-section az-intro" aria-labelledby="ab-who">
       <div className="az-container az-intro-grid">
-        <div><Eyebrow>{t('Who we are', 'من نحن')}</Eyebrow><h2 id="ab-who" data-reveal>{t('A Saudi business group with two specialist businesses', 'مجموعة أعمال سعودية بنشاطين متخصصين')}</h2></div>
+        <div><Eyebrow>{t('Who we are', 'من نحن')}</Eyebrow><h2 id="ab-who" data-reveal>{t('A Saudi business group with two specialist divisions', 'مجموعة أعمال سعودية بقسمين متخصصين')}</h2></div>
         <div className="ab-prose" data-reveal data-delay="0.08">
-          <p className="az-lead">{t('Airzone Group is the parent identity that brings together our logistics business, Airzone Logistics Services Est, and our separate travel business, Airzone Travel & Tourism. Each has its own team and its own enquiries, so a cargo question reaches logistics specialists and a holiday question reaches the travel team.', 'مجموعة إيرزون هي الهوية الأم التي تجمع نشاطنا اللوجستي، مؤسسة إيرزون للخدمات اللوجستية، ونشاطنا المستقل في السفر، إيرزون للسفر والسياحة. لكل منهما فريقه واستفساراته، فيصل سؤال الشحن إلى متخصصي الخدمات اللوجستية ويصل سؤال العطلات إلى فريق السفر.')}</p>
+          <p className="az-lead">{t('Airzone Group is the parent identity that brings together two divisions: logistics, Airzone Logistics Services Est, and travel, Airzone Travel & Tourism. Each has its own team and its own enquiries, so a cargo question reaches logistics specialists and a holiday question reaches the travel team.', 'مجموعة إيرزون هي الهوية الأم التي تجمع قسمين: قسم الخدمات اللوجستية، مؤسسة إيرزون للخدمات اللوجستية، وقسم السفر، إيرزون للسفر والسياحة. لكل منهما فريقه واستفساراته، فيصل سؤال الشحن إلى متخصصي الخدمات اللوجستية ويصل سؤال العطلات إلى فريق السفر.')}</p>
           <p>{t('Airzone Logistics Services Est focuses on commercial cargo for businesses: importers and exporters, manufacturers, distributors, retailers, contractors and event companies. Saudi Arabia is our principal market, and road transportation extends to confirmed routes across the GCC.', 'تركز مؤسسة إيرزون للخدمات اللوجستية على البضائع التجارية للشركات: المستوردون والمصدّرون والمصنّعون والموزعون وتجار التجزئة والمقاولون وشركات الفعاليات. المملكة سوقنا الأساسية، ويمتد النقل البري إلى مسارات مؤكدة في دول الخليج.')}</p>
           <p>{t('Logistics works best when the pieces are planned together. Customs coordination, transportation, freight and warehousing are connected, so an import can move from the port or airport through clearance into storage and on to your customers under one plan.', 'تنجح الخدمات اللوجستية حين تُخطَّط أجزاؤها معاً. فتنسيق الجمارك والنقل والشحن والتخزين مترابطة، لتنتقل الشحنة المستوردة من الميناء أو المطار عبر الفسح إلى التخزين ثم إلى عملائك ضمن خطة واحدة.')}</p>
           <p>{t('Every plan starts with the cargo itself: its type, dimensions, weight, origin, destination, timing and handling needs. The team reviews these before confirming a quotation, so the vehicle, storage condition and documents match the shipment. Domestic transportation, GCC transport, import and export movements, storage and delivery can all be requested through one team.', 'تبدأ كل خطة بالبضاعة نفسها: نوعها وأبعادها ووزنها ومنشؤها ووجهتها وتوقيتها ومتطلبات مناولتها. يراجع الفريق ذلك قبل تأكيد عرض السعر لتتوافق المركبة وظروف التخزين والمستندات مع الشحنة. ويمكن طلب النقل المحلي والنقل الخليجي وحركات الاستيراد والتصدير والتخزين والتوصيل من خلال فريق واحد.')}</p>
@@ -193,9 +192,9 @@ export function AboutPage() {
       <div className="az-container">
         <div className="az-structure ab-structure" data-stagger>
           <article className="az-structure-card is-group">
-            <BrandLogo sizes="96px" />
+            <span className="az-structure-icon" aria-hidden="true"><Building2 size={26} /></span>
             <h3>{t('Airzone Group', 'مجموعة إيرزون')}</h3>
-            <p>{t('The parent group for our logistics business and our separate travel business.', 'المجموعة الأم لنشاطنا اللوجستي ونشاطنا المستقل في السفر.')}</p>
+            <p>{t('The parent group for our logistics and travel divisions.', 'المجموعة الأم لقسمي الخدمات اللوجستية والسفر.')}</p>
           </article>
           <article className="az-structure-card">
             <span className="az-structure-icon" aria-hidden="true"><Truck size={26} /></span>
@@ -206,7 +205,7 @@ export function AboutPage() {
           <article className="az-structure-card">
             <span className="az-structure-icon is-travel" aria-hidden="true"><Plane size={26} /></span>
             <h3>{t('Airzone Travel & Tourism', 'إيرزون للسفر والسياحة')}</h3>
-            <p>{t('A separate business for flights, holidays, hotels and corporate travel, with its own team and Riyadh office. It does not handle cargo enquiries.', 'نشاط مستقل للطيران والعطلات والفنادق وسفر الأعمال، بفريقه ومكتبه في الرياض، ولا يتولى استفسارات الشحن.')}</p>
+            <p>{t('The travel division, for flights, holidays, hotels and corporate travel, with its own team and Riyadh office. It does not handle cargo enquiries.', 'قسم السفر في المجموعة، للطيران والعطلات والفنادق وسفر الأعمال، بفريقه ومكتبه في الرياض، ولا يتولى استفسارات الشحن.')}</p>
             <Link href="/travel" className="az-text-link">{t('Travel & Tourism', 'السفر والسياحة')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
             <Link href="/locations/riyadh" className="az-text-link">{t('Riyadh office', 'مكتب الرياض')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
           </article>
@@ -220,8 +219,8 @@ export function AboutPage() {
         <h2 id="ab-facts" className="ab-facts-title">{t('Airzone Group at a glance', 'مجموعة إيرزون في سطور')}</h2>
         <dl className="ab-facts-list">
           <div><dt>{t('Group', 'المجموعة')}</dt><dd>{ar
-            ? <>مجموعة إيرزون (<span lang="en">Airzone Group</span>)، مجموعة أعمال سعودية تضم نشاطين</>
-            : <>Airzone Group (<span lang="ar">مجموعة إيرزون</span>), a Saudi business group with two businesses</>}</dd></div>
+            ? <>مجموعة إيرزون (<span lang="en">Airzone Group</span>)، مجموعة أعمال سعودية تضم قسمين</>
+            : <>Airzone Group (<span lang="ar">مجموعة إيرزون</span>), a Saudi business group with two divisions</>}</dd></div>
           <div><dt>{t('Logistics', 'الخدمات اللوجستية')}</dt><dd>{t('Airzone Logistics Services Est: customs clearance support, road and heavy transport, warehousing, air and sea freight, exhibition logistics and Dayana local delivery', 'مؤسسة إيرزون للخدمات اللوجستية: دعم التخليص الجمركي والنقل البري والثقيل والتخزين والشحن الجوي والبحري ولوجستيات المعارض والتوصيل المحلي عبر Dayana')}</dd></div>
           <div><dt>{t('Travel', 'السفر')}</dt><dd>{t('Airzone Travel & Tourism: flights, holidays, hotels and corporate travel, from its office in Al Malaz, Riyadh', 'إيرزون للسفر والسياحة: الطيران والعطلات والفنادق وسفر الأعمال، من مكتبها في حي الملز بالرياض')}</dd></div>
           <div><dt>{t('Where we work', 'نطاق العمل')}</dt><dd>{t('Saudi Arabia, with road transportation to the United Arab Emirates, Kuwait, Qatar, Bahrain and Oman', 'المملكة العربية السعودية، مع نقل بري إلى الإمارات العربية المتحدة والكويت وقطر والبحرين وعُمان')}</dd></div>

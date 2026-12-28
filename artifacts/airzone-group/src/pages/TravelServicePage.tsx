@@ -77,7 +77,7 @@ export function TravelServicePage({ path, copy, related, parent, moreGuide }: { 
         <div className="az-container">
           <h2 data-reveal>{c.table.title[l]}</h2>
           <div className="lg-cmp-wrap" data-reveal>
-            <table className="lg-cmp">
+            <table className="lg-cmp az-guide-table">
               <caption className="sr-only">{c.table.caption[l]}</caption>
               <thead><tr>{c.table.head.map(h => <th key={h.en} scope="col">{h[l]}</th>)}</tr></thead>
               <tbody>{c.table.rows.map(([a, b]) => <tr key={a.en}><th scope="row">{a[l]}</th><td data-label={c.table!.head[1][l]}>{b[l]}</td></tr>)}</tbody>

@@ -1,6 +1,6 @@
 // Visual regression: full-page screenshots of the key pages in English and
 // Arabic, on desktop and mobile, compared with the committed baselines in
-// qa/__screenshots__. Photos and video are masked (they are static assets and
+// qa/__screenshots__. Photos and video become flat colour (they are static assets and
 // would bloat the baselines), so the comparison covers layout, type and colour.
 // Refresh baselines after an intended design change: pnpm run qa:visual:update
 import { test, expect } from '@playwright/test';
@@ -14,6 +14,16 @@ for (const pg of LOCALIZED) {
     await prepare(page);
     await page.goto(pg.url);
     await settle(page);
+    // Photos keep their box and show one flat colour. Playwright's own masks are fixed overlays, which slip on phones.
+    await page.addStyleTag({ content: `img, video, canvas { object-position: -99999px 0 !important; background: ${MASK} !important; } iframe { visibility: hidden !important; }` });
+    // Capturing a full page resizes the window for a moment. On phones Chrome treats that as a rotation and scrolls
+    // to keep its place, so the page is held at the top.
+    await page.evaluate(() => {
+      const toTop = () => { if (window.scrollY) window.scrollTo(0, 0); };
+      window.addEventListener('scroll', toTop);
+      window.addEventListener('resize', toTop);
+      toTop();
+    });
     // Photos set as CSS backgrounds become flat mask colour too; gradients and text stay.
     await page.evaluate(color => {
       const layers = value => {
@@ -33,10 +43,15 @@ for (const pg of LOCALIZED) {
         el.style.backgroundColor = color;
       }
     }, MASK);
-    await expect(page).toHaveScreenshot(`${pg.name}-${pg.locale}.png`, {
-      fullPage: true,
-      mask: [page.locator('img, picture, video, canvas, iframe')],
-      maskColor: MASK,
-    });
+    // Chrome cannot draw more than 16384px in one picture (it starts again from the top), so the rest of a longer
+    // page goes into a second picture.
+    const PART = 16000;
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let part = 0; part * PART < height; part++) {
+      await expect(page).toHaveScreenshot(`${pg.name}-${pg.locale}${part ? `-${part + 1}` : ''}.png`, {
+        fullPage: true,
+        ...(height > PART ? { clip: { x: 0, y: part * PART, width: page.viewportSize().width, height: Math.min(PART, height - part * PART) } } : {}),
+      });
+    }
   });
 }

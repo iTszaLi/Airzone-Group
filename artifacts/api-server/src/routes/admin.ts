@@ -249,7 +249,7 @@ router.get("/admin/shipments", requireAdmin, async (_req, res): Promise<void> =>
         .select()
         .from(shipmentEventsTable)
         .where(eq(shipmentEventsTable.shipmentId, shipment.id))
-        .orderBy(desc(shipmentEventsTable.occurredAt));
+        .orderBy(desc(shipmentEventsTable.occurredAt), desc(shipmentEventsTable.id));
       return GetShipmentTrackingResponse.parse({
         trackingNumber: shipment.trackingNumber,
         status: shipment.status,
@@ -410,7 +410,7 @@ router.patch(
         .select()
         .from(shipmentEventsTable)
         .where(eq(shipmentEventsTable.shipmentId, saved.id))
-        .orderBy(desc(shipmentEventsTable.occurredAt));
+        .orderBy(desc(shipmentEventsTable.occurredAt), desc(shipmentEventsTable.id));
       return { shipment: saved, events };
     });
     if (!updated) {

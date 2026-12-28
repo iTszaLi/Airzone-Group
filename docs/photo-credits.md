@@ -15,7 +15,7 @@ every page in the footer's "Photography credits" disclosure.
 | warehouse-operations | Alberto Rodríguez | Unsplash License | https://unsplash.com/photos/-aCrA9FmT8Y |
 | box-van-local-delivery | JavyGo | Unsplash License | https://unsplash.com/photos/ZdySMOIicMo |
 | box-truck-loading | Maxim Tolchinskiy | Unsplash License | https://unsplash.com/photos/crHhZlES310 |
-| port-cranes | Robinson Niñal / PPD | Public domain | https://commons.wikimedia.org/wiki/File:Ship-to-shore_cranes_at_the_Davao_International_Container_Terminal.jpg |
+| port-cranes-plain (terminal's name boards painted over) | Robinson Niñal / PPD | Public domain | https://commons.wikimedia.org/wiki/File:Ship-to-shore_cranes_at_the_Davao_International_Container_Terminal.jpg |
 | container-ship | Martin Dörsch | CC0 | https://commons.wikimedia.org/wiki/File:Container_ship_in_Koper_2013.jpg |
 | maldives-resort | Dr. Ondřej Havelka | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Maldives_Resort,_Indian_Ocean.jpg |
 | riyadh-skyline | B.alotaby | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg |

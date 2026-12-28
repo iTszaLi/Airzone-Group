@@ -109,12 +109,12 @@ export function ContactPage() {
     <section className="az-section-tight">
       <div className="az-container az-contact-grid">
         <div className="az-contact-channels">
-          <div className="az-card" data-division="logistics">
+          <div className="az-card" id="logistics-team" data-division="logistics">
             <h2>{T('Logistics enquiries', 'استفسارات الخدمات اللوجستية')}</h2>
             <ul className="az-contact-list">
               <li><Mail size={18} aria-hidden="true" /><span><b>{T('Email', 'البريد الإلكتروني')}</b>{logistics.emails.map(e => <a key={e} href={`mailto:${e}`} dir="ltr">{e}</a>)}</span></li>
               {logistics.phone && <li><Phone size={18} aria-hidden="true" /><span><b>{T('Phone', 'الهاتف')}</b><a href={logistics.phone.href} dir="ltr">{logistics.phone.label}</a></span></li>}
-              <li><MapPin size={18} aria-hidden="true" /><span><b>{T('Where we work', 'الموقع')}</b>{T('Warehousing in Riyadh, Dammam, Jeddah and Jubail. Road transportation across Saudi Arabia and the GCC.', 'المملكة العربية السعودية')}</span></li>
+              <li><MapPin size={18} aria-hidden="true" /><span><b>{T('Where we work', 'نطاق العمل')}</b>{T('Warehousing in Riyadh, Dammam, Jeddah and Jubail. Road transportation across Saudi Arabia and the GCC.', 'التخزين في الرياض والدمام وجدة والجبيل، والنقل البري في أنحاء المملكة ودول الخليج.')}</span></li>
             </ul>
             <div className="az-inline-actions">
               <Link href="/logistics/request-quote" className="az-btn az-btn-primary az-btn-sm"><FileText size={16} aria-hidden="true" />{T('Request a logistics quote', 'اطلب عرض سعر')}</Link>
@@ -122,7 +122,7 @@ export function ContactPage() {
               <Link href="/track" className="az-btn az-btn-outline az-btn-sm"><PackageSearch size={16} aria-hidden="true" />{T('Track a shipment', 'تتبع شحنة')}</Link>
             </div>
           </div>
-          <div className="az-card az-card-muted" data-division="travel">
+          <div className="az-card az-card-muted" id="travel-team" data-division="travel">
             <h2>{T('Airzone Travel & Tourism', 'إيرزون للسفر والسياحة')}</h2>
             <p className="az-muted">{T('For flights, holidays, hotels and corporate travel. This office handles travel enquiries only.', 'للطيران والعطلات والفنادق وسفر الأعمال. يختص هذا المكتب باستفسارات السفر فقط.')}</p>
             <ul className="az-contact-list">

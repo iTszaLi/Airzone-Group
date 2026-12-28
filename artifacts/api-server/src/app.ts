@@ -30,7 +30,8 @@ app.use(
         return {
           id: req.id,
           method: req.method,
-          url: req.url?.split("?")[0],
+          // A tracking number opens that shipment, so it is not written to the log.
+          url: req.url?.split("?")[0].replace(/(\/shipments\/)[^/]+/, "$1[number]"),
         };
       },
       res(res) {

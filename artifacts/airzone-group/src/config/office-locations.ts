@@ -22,7 +22,7 @@ export const riyadhOffice = {
   addressAr: 'الأمير فهد بن إبراهيم آل سعود، الملز، الرياض 12642، المملكة العربية السعودية',
   /** As shown on the Google Maps listing (4 Nov 2026): Saturday to Thursday 09:00–18:00, closed on Friday. */
   hours: { days: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '09:00', closes: '18:00' },
-  hoursText: { en: 'Saturday to Thursday, 9:00 am to 6:00 pm', ar: 'من السبت إلى الخميس، من 9:00 صباحاً حتى 6:00 مساءً' } as Text,
+  hoursText: { en: 'Saturday to Thursday, 9:00 am to 6:00 pm', ar: 'من السبت إلى الخميس، من 9:00 صباحاً حتى 6:00 مساءً' } as Text,
   updated: '2026-11-04',
 };
 

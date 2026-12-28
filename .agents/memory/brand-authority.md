@@ -1,39 +1,19 @@
 ---
 name: Airzone brand hierarchy
-description: User-defined identity and approval boundaries for Airzone corporate and division artwork.
+description: One official logo (Airzone Logistics) for the whole website; the group and travel names are text only.
 ---
 
-AIRZONE GROUP is the primary corporate identity. AIRZONE LOGISTICS and AIRZONE
-TRAVELS & TOURISM are separate divisions; a division logo must not replace the
-master logo in the global website header or favicon.
+The website shows ONE logo: AIRZONE LOGISTICS. AIRZONE GROUP and TRAVEL & TOURISM
+appear as normal text and have no logo. Logistics and Travel & Tourism are two
+divisions of the same group, each with its own pages, forms and contacts.
 
-**Why:** The user explicitly supplied the three official logos and required their
-exact designs, lettering, symbols, proportions and colours to be preserved. They
-asked for clearer presentation, not new artwork.
+**Why:** The owner decided this on 27 and 28 December 2026. It replaces the earlier
+instruction to use three separate logos.
 
-**How to apply:** Use the supplied assets and restrained deterministic cleanup.
-Do not redraw, retype, recolour or invent missing detail. Keep an appropriate
-white backing when no official dark-background variant exists. Never call
-enlarged low-resolution originals native 4K. Asset provenance and processing are
-documented in `docs/branding-assets.md`.
+**How to apply:** Use only the files listed in `docs/branding-assets.md`, through
+`BrandLogo.tsx`. Do not add, draw or restore a group or travel logo, and do not
+redraw, recolour or crop the official one. The older logo files in
+`attached_assets/` are kept as the owner's originals and are not used by the site.
 
-For Logistics, use only the user-approved cropped artwork with the English name
-and globe. Do not restore the Arabic registration-details panel from the earlier
-letterhead image.
-
-**Why:** The user supplied a replacement crop and said “use only this much logo
-for logistics.”
-
-**How to apply:** Keep this crop across Logistics pages, quotation forms and
-confirmation states; leave the Group and Travel logos unchanged.
-
-Browser favicons must use the Group logo in a circular disc with transparent
-outer corners. This treatment is for the browser icon, not the website's
-displayed logos. Keep Apple's touch icon separate from browser icon geometry.
-
-**Why:** The user explicitly rejected the square white browser-tab background
-and CSS-only rounding. Browser favicon caches can also retain the previous icon.
-
-**How to apply:** Generate genuinely transparent circular PNG/ICO and SVG
-container assets, and give changed favicon content fresh, matching versioned
-URLs so it does not depend on users manually clearing the previous icon cache.
+If the logo changes, give the files a new version number so that browsers do not
+keep the old icon.

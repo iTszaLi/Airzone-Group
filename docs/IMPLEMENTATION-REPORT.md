@@ -629,6 +629,7 @@ Three company-supplied photos are now the covers of their service pages and card
   - **Process grids:** 7- and 8-step grids now use two rows of four, so no step is stranded alone.
   - **Numbering:** decorative numbers were removed (pillar section labels, service rows, accordions, FAQs, hub lists, travel offers and services). They break the site's own rule of numbers only for real sequences.
 - **Group divisions section** (homepage, "Travel and logistics, under one group"), redesigned for clarity, trust and enquiries:
+  - **Replaced on 28 Dec 2026** by “Two specialist divisions. One group.”: no logo in the section, no connectors, new photos. The points below describe the earlier version; the current one is in `docs/DESIGN-SYSTEM.md`.
   - **Structure:**
     - The Airzone Group logo, the heading and a self-contained lead state which businesses the group owns and where each operates.
     - On desktop the group visibly branches into the two businesses.

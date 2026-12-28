@@ -46,7 +46,7 @@ const C = {
     ],
     introEyebrow: 'Who we are',
     introTitle: 'One logistics partner for customs, freight, storage and delivery.',
-    introText: 'Airzone Group is a Saudi-based logistics business. We connect transportation across Saudi Arabia and the GCC with temperature-controlled warehousing, local delivery through Dayana and customs coordination, so a shipment can move from origin to warehouse to customer under one plan.',
+    introText: 'Airzone Logistics is the logistics division of Airzone Group, based in Saudi Arabia. We connect transportation across Saudi Arabia and the GCC with temperature-controlled warehousing, local delivery through Dayana and customs coordination, so a shipment can move from origin to warehouse to customer under one plan.',
     introPoints: ['One point of contact for each shipment', 'Written quotations that set out scope and responsibilities', 'Clear distinction between Saudi and GCC services'],
     servicesEyebrow: 'Core services', servicesTitle: 'Logistics services built around your cargo.',
     servicesText: 'Choose a service to see what is included, who it suits and what information helps us quote.',
@@ -85,9 +85,6 @@ const C = {
       ['Realistic timelines', 'Schedules are agreed with you, and you are told promptly if anything changes.', Clock],
       ['Saudi footprint', 'Warehousing in four Saudi cities with 24/7 operations, plus GCC road connections.', MapPin],
     ] as const,
-    travelEyebrow: 'Also part of Airzone Group', travelTitle: 'Airzone Travel & Tourism',
-    travelText: 'A separate business offering flight assistance, holiday planning, hotels and corporate travel from its Riyadh office.',
-    travelCta: 'Visit Travel & Tourism',
     contactEyebrow: 'Contact us', contactTitle: 'Tell us what you need to move, store or deliver.',
     contactText: 'Send a message and the right team will reply. For detailed shipments, the quote form captures everything we need.',
     contactQuote: 'Use the detailed quote form',
@@ -101,14 +98,14 @@ const C = {
     stripLabel: 'خدماتنا اللوجستية الأساسية',
     stripTitle: 'إيرزون للخدمات اللوجستية · الخدمات الأساسية',
     services: [
-      { href: '/logistics/customs-clearance', title: 'دعم التخليص الجمركي على مدار الساعة', items: ['مستندات الاستيراد والتصدير', 'التنسيق الجمركي', 'الامتثال التنظيمي'] },
+      { href: '/logistics/customs-clearance', title: 'تنسيق التخليص الجمركي', items: ['مستندات الاستيراد والتصدير', 'التنسيق الجمركي', 'الامتثال التنظيمي'] },
       { href: '/logistics/transportation', title: 'النقل في المملكة ودول الخليج', items: ['الشحن البري', 'النقل الثقيل', 'المقطورات المسطحة', 'المقطورات جانبية الستائر', 'التوصيل المحلي'] },
       { href: '/logistics/warehousing', title: 'خدمات التخزين', items: ['الرياض', 'الدمام', 'جدة', 'الجبيل'] },
       { href: '/logistics/customs-documentation', title: 'الموافقات التنظيمية والمستندات', items: ['SABER', 'SFDA', 'SASO', 'IECEE', 'GACA', 'ZATCA', 'FASAH'] },
     ],
     introEyebrow: 'من نحن',
     introTitle: 'شريك لوجستي واحد للنقل والتخزين والتوصيل.',
-    introText: 'مجموعة إيرزون نشاط لوجستي مقره المملكة العربية السعودية. نربط النقل داخل المملكة وفي دول الخليج بالتخزين المتحكم بحرارته والتوصيل المحلي عبر Dayana وتنسيق الجمارك، لتنتقل الشحنة من المنشأ إلى المستودع ثم إلى العميل ضمن خطة واحدة.',
+    introText: 'إيرزون للخدمات اللوجستية هي القسم اللوجستي في مجموعة إيرزون ومقرها المملكة العربية السعودية. نربط النقل داخل المملكة وفي دول الخليج بالتخزين المتحكم بحرارته والتوصيل المحلي عبر Dayana وتنسيق الجمارك، لتنتقل الشحنة من المنشأ إلى المستودع ثم إلى العميل ضمن خطة واحدة.',
     introPoints: ['جهة تواصل واحدة لكل شحنة', 'عروض أسعار مكتوبة توضح النطاق والمسؤوليات', 'تمييز واضح بين خدمات المملكة وخدمات الخليج'],
     servicesEyebrow: 'الخدمات الأساسية', servicesTitle: 'خدمات لوجستية مصممة حول بضاعتك.',
     servicesText: 'اختر خدمة لتعرف ما تشمله ولمن تناسب وما المعلومات التي تساعدنا على إعداد عرض السعر.',
@@ -147,9 +144,6 @@ const C = {
       ['جداول واقعية', 'نتفق معك على الجداول ونبلغك فوراً بأي تغيير.', Clock],
       ['حضور في المملكة', 'مستودعات في أربع مدن سعودية تعمل على مدار الساعة، مع روابط برية خليجية.', MapPin],
     ] as const,
-    travelEyebrow: 'من أعمال مجموعة إيرزون', travelTitle: 'إيرزون للسفر والسياحة',
-    travelText: 'نشاط مستقل يقدم المساعدة في الطيران وتخطيط العطلات والفنادق وسفر الأعمال من مكتبه في الرياض.',
-    travelCta: 'زيارة السفر والسياحة',
     contactEyebrow: 'تواصل معنا', contactTitle: 'أخبرنا بما تحتاج إلى نقله أو تخزينه أو توصيله.',
     contactText: 'أرسل رسالة وسيرد الفريق المناسب. وللشحنات المفصلة، يجمع نموذج عرض السعر كل ما نحتاجه.',
     contactQuote: 'استخدم نموذج عرض السعر المفصل',
@@ -319,7 +313,7 @@ export function HomePage() {
     {/* Customs */}
     <section className="az-section az-customs" aria-labelledby="az-cust-title">
       <div className="az-container az-split az-split-flip">
-        <div className="az-split-media" data-img-reveal><PhotoImg photo="portCranes" sizes="(min-width: 1000px) 50vw, 100vw" className="az-cover" /></div>
+        <div className="az-split-media" data-img-reveal><PhotoImg photo="containerYard" sizes="(min-width: 1000px) 50vw, 100vw" className="az-cover" /></div>
         <div className="az-split-body">
           <Eyebrow>{c.custEyebrow}</Eyebrow>
           <h2 id="az-cust-title" data-reveal>{c.custTitle}</h2>

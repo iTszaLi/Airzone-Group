@@ -98,6 +98,8 @@ for (const p of PAGES) {
         return [...document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"], input[type="tel"], input[type="email"]')]
           .filter(el => el.getClientRects().length > 0)
           .filter(el => el.tagName === 'INPUT' || /\d{3}|@/.test(el.textContent || ''))
+          // Judge the element that holds the digits or the address, not the link around it.
+          .flatMap(el => el.tagName === 'INPUT' ? [el] : [el, ...el.querySelectorAll('*')].filter(x => [...x.childNodes].some(n => n.nodeType === 3 && /\d{3}|@/.test(n.data))))
           .filter(el => { const s = getComputedStyle(el); return s.direction !== 'ltr' && !isolated.includes(s.unicodeBidi); })
           .map(el => el.outerHTML.slice(0, 120));
       });

@@ -26,7 +26,10 @@ export function TrackPage() {
   // Deep link from the homepage tracking box: /track?n=<number> runs the lookup on arrival.
   useEffect(() => {
     const n = new URLSearchParams(window.location.search).get('n')?.trim().slice(0, 40);
-    if (n) { setNumber(n); setSubmitted(n); }
+    if (!n) return;
+    setNumber(n); setSubmitted(n);
+    // The number opens the shipment, so it does not stay in the address bar, the history or a shared link.
+    window.history.replaceState(window.history.state, '', window.location.pathname);
   }, []);
   const query = useGetShipmentTracking(submitted, { query: { enabled: !!submitted, queryKey: getGetShipmentTrackingQueryKey(submitted), retry: false } });
   const shipment = query.data;
@@ -34,7 +37,8 @@ export function TrackPage() {
   const failure = (query.error as { status?: number } | null)?.status;
   // Riyadh time and Western digits in both languages, as on the rest of the site.
   const when = (iso: string, time = true) => new Date(iso).toLocaleString(ar ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB',
-    time ? { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh' } : { dateStyle: 'long', timeZone: 'UTC' });
+    // The month by name: in digits, 03/04 could be read as March or April.
+    { day: 'numeric', month: ar ? 'long' : 'short', year: 'numeric', ...(time ? { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Riyadh' } : { timeZone: 'UTC' }) });
   const onSubmit = (e: FormEvent) => { e.preventDefault(); setSubmitted(number.trim()); };
   const logistics = businessContacts.logistics;
 
@@ -88,24 +92,24 @@ export function TrackPage() {
           </div>}
           {shipment && !query.isFetching && <div className="az-shipment">
             <p className="az-shipment-number">{T('Tracking number', 'رقم التتبع')} <b data-testid="text-tracking-number" dir="ltr">{shipment.trackingNumber}</b></p>
-            <div className="az-shipment-status"><span className="az-status-dot" aria-hidden="true" /><div><small>{T('Latest recorded status', 'آخر حالة مسجلة')}</small><h2>{shipment.status}</h2></div></div>
+            <div className="az-shipment-status"><span className="az-status-dot" aria-hidden="true" /><div><small>{T('Latest recorded status', 'آخر حالة مسجلة')}</small><h2><bdi>{shipment.status}</bdi></h2></div></div>
             <div className="az-shipment-route">
-              <span><small>{T('Origin', 'المنشأ')}</small><b>{shipment.origin}</b></span>
+              <span><small>{T('Origin', 'المنشأ')}</small><b><bdi>{shipment.origin}</bdi></b></span>
               <MoveRight size={20} aria-hidden="true" className="az-flip" />
-              <span><small>{T('Destination', 'الوجهة')}</small><b>{shipment.destination}</b></span>
+              <span><small>{T('Destination', 'الوجهة')}</small><b><bdi>{shipment.destination}</bdi></b></span>
             </div>
             <dl className="az-shipment-meta">
-              <div><dt>{T('Shipment type', 'نوع الشحنة')}</dt><dd>{shipment.shipmentType}</dd></div>
-              {shipment.currentLocation && <div><dt>{T('Current location', 'الموقع الحالي')}</dt><dd>{shipment.currentLocation}</dd></div>}
+              <div><dt>{T('Shipment type', 'نوع الشحنة')}</dt><dd><bdi>{shipment.shipmentType}</bdi></dd></div>
+              {shipment.currentLocation && <div><dt>{T('Current location', 'الموقع الحالي')}</dt><dd><bdi>{shipment.currentLocation}</bdi></dd></div>}
               {shipment.estimatedDelivery && <div><dt>{T('Estimated delivery', 'موعد التسليم المتوقع')}</dt><dd>{when(shipment.estimatedDelivery, false)}</dd></div>}
             </dl>
-            {shipment.events[0] && <p className="az-shipment-updated"><Clock size={15} aria-hidden="true" />{T('Last updated', 'آخر تحديث')}: <time dateTime={shipment.events[0].occurredAt}>{when(shipment.events[0].occurredAt)}</time> {T('(Riyadh time)', '(بتوقيت الرياض)')}</p>}
+            {shipment.events[0] && <p className="az-shipment-updated"><Clock size={15} aria-hidden="true" /><span>{T('Last updated', 'آخر تحديث')}: <time dateTime={shipment.events[0].occurredAt}>{when(shipment.events[0].occurredAt)}</time> {T('(Riyadh time)', '(بتوقيت الرياض)')}</span></p>}
             {shipment.events.length > 0 && <>
               <h3>{T('Shipment updates', 'مستجدات الشحنة')}</h3>
-              <ol className="az-shipment-events">{shipment.events.map((ev, i) => <li key={`${ev.occurredAt}-${i}`} className={i === 0 ? 'is-current' : undefined}>
-                <b>{ev.status}</b>
-                {ev.location && <span>{ev.location}</span>}
-                {ev.note && <p>{ev.note}</p>}
+              <ol className="az-shipment-events">{shipment.events.map((ev, i) => <li key={`${ev.occurredAt}-${i}`} className={i === 0 ? 'is-current' : undefined} aria-current={i === 0 ? 'step' : undefined}>
+                <b><bdi>{ev.status}</bdi>{i === 0 && <em className="az-shipment-latest">{T('Latest', 'الأحدث')}</em>}</b>
+                {ev.location && <span><bdi>{ev.location}</bdi></span>}
+                {ev.note && <p><bdi>{ev.note}</bdi></p>}
                 <time dateTime={ev.occurredAt}>{when(ev.occurredAt)}</time>
               </li>)}</ol>
             </>}
@@ -117,7 +121,7 @@ export function TrackPage() {
       <div className="az-container az-track-help-inner">
         <div>
           <h2>{T('Need help with a shipment?', 'هل تحتاج إلى مساعدة بشأن شحنة؟')}</h2>
-          <p className="az-muted">{T('Have your tracking number, the company name on the booking and the route ready. If the number is not recognised, send it to the logistics team and they will check the record.', 'يمكن لفريق الخدمات اللوجستية الإجابة عن أسئلتك حول الحجز أو المستندات أو التسليم.')}</p>
+          <p className="az-muted">{T('Have your tracking number, the company name on the booking and the route ready. If the number is not recognised, send it to the logistics team and they will check the record.', 'جهّز رقم التتبع واسم الشركة المسجل في الحجز ومسار الشحنة. إذا لم يُتعرَّف على الرقم، أرسله إلى فريق الخدمات اللوجستية ليراجع السجل.')}</p>
         </div>
         <ul className="az-contact-list">
           <li><Mail size={18} aria-hidden="true" /><span><b>{T('Email', 'البريد الإلكتروني')}</b>{logistics.emails.map(e => <a key={e} href={`mailto:${e}`} dir="ltr">{e}</a>)}</span></li>
@@ -173,7 +177,7 @@ export function CallbackPage() {
           <h2>{T('How callbacks work', 'كيف تتم معاودة الاتصال')}</h2>
           <ul className="az-contact-list">
             <li><PhoneCall size={18} aria-hidden="true" /><span><b>{T('Routed to the right team', 'يُوجَّه إلى الفريق المناسب')}</b>{T('Logistics, customs and travel requests each go to their own team.', 'يُحال كل طلب لوجستي أو جمركي أو سياحي إلى فريقه المختص.')}</span></li>
-            <li><Clock size={18} aria-hidden="true" /><span><b>{T('Your preferred time', 'الوقت المناسب لك')}</b>{T('Give a day and time in Riyadh time (UTC+3). We aim to call then, but it is a preference, not a confirmed appointment.', 'نسعى للاتصال في الوقت الذي تختاره، ولا يُعد ذلك موعداً مؤكداً.')}</span></li>
+            <li><Clock size={18} aria-hidden="true" /><span><b>{T('Your preferred time', 'الوقت المناسب لك')}</b>{T('Give a day and time in Riyadh time (UTC+3). We aim to call then, but it is a preference, not a confirmed appointment.', 'حدد اليوم والوقت بتوقيت الرياض (UTC+3). نسعى للاتصال في ذلك الوقت، لكنه تفضيل وليس موعداً مؤكداً.')}</span></li>
             <li><FileText size={18} aria-hidden="true" /><span><b>{T('Have shipment details?', 'لديك تفاصيل الشحنة؟')}</b><Link href="/logistics/request-quote">{T('Use the detailed quote form', 'استخدم نموذج عرض السعر المفصّل')}</Link></span></li>
           </ul>
         </div>
@@ -194,7 +198,7 @@ export function CallbackPage() {
                     options={departments.map(d => ({ value: d.value, label: ar ? d.ar : d.en }))} />
                   <Field label={T('Urgency', 'الأولوية')} name="urgency" required defaultValue="Normal" error={errors.urgency}
                     options={[{ value: 'Normal', label: T('Normal', 'عادية') }, { value: 'Urgent', label: T('Urgent', 'عاجلة') }]} />
-                  <Field label={T('Preferred time (Riyadh time, UTC+3)', 'الوقت المناسب للاتصال')} name="preferredTime" required minLength={2} maxLength={120} wide
+                  <Field label={T('Preferred time (Riyadh time, UTC+3)', 'الوقت المناسب للاتصال (بتوقيت الرياض، UTC+3)')} name="preferredTime" required minLength={2} maxLength={120} wide
                     placeholder={T('e.g. Sunday morning, 9–11 am', 'مثال: صباح الأحد، 9–11 صباحاً')} error={errors.preferredTime} />
                 </div>
                 <Field label={T('Message', 'الرسالة')} name="message" rows={4} maxLength={2000} wide error={errors.message} />

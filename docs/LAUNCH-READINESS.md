@@ -51,7 +51,7 @@ Everything below is already worded cautiously on the site. Confirm or correct it
 
 ## 5. Admin workspace (decision needed)
 
-The admin screens exist, and the API protects them properly: Clerk sessions plus roles `super_admin`, `logistics_admin` and `travel_admin`. **But the website has no working sign-in.** The "Continue to sign in" button only links to `/admin`; this was already the case in the original project. So at launch nobody can sign in to read stored enquiries.
+The admin screens exist, and the API protects them properly: Clerk sessions plus roles `super_admin`, `logistics_admin` and `travel_admin`. **But the website has no working sign-in.** Since 28 Dec 2026 `/sign-in` says so plainly and points to the contact page; the old button led nowhere. So at launch nobody can sign in to read stored enquiries.
 
 - **Recommended for launch:** receive enquiries by email (Resend, item B3). Every enquiry is also kept in the database.
 - **Done in this review:** the footer "Admin access" link is hidden until sign-in works. Re-enable it with `VITE_SHOW_ADMIN_LINK=true`.

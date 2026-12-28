@@ -64,7 +64,7 @@ export function Footer() {
             // Already on the homepage the route does not change, so go back to the top here (as the header logo does).
             if (path === '/' && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); scrollToTop(); }
           }}><BrandLogo sizes="172px" decorative /></Link>
-        <p>{T('Airzone Group is a Saudi business group. Airzone Logistics coordinates customs clearance, freight, road transportation and warehousing for businesses; Airzone Travel & Tourism is a separate travel business.', 'ترتّب مجموعة إيرزون النقل البري في المملكة ودول الخليج وحلول المقطورات الثقيلة وخدمة Dayana للتوصيل المحلي والتخزين المتحكم بحرارته وتنسيق الجمارك.')}</p>
+        <p>{T('Airzone Group is a Saudi business group with two divisions. Airzone Logistics coordinates customs clearance, freight, road transportation and warehousing for businesses. Travel & Tourism arranges holidays, flights and hotels.', 'مجموعة إيرزون مجموعة أعمال سعودية بقسمين. ينسّق قسم إيرزون للخدمات اللوجستية التخليص الجمركي والشحن والنقل البري والتخزين للشركات. ويرتّب قسم السفر والسياحة العطلات والرحلات الجوية والفنادق.')}</p>
         <p className="az-footer-place"><MapPin size={15} aria-hidden="true" />{T('Saudi Arabia · Serving the GCC', 'المملكة العربية السعودية · نخدم دول الخليج')}</p>
       </div>
       <nav className="az-footer-col" aria-label={T('Transportation services', 'خدمات النقل')}>

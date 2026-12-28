@@ -257,19 +257,120 @@ test('staff area: statuses match the server, changes are sent, refused access is
     },
   });
   await page.goto('/admin');
-  const select = page.getByLabel('Status of AZL-TEST-7');
+  const select = page.getByLabel('New status for AZL-TEST-7');
+  const save = page.getByRole('button', { name: 'Save status of AZL-TEST-7' });
   await expect(select.locator('option')).toHaveText(accepted.logistics);
-  await select.selectOption('In Progress');
+  // By keyboard only: moving through the list saves nothing until Save is pressed, and focus stays where it was.
+  await select.focus();
+  await page.keyboard.press('i'); // jumps to In Progress
+  await expect(select).toHaveValue('In Progress');
+  expect(sent).toEqual([]);
+  await page.keyboard.press('Tab');
+  await expect(save).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(page.locator('.status-pill')).toHaveText('In Progress');
+  await expect(page.locator('.admin-saved')).toHaveText('AZL-TEST-7 is now “In Progress”.');
+  await expect(save).toBeFocused();
   expect(sent).toEqual([{ status: 'In Progress' }]);
   for (const [kind, list] of Object.entries(accepted)) {
-    await page.getByLabel('Filter by type').selectOption(kind);
-    await expect(page.getByLabel('Filter by status').locator('option')).toHaveText(['All statuses', ...list]);
+    await page.getByLabel('Type', { exact: true }).selectOption(kind);
+    await expect(page.getByLabel('Status', { exact: true }).locator('option')).toHaveText(['All statuses', ...list]);
   }
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.getByLabel('Type', { exact: true })).toHaveValue('');
+
+  // Phones: every record is readable without scrolling sideways, and nothing is smaller than 13px.
+  await page.setViewportSize({ width: 360, height: 740 });
+  const phone = await page.evaluate(() => ({
+    over: Math.max(document.documentElement.scrollWidth - innerWidth, document.querySelector('.table-scroll').scrollWidth - document.querySelector('.table-scroll').clientWidth),
+    small: [...document.querySelectorAll('.admin-page *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13).map(e => e.textContent),
+    low: [...document.querySelectorAll('.admin-page :is(a, button, select, input)')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.top >= 0 && r.height < 44; }).map(e => e.outerHTML.slice(0, 80)),
+  }));
+  expect(phone).toEqual({ over: 0, small: [], low: [] });
 
   await page.unroute('**/api/**');
   await simulate(page); // staff data refused: not signed in
   await page.goto('/admin');
   await expect(page.locator('.admin-error')).toContainText('You are not signed in');
   await expect(page.locator('table')).toHaveCount(0);
+});
+
+for (const [locale, prefix] of [['en', ''], ['ar', '/ar']]) {
+  test(`homepage: one group, two divisions, one logo (${locale})`, async ({ page }) => {
+    await simulate(page);
+    await page.goto(prefix || '/');
+    const section = page.locator('.az-divisions');
+    await section.scrollIntoViewIfNeeded();
+    await expect(section.locator('.az-eyebrow')).toHaveText(locale === 'ar' ? 'مجموعة إيرزون' : 'Airzone Group');
+    await expect(section.locator('h2')).toHaveText(locale === 'ar' ? 'قسمان متخصصان. مجموعة واحدة.' : 'Two specialist divisions. One group.');
+    // The group's name is plain text: no logo in the section, only in the header and footer.
+    await expect(section.locator('.brand-logo, img[src*="/brand/"]')).toHaveCount(0);
+    const cards = section.locator('article');
+    await expect(cards).toHaveCount(2);
+    await expect(cards.locator('h3')).toHaveText(locale === 'ar' ? ['إيرزون للخدمات اللوجستية', 'السفر والسياحة'] : ['Airzone Logistics', 'Travel & Tourism']);
+    // Two different photos, really loaded.
+    for (const n of [0, 1]) { await cards.nth(n).scrollIntoViewIfNeeded(); await expect.poll(() => cards.nth(n).locator('img').evaluate(i => i.complete && i.naturalWidth)).toBeGreaterThan(300); }
+    const shots = await cards.locator('img').evaluateAll(l => l.map(i => i.currentSrc.replace(/-\d+\.webp$/, '')));
+    expect(new Set(shots).size).toBe(2);
+    // Each division's visitors stay with that division.
+    for (const [id, own] of [['logistics', /^(\/ar)?(\/logistics|\/contact#logistics-team)/], ['travel', /^(\/ar)?(\/travel|\/contact#travel-team)/]]) {
+      const card = section.locator(`[data-division="${id}"]`);
+      const hrefs = await card.locator('a[href^="/"]').evaluateAll(l => l.map(a => a.getAttribute('href')));
+      expect(hrefs.length).toBeGreaterThanOrEqual(10);
+      for (const href of hrefs) expect(href).toMatch(own);
+      await card.locator(`a[href$="#${id}-team"]`).click();
+      await expect(page.locator(`#${id}-team`)).toBeInViewport();
+      await page.goBack();
+      await section.locator(`[data-division="${id}"]`).waitFor();
+    }
+  });
+}
+
+test('tracking: newest update marked as latest, dates readable, number kept out of the address', async ({ page }) => {
+  for (const [prefix, latest, date] of [['', 'Latest', /\d{1,2} \w{3} \d{4}, \d{2}:\d{2}/], ['/ar', 'الأحدث', /\d{1,2} .+ \d{4}.+\d{1,2}:\d{2}/]]) {
+    await simulate(page, { '/api/shipments': json(200, shipment) });
+    await page.goto(`${prefix}/track?n=AZ-1-ABCDEFGH`);
+    const items = page.locator('.az-shipment-events li');
+    await expect(items).toHaveCount(shipment.events.length);
+    await expect(page.locator('.az-shipment-events [aria-current]')).toHaveCount(1);
+    await expect(items.first()).toHaveAttribute('aria-current', 'step');
+    await expect(items.first()).toContainText(latest);
+    await expect(items.first()).toContainText(shipment.status);
+    for (const text of await items.locator('time').allTextContents()) { expect(text).toMatch(date); expect(text).not.toMatch(/T\d{2}:|Z$|Invalid/); }
+    expect(new URL(page.url()).search).toBe('');
+    await page.unroute('**/api/**');
+  }
+});
+
+test('legal pages: the same sections in both languages and no working notes', async ({ page }) => {
+  await simulate(page);
+  for (const path of ['/privacy', '/terms']) {
+    const shape = [];
+    for (const prefix of ['', '/ar']) {
+      await page.goto(prefix + path);
+      const prose = page.locator('.az-prose');
+      shape.push(await prose.evaluate(e => [...e.children].filter(x => /^(H2|P)$/.test(x.tagName)).map(x => x.tagName).join(' ')));
+      expect(await prose.innerText()).not.toMatch(/TODO|TBC|placeholder|draft|reviewed|LEGAL-REVIEW|lorem|\[[^\]]*\]/i);
+      if (prefix) {
+        expect(await prose.evaluate(e => getComputedStyle(e).direction)).toBe('rtl');
+        expect((await prose.innerText()).replace(/Google Analytics 4/g, '')).not.toMatch(/[A-Za-z]{3,}/);
+      }
+    }
+    expect(shape[1]).toBe(shape[0]);
+  }
+});
+
+test('phones: floating buttons never cover the main buttons at the top or the links at the end', async ({ page }) => {
+  await simulate(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const covered = (selector, y) => page.evaluate(([sel, top]) => {
+    window.scrollTo({ top, behavior: 'instant' });
+    const floating = [...document.querySelectorAll('.az-call, .az-wa')].map(e => e.getBoundingClientRect()).filter(r => r.width);
+    return [...document.querySelectorAll(sel)].filter(e => { const a = e.getBoundingClientRect(); return floating.some(r => a.left < r.right - 2 && a.right > r.left + 2 && a.top < r.bottom - 2 && a.bottom > r.top + 2); }).map(e => e.textContent);
+  }, [selector, y]);
+  for (const path of ['/', '/ar/', '/logistics', '/logistics/customs-clearance', '/ar/logistics/transportation', '/logistics/request-quote', '/travel', '/ar/travel', '/travel/guides/international-travel-checklist']) {
+    await page.goto(path);
+    await expect.poll(() => covered(':is(.az-hero, .az-page-hero, .lg-hero, .tv-hero) .az-hero-actions .az-btn', 0), { message: `${path} top` }).toEqual([]);
+    await expect.poll(() => covered('.az-footer-bottom :is(a, button)', 1e7), { message: `${path} end` }).toEqual([]);
+  }
 });

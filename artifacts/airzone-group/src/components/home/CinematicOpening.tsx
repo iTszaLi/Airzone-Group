@@ -1,9 +1,8 @@
-import { useEffect, useRef, type ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, Phone, Plane, Truck } from 'lucide-react';
+import { Fragment, useEffect, useRef, type ReactNode } from 'react';
+import { ArrowRight, Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Link, useLocale } from '@/site/locale';
-import { BrandLogo } from '@/components/brand/BrandLogo';
-import { photoSrcSet, photoUrl, photos } from '@/config/photography';
+import { photoSrcSet, photoUrl, photos, type Photo } from '@/config/photography';
 import { businessContacts, logisticsQuickCall, whatsappLink } from '@/config/business-contacts';
 import { loadGsap } from '@/motion/gsap';
 import { usePrefersReducedMotion } from '@/motion/reduced-motion';
@@ -12,62 +11,77 @@ import { CINEMATIC_SETS, PORTRAIT_QUERY, cine } from './cinematic-assets';
 
 const SETS = CINEMATIC_SETS;
 
-// The two businesses use the names in the site's structured data (seo/site.ts), so people,
-// search engines and AI assistants see one consistent set of entities: Airzone Group is the
-// parent of Airzone Travel & Tourism and Airzone Logistics. Contacts and destinations come
-// from config (business-contacts.ts) and existing routes; nothing here is a new claim.
+// Owner's wording and structure (28 Dec 2026): Airzone Group is the parent identity, always as plain
+// text, never as a logo; Logistics and Travel & Tourism are its two divisions. The only logo is the
+// Airzone Logistics one in the header and footer, so the cards carry none.
 const C = {
   en: {
     scene: 'A commercial airliner flies over a tropical island through dense clouds.',
-    title: 'Two businesses, one group.',
-    lead: 'Airzone Group is the parent company of two businesses in Saudi Arabia: Airzone Logistics, for customs clearance support, freight, road transportation and warehousing across Saudi Arabia and the GCC, and Airzone Travel & Tourism, for holidays and business travel from Riyadh.',
-    services: 'services',
+    eyebrow: 'Airzone Group',
+    title: 'Two specialist divisions. One group.',
+    lead: 'Airzone brings together two dedicated business divisions, providing professional logistics solutions and travel services through one unified group identity.',
+    services: 'services', direct: 'direct contact',
     whatsapp: 'WhatsApp', call: 'Call',
     newTab: '(opens in a new tab)',
-    travel: {
-      name: 'Airzone Travel & Tourism', href: '/travel',
-      meta: 'Holidays and business travel · Riyadh office',
-      text: 'Flights, hotels, holiday packages and visa assistance, planned around your dates and budget, with options and prices confirmed before you book.',
-      alt: 'Commercial airliner flying over a tropical island and turquoise water',
-      links: [['Flights', '/travel/flights'], ['Hotels', '/travel/hotels'], ['Holiday packages', '/travel/holiday-packages'], ['Corporate travel', '/travel/corporate-travel']],
-      primary: ['Plan your trip', '/travel/enquiry'],
-    },
     logistics: {
       name: 'Airzone Logistics', href: '/logistics',
-      meta: 'Saudi Arabia and the GCC',
-      text: 'Customs clearance support, GCC road freight, heavy trailers, temperature-controlled warehousing in four Saudi cities and Dayana local delivery, with every quotation confirmed in writing.',
-      links: [['Customs clearance', '/logistics/customs-clearance'], ['Transportation', '/logistics/transportation'], ['Warehousing', '/logistics/warehousing'], ['Dayana local delivery', '/logistics/dayana-local-delivery']],
-      primary: ['Request a logistics quote', '/logistics/request-quote'],
+      text: 'Comprehensive freight forwarding, customs clearance, transportation, warehousing and exhibition logistics solutions.',
+      links: [
+        [['Freight Forwarding', '/logistics/freight-forwarding']], [['Customs Clearance', '/logistics/customs-clearance']],
+        [['Air', '/logistics/air-freight', 'Air Freight'], ['Sea Freight', '/logistics/sea-freight']], [['GCC Transportation', '/logistics/gcc-transportation']],
+        [['Warehousing', '/logistics/warehousing']], [['Exhibition Logistics', '/logistics/exhibition-event-logistics']],
+      ],
+      explore: 'Explore Logistics',
+      actions: [['Request a Quote', '/logistics/request-quote'], ['Contact Logistics', '/contact#logistics-team']],
+    },
+    travel: {
+      name: 'Travel & Tourism', href: '/travel',
+      text: 'Travel assistance and personalised arrangements for holidays, flights, hotels, Umrah and international travel.',
+      links: [
+        [['Flights', '/travel/flights']], [['Hotels', '/travel/hotels']],
+        [['Holiday Packages', '/travel/holiday-packages']], [['Visa Assistance', '/travel/visa-assistance']],
+        [['Umrah', '/travel/umrah']], [['International Tours', '/travel/international-tours']],
+      ],
+      explore: 'Explore Travel & Tourism',
+      actions: [['Plan a Trip', '/travel/enquiry'], ['Contact Travel Team', '/contact#travel-team']],
     },
   },
   ar: {
     scene: 'طائرة ركاب تحلق فوق جزيرة استوائية بين سحب كثيفة.',
-    title: 'السفر والخدمات اللوجستية ضمن مجموعة واحدة.',
-    lead: 'مجموعة إيرزون هي الشركة الأم لنشاطين في المملكة العربية السعودية: إيرزون للسفر والسياحة لسفر العطلات والأعمال من الرياض، وإيرزون للخدمات اللوجستية لدعم التخليص الجمركي والنقل البري والتخزين في المملكة ودول الخليج.',
-    services: 'الخدمات',
+    eyebrow: 'مجموعة إيرزون',
+    title: 'قسمان متخصصان. مجموعة واحدة.',
+    lead: 'تجمع إيرزون قسمين متخصصين يقدمان حلولاً لوجستية احترافية وخدمات سفر ضمن هوية موحدة لمجموعة واحدة.',
+    services: 'الخدمات', direct: 'تواصل مباشر',
     whatsapp: 'واتساب', call: 'اتصال',
     newTab: '(يفتح في نافذة جديدة)',
-    travel: {
-      name: 'إيرزون للسفر والسياحة', href: '/travel',
-      meta: 'سفر العطلات والأعمال · مكتب الرياض',
-      text: 'رحلات طيران وفنادق وباقات عطلات ومساعدة في التأشيرات، وفق مواعيدك وميزانيتك، مع تأكيد الخيارات والأسعار قبل الحجز.',
-      alt: 'طائرة ركاب تحلق فوق جزيرة استوائية ومياه فيروزية',
-      links: [['الطيران', '/travel/flights'], ['الفنادق', '/travel/hotels'], ['باقات العطلات', '/travel/holiday-packages'], ['سفر الشركات', '/travel/corporate-travel']],
-      primary: ['خطط لرحلتك', '/travel/enquiry'],
-    },
     logistics: {
       name: 'إيرزون للخدمات اللوجستية', href: '/logistics',
-      meta: 'المملكة العربية السعودية ودول الخليج',
-      text: 'دعم التخليص الجمركي والشحن البري الخليجي والمقطورات الثقيلة والتخزين المتحكم بحرارته في أربع مدن سعودية وخدمة Dayana للتوصيل المحلي، مع تأكيد كل عرض سعر كتابياً.',
-      links: [['التخليص الجمركي', '/logistics/customs-clearance'], ['النقل', '/logistics/transportation'], ['التخزين', '/logistics/warehousing'], ['Dayana للتوصيل المحلي', '/logistics/dayana-local-delivery']],
-      primary: ['اطلب عرض سعر لوجستي', '/logistics/request-quote'],
+      text: 'حلول شاملة في شحن البضائع والتخليص الجمركي والنقل والتخزين ولوجستيات المعارض.',
+      links: [
+        [['شحن البضائع', '/logistics/freight-forwarding']], [['التخليص الجمركي', '/logistics/customs-clearance']],
+        [['الشحن الجوي', '/logistics/air-freight'], ['البحري', '/logistics/sea-freight', 'الشحن البحري']], [['النقل الخليجي', '/logistics/gcc-transportation']],
+        [['التخزين', '/logistics/warehousing']], [['لوجستيات المعارض', '/logistics/exhibition-event-logistics']],
+      ],
+      explore: 'استكشف الخدمات اللوجستية',
+      actions: [['اطلب عرض سعر', '/logistics/request-quote'], ['تواصل مع الفريق اللوجستي', '/contact#logistics-team']],
+    },
+    travel: {
+      name: 'السفر والسياحة', href: '/travel',
+      text: 'مساعدة في السفر وترتيبات مخصصة للعطلات والرحلات الجوية والفنادق والعمرة والسفر الدولي.',
+      links: [
+        [['الطيران', '/travel/flights']], [['الفنادق', '/travel/hotels']],
+        [['باقات العطلات', '/travel/holiday-packages']], [['مساعدة التأشيرات', '/travel/visa-assistance']],
+        [['العمرة', '/travel/umrah']], [['الجولات الدولية', '/travel/international-tours']],
+      ],
+      explore: 'استكشف السفر والسياحة',
+      actions: [['خطط لرحلة', '/travel/enquiry'], ['تواصل مع فريق السفر', '/contact#travel-team']],
     },
   },
 };
 
 /**
  * Homepage opening: a full-screen, scroll-driven airplane scene followed by the
- * two Airzone businesses.
+ * group's two divisions.
  *
  * Structure: a tall wrapper holds a CSS `position: sticky` stage, so the scene
  * stays in place for the length of the wrapper without a pin spacer (no layout
@@ -112,7 +126,6 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
     let revert: (() => void) | undefined;
     loadGsap().then(({ gsap, ScrollTrigger }) => {
       if (cancelled) return;
-      const rtl = document.documentElement.dir === 'rtl';
       const mm = gsap.matchMedia();
       revert = () => mm.revert();
       mm.add({ motion: '(prefers-reduced-motion: no-preference)', portrait: PORTRAIT_QUERY, desktop: '(min-width: 901px)' }, ctx => {
@@ -144,32 +157,14 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
           .fromTo(sh, { opacity: 1 }, { opacity: 0, duration: 0.18 }, 0.04)
           .fromTo(v, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.62);
 
-        // The section rises over the scene: the group lockup first, then it branches into its two
-        // businesses (stem, bar, one drop per card); each photo opens downwards from the branch and
-        // the details follow. Scrubbed like the scene, so scrolling back plays it in reverse.
+        // The section rises over the scene: the group's name and heading, then the two cards. Only
+        // position and opacity move, and a card is solid well before it is in full view, so a photo is
+        // never left covered or half visible. Scrubbed like the scene: scrolling back plays it in reverse.
         const q = (sel: string) => gsap.utils.toArray<HTMLElement>(sel, d);
-        const panels = q('.az-div-panel');
-        const headItems = q('.az-div-head > *');
-        if (desktop) {
-          const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: d, start: 'top 92%', end: 'top 18%', scrub: 1 } });
-          tl.fromTo(q('.az-div-glow'), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
-            .from(headItems, { y: 32, opacity: 0, duration: 0.3, stagger: 0.07 }, 0)
-            .from(q('.az-div-stem'), { scaleY: 0, duration: 0.14 }, 0.36)
-            .from(q('.az-div-branch'), { scaleX: 0, duration: 0.16 }, 0.48)
-            .from(q('.az-div-branch > i'), { scaleY: 0, duration: 0.1 }, 0.62);
-          panels.forEach((p, i) => {
-            const at = 0.56 + i * 0.05;
-            const side = (i === 0) !== rtl ? -1 : 1; // the first business enters from the reading start
-            tl.from(p, { x: 28 * side, y: 56, opacity: 0, duration: 0.34 }, at)
-              // A curtain slides down off the photo (a composited transform; animating clip-path would repaint the photo every frame).
-              .fromTo(p.querySelector('.az-div-curtain'), { yPercent: 0 }, { yPercent: 101, duration: 0.34 }, at + 0.04)
-              .from(p.querySelectorAll('.az-div-body > *'), { y: 16, opacity: 0, duration: 0.2, stagger: 0.035 }, at + 0.12);
-          });
-        } else {
-          // Phones and tablets: a lighter rise, each card on its own as it scrolls in.
-          gsap.from(headItems, { y: 28, opacity: 0, ease: 'none', stagger: 0.06, scrollTrigger: { trigger: d, start: 'top 92%', end: 'top 45%', scrub: 1 } });
-          panels.forEach(p => gsap.from(p, { y: 60, opacity: 0, ease: 'none', scrollTrigger: { trigger: p, start: 'top 95%', end: 'top 55%', scrub: 1 } }));
-        }
+        gsap.from(q('.az-div-head > *'), { y: 28, opacity: 0, ease: 'none', stagger: 0.06, scrollTrigger: { trigger: d, start: 'top 92%', end: 'top 45%', scrub: 0.5 } });
+        q('.az-div-panel').forEach((p, i) => gsap.from(p, {
+          y: desktop ? 64 + i * 28 : 48, opacity: 0, ease: 'none', scrollTrigger: { trigger: p, start: 'top 100%', end: 'top 72%', scrub: 0.5 },
+        }));
         seq.ready.then(() => { if (!cancelled) seq.render(state.f, state.z); });
         const refresh = () => ScrollTrigger.refresh();
         window.addEventListener('load', refresh, { once: true });
@@ -180,20 +175,9 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
       });
     }).catch(() => { /* the poster frame stays visible */ });
     return () => { cancelled = true; revert?.(); };
-    // Rebuilt on a language switch: the page stays mounted (client-side route
-    // change), but text direction changes the panels' entry sides, so the old
-    // context is reverted and a fresh one reads the new direction.
+    // Rebuilt on a language switch: the page stays mounted (client-side route change) with new text and heights.
   }, [reduced, locale]);
 
-  const logistics = photos.truckDesert;
-  // English shows the main business, logistics, first; Arabic keeps its reviewed order for now.
-  const travelCard = <DivisionCard id="travel" c={c} copy={c.travel}
-    media={<img className="az-div-img" src={cine('travel.webp')} width={1672} height={941} alt={c.travel.alt} loading="lazy" decoding="async" />}
-    whatsapp={whatsappLink(businessContacts.travel, locale)} phone={businessContacts.travel.phone} />;
-  const logisticsCard = <DivisionCard id="logistics" c={c} copy={c.logistics}
-    media={<img className="az-div-img" src={photoUrl(logistics, 1400)} srcSet={photoSrcSet(logistics)} sizes="(min-width: 901px) 50vw, 100vw"
-      width={logistics.width} height={logistics.height} alt={locale === 'ar' ? logistics.altAr ?? logistics.alt : logistics.alt} loading="lazy" decoding="async" />}
-    whatsapp={whatsappLink(businessContacts.logistics, locale)} phone={logisticsQuickCall} />;
   return <>
     <div className="az-cine" ref={wrap}>
       <div className="az-cine-stage">
@@ -215,18 +199,15 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
       <div className="az-div-glow" aria-hidden="true" />
       <div className="az-container az-div-inner">
         <div className="az-div-head">
-          <span className="az-div-brand"><BrandLogo sizes="150px" /></span>
+          <p className="az-eyebrow az-eyebrow-light">{c.eyebrow}</p>
           <h2 id="az-div-title">{c.title}</h2>
           <p className="az-div-lead">{c.lead}</p>
         </div>
-        {/* The group branches into its two businesses (desktop): stem, bar, one drop per card. */}
-        <div className="az-div-tree" aria-hidden="true">
-          <span className="az-div-stem" />
-          <span className="az-div-branch is-travel"><i /></span>
-          <span className="az-div-branch is-logistics"><i /></span>
-        </div>
         <div className="az-div-grid">
-          {locale === 'ar' ? <>{travelCard}{logisticsCard}</> : <>{logisticsCard}{travelCard}</>}
+          <DivisionCard id="logistics" c={c} copy={c.logistics} photo={photos.portCranes} ar={locale === 'ar'}
+            whatsapp={whatsappLink(businessContacts.logistics, locale)} phone={logisticsQuickCall} />
+          <DivisionCard id="travel" c={c} copy={c.travel} photo={photos.maldivesVillas} ar={locale === 'ar'}
+            whatsapp={whatsappLink(businessContacts.travel, locale)} phone={businessContacts.travel.phone} />
         </div>
       </div>
     </section>
@@ -236,49 +217,49 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
 type Copy = (typeof C)['en'] | (typeof C)['ar'];
 
 /**
- * One business of the group: photo, what it does, its main services
- * (crawlable links), one primary enquiry and direct WhatsApp / phone contacts for that
- * business only. data-division keeps the click analytics attributed to the right team.
+ * One division of the group. Both cards share this one layout: photo, name, description, six services,
+ * one main button, two secondary ones and the division's own WhatsApp / phone. Only the photo, the words
+ * and the accent colour differ. data-division keeps the click analytics attributed to the right team.
  */
-function DivisionCard({ id, c, copy, media, whatsapp, phone }: {
+function DivisionCard({ id, c, copy, photo, ar, whatsapp, phone }: {
   id: 'travel' | 'logistics'; c: Copy;
-  copy: { name: string; href: string; meta: string; text: string; links: readonly (readonly string[])[]; primary: readonly string[] };
-  media: ReactNode; whatsapp: string | null; phone: { label: string; href: string } | null;
+  /** links: one entry per row; a row may hold two services. Third value: full name for screen readers when the visible one is short. */
+  copy: { name: string; href: string; text: string; links: readonly (readonly (readonly string[])[])[]; explore: string; actions: readonly (readonly string[])[] };
+  photo: Photo; ar: boolean; whatsapp: string | null; phone: { label: string; href: string } | null;
 }) {
-  const [primaryLabel, primaryHref] = copy.primary;
   // Scroll animation moves the article; the inner card carries the surface and the hover lift
   // (GSAP writes inline transforms on what it animates, which would cancel a CSS hover transform).
   return <article className={`az-div-panel az-div-${id}`} aria-labelledby={`az-div-${id}`} data-division={id}>
     <div className="az-div-card">
-      {/* Pointer-only layer that makes the photo and empty areas open the business page. Keyboard and
-          screen-reader users have the same link on the name below. It is separate from that link because
-          the scroll animation transforms the text, which would shrink a stretched link to the heading. */}
+      {/* Pointer-only layer that makes the photo and empty areas open the division's page. Keyboard and
+          screen-reader users have the same link on the main button below. */}
       <Link href={copy.href} className="az-div-cover" tabIndex={-1} aria-hidden="true" />
-    <div className="az-div-media">
-      {media}
-      {/* Covers the photo only while the scroll reveal plays (moved out of view by default, so without scripts it never shows). */}
-      <span className="az-div-curtain" aria-hidden="true" />
-      <span className="az-div-mark" aria-hidden="true">{id === 'travel' ? <Plane size={24} /> : <Truck size={24} />}</span>
-    </div>
-    <div className="az-div-body">
-      <h3 id={`az-div-${id}`}><Link href={copy.href} className="az-div-title">{copy.name}<ArrowUpRight size={22} aria-hidden="true" className="az-flip" /></Link></h3>
-      <p className="az-div-meta">{copy.meta}</p>
-      <p className="az-div-text">{copy.text}</p>
-      <ul className="az-div-links" aria-label={`${copy.name}: ${c.services}`}>
-        {copy.links.map(([label, href]) => <li key={href}><Link href={href}>{label}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link></li>)}
-      </ul>
-      <div className="az-div-actions">
-        <Link href={primaryHref} className="az-btn az-div-primary">{primaryLabel}<ArrowRight size={18} aria-hidden="true" className="az-flip" /></Link>
-        <div className="az-div-contact">
-          {whatsapp && <a className="az-div-chip is-wa" href={whatsapp} target="_blank" rel="noopener noreferrer">
-            <FaWhatsapp aria-hidden="true" focusable="false" /><span>{c.whatsapp}</span><span className="sr-only">: {copy.name} {c.newTab}</span>
-          </a>}
-          {phone && <a className="az-div-chip" href={phone.href}>
-            <Phone size={17} aria-hidden="true" /><span>{c.call}</span><span className="sr-only">: {copy.name},</span> <span className="az-div-num" dir="ltr">{phone.label}</span>
-          </a>}
+      <div className="az-div-media">
+        <img className="az-div-img" src={photoUrl(photo, 800)} srcSet={photoSrcSet(photo)} sizes="(min-width: 1360px) 620px, (min-width: 701px) 48vw, 100vw"
+          width={photo.width} height={photo.height} alt={ar ? photo.altAr ?? photo.alt : photo.alt} loading="lazy" decoding="async" />
+      </div>
+      <div className="az-div-body">
+        <h3 id={`az-div-${id}`}>{copy.name}</h3>
+        <p className="az-div-text">{copy.text}</p>
+        <ul className="az-div-links" aria-label={`${copy.name}: ${c.services}`}>
+          {copy.links.map(row => <li key={row[0][1]}>
+            {row.map(([label, href, full], i) => <Fragment key={href}>{i > 0 && <span aria-hidden="true">{ar ? 'و' : '&'}</span>}<Link href={href} aria-label={full}>{label}</Link></Fragment>)}
+            <ArrowRight size={15} aria-hidden="true" className="az-flip" />
+          </li>)}
+        </ul>
+        <div className="az-div-actions">
+          <Link href={copy.href} className="az-btn az-div-primary">{copy.explore}<ArrowRight size={18} aria-hidden="true" className="az-flip" /></Link>
+          <div className="az-div-secondary">{copy.actions.map(([label, href]) => <Link key={href} href={href} className="az-div-chip">{label}</Link>)}</div>
+          <div className="az-div-direct" role="group" aria-label={`${copy.name}: ${c.direct}`}>
+            {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <FaWhatsapp size={17} aria-hidden="true" focusable="false" />{c.whatsapp}<span className="sr-only"> {copy.name} {c.newTab}</span>
+            </a>}
+            {phone && <a href={phone.href}>
+              <Phone size={15} aria-hidden="true" /><span className="sr-only">{c.call} {copy.name}: </span><span className="az-div-num" dir="ltr">{phone.label}</span>
+            </a>}
+          </div>
         </div>
       </div>
-    </div>
     </div>
   </article>;
 }

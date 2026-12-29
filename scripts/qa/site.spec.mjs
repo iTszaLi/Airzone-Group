@@ -374,3 +374,31 @@ test('phones: floating buttons never cover the main buttons at the top or the li
     await expect.poll(() => covered('.az-footer-bottom :is(a, button)', 1e7), { message: `${path} end` }).toEqual([]);
   }
 });
+
+test('homepage: the opening scene never keeps the other pictures waiting', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' }); // the scene is switched off for reduced motion
+  const total = page.viewportSize().width > 900 ? 192 : 96;
+  let frames = 0;
+  let arrive;
+  const photo = new Promise(resolve => { arrive = resolve; });
+  await page.route(/\/assets\/cinematic\/[dm]\/\d+\.webp$/, async route => { frames++; await new Promise(resolve => setTimeout(resolve, 250)); await route.continue().catch(() => {}); });
+  await page.route(/port-cranes-plain/, async route => { await photo; await route.continue().catch(() => {}); });
+  const scrollTo = y => page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), y);
+  const asked = async ms => { await page.waitForTimeout(500); const before = frames; await page.waitForTimeout(ms); return frames - before; };
+  await page.goto('/');
+  await expect.poll(() => frames, { message: 'the scene starts' }).toBeGreaterThan(0);
+  const card = page.locator('.az-div-logistics .az-div-img');
+  await scrollTo(await card.evaluate(img => img.getBoundingClientRect().bottom + window.scrollY - window.innerHeight));
+  await expect(card).toBeInViewport();
+  expect(await asked(1200), 'frames asked for while the card photo is loading').toBe(0);
+  expect(frames).toBeLessThan(total);
+  arrive();
+  await expect.poll(() => card.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  await scrollTo(0);
+  const paused = frames;
+  await expect.poll(() => frames, { message: 'the scene goes on afterwards' }).toBeGreaterThan(paused + 6);
+  await scrollTo(1e7);
+  expect(await asked(1000), 'frames asked for when the scene is out of view').toBe(0);
+  await page.locator('footer .brand-logo').evaluate(img => img.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(() => page.locator('footer .brand-logo').evaluate(img => img.complete && img.naturalWidth > 0), { message: 'footer logo' }).toBe(true);
+});

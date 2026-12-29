@@ -173,7 +173,10 @@ function create2dRenderer(canvas: HTMLCanvasElement): Renderer | null {
  *
  * Loading: the compressed frames download coarse-to-fine (every 16th, then 8th,
  * 4th, 2nd, then the rest), six at a time, starting once the page has loaded (or
- * on the first scroll), so they never compete with the first paint.
+ * on the first scroll), so they never compete with the first paint. They also give
+ * way to the page: after the first pass, no new frame is asked for while a picture
+ * on or near the screen is still loading, or while the scene is out of view. The full
+ * set is megabytes, and every other picture used to stay empty until it was finished.
  *
  * Decoding: drawing straight from <img> elements measured 12-15 ms per new frame
  * (the browser re-decodes them on upload), which dropped frames while scrolling.
@@ -335,14 +338,44 @@ export function createFrameSequence(canvas: HTMLCanvasElement, set: FrameSet, { 
   };
 
   let next = 0;
+  const firstPass = Math.ceil(set.count / ANCHOR);
+  let inView = true;
+  let held = 0; // download slots waiting for their turn
+  let holdTimer = 0;
+  const waitingFor = new WeakMap<HTMLImageElement, number>(); // since when, so a stuck picture is given up on
+  const pictureLoading = () => Array.from(document.images).some(img => {
+    if (img.complete) return false;
+    const { width, top, bottom } = img.getBoundingClientRect();
+    // Lazy pictures this close have been asked for; ones further down may not have been.
+    if (!width || bottom < 0 || top > window.innerHeight + 800) return false;
+    const since = waitingFor.get(img) ?? performance.now();
+    waitingFor.set(img, since);
+    return performance.now() - since < 4000;
+  });
+  const mustWait = () => next >= firstPass && (!inView || pictureLoading());
+  const release = () => {
+    window.clearTimeout(holdTimer);
+    holdTimer = 0;
+    const slots = held;
+    held = 0;
+    for (let k = 0; k < slots; k++) pump();
+  };
+  const view = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver(entries => { inView = entries[entries.length - 1].isIntersecting; if (inView) release(); }) : null;
+  view?.observe(canvas);
   let resolveReady!: () => void;
   const ready = new Promise<void>(r => { resolveReady = r; });
   const pump = () => {
     if (disposed || next >= order.length) return;
+    if (mustWait()) {
+      held++;
+      if (inView && !holdTimer) holdTimer = window.setTimeout(release, 120);
+      return;
+    }
     const i = order[next++];
     const done = () => { if (want.f >= 0 && !canvas.dataset.ready) draw(); };
     if (canBitmap) {
-      fetch(set.url(i)).then(r => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status))))).then(blob => {
+      fetch(set.url(i), { priority: 'low' }).then(r => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status))))).then(blob => {
         if (disposed) return;
         blobs[i] = blob;
         maintain();
@@ -351,6 +384,7 @@ export function createFrameSequence(canvas: HTMLCanvasElement, set: FrameSet, { 
     } else {
       const img = new Image();
       img.decoding = 'async';
+      img.fetchPriority = 'low';
       img.src = set.url(i);
       img.decode().then(() => {
         if (disposed) return;
@@ -397,6 +431,8 @@ export function createFrameSequence(canvas: HTMLCanvasElement, set: FrameSet, { 
     ready,
     dispose() {
       disposed = true;
+      view?.disconnect();
+      window.clearTimeout(holdTimer);
       cancelAnimationFrame(resizeRaf);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', start);

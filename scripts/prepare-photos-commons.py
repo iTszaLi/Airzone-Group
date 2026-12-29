@@ -84,6 +84,10 @@ PHOTOS = [
     ('singapore-marina-bay', 'File:Marina Bays Sands Hotel and skyline of the Central Business District Singapore.jpg'),
     ('giza-pyramids', 'File:All Gizah Pyramids.jpg'),
     ('taj-mahal', 'File:20191204 Taj Mahal Agra 0641 6555.jpg'),
+    # Cabin windows on the travel page (added 29 Dec 2026)
+    ('maldives-water-villas', 'File:Thulhagiri Bungalows Row.JPG'),
+    ('istanbul-hagia-sophia', 'File:Hagia Sophia 2017.jpg'),
+    ('london-big-ben', 'File:Clock Tower - Palace of Westminster, London - September 2006-2.jpg', (640, 1000)),
 ]
 
 

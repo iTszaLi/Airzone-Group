@@ -10,7 +10,7 @@ import { useDivision } from './WhatsAppButton';
 import { QuoteChooser, QuoteLink, QuoteOptions, useQuoteKind } from './QuoteCta';
 
 /** Pages whose hero photography runs behind the header (the header is fixed there, sticky elsewhere). */
-const OVERLAY_PATHS = new Set(['/', '/logistics', '/travel']);
+const OVERLAY_PATHS = new Set(['/', '/logistics']);
 
 export function Header() {
   const { locale } = useLocale();
@@ -77,6 +77,8 @@ export function Header() {
 
   const cur = (p: string) => (p === '/' ? path === '/' : path === p || path.startsWith(`${p}/`)) ? 'page' as const : undefined;
   const servicesActive = path.startsWith('/logistics') && path !== '/logistics/request-quote';
+  const travelService = path.startsWith('/travel/') && path !== '/travel/enquiry';
+  const travelLabel = ar ? 'السفر' : 'Travel';
   const close = () => setOpen(false);
   // After Services: the vehicles and trailers showroom (homepage section), then locations, about, contact.
   const links: [string, string, string][] = [
@@ -135,10 +137,11 @@ export function Header() {
         </Link>
         <nav className="az-nav-desktop" aria-label={ar ? 'التنقل الرئيسي' : 'Main'}>
           {travel
-            ? travelLinks.map(([href, en, a]) => <Link key={href} href={href} className="az-nav-link" aria-current={travelCur(href)} data-nav-extra={extra.has(href) ? '' : undefined}>{ar ? a : en}</Link>)
+            ? travelLinks.map(([href, en, a]) => href === '/travel#tv-services' ? <ServicesMenu key={href} business="travel" label={ar ? a : en} variant="desktop" path={path} active={travelService} onNavigate={close} /> : <Link key={href} href={href} className="az-nav-link" aria-current={travelCur(href)} data-nav-extra={extra.has(href) ? '' : undefined}>{ar ? a : en}</Link>)
             : <>
               <Link href="/" className="az-nav-link" aria-current={cur('/')} data-nav-extra="">{ar ? 'الرئيسية' : 'Home'}</Link>
-              <ServicesMenu variant="desktop" path={path} active={servicesActive} onNavigate={close} />
+              <ServicesMenu business="logistics" variant="desktop" path={path} active={servicesActive} onNavigate={close} />
+              <ServicesMenu business="travel" label={travelLabel} variant="desktop" path={path} active={false} onNavigate={close} />
               {links.slice(1).map(([href, en, a]) => <Link key={href} href={href} className="az-nav-link" aria-current={linkCur(href)} data-nav-extra={extra.has(href) ? '' : undefined}>{ar ? a : en}</Link>)}
             </>}
         </nav>
@@ -162,15 +165,15 @@ export function Header() {
       <nav className="az-container" aria-label={ar ? 'التنقل الرئيسي (الجوال)' : 'Main (mobile)'} data-lenis-prevent>
         {travel
           ? <>
-            {travelLinks.map(([href, en, a]) => <Link key={href} href={href} className="az-nav-link" aria-current={travelCur(href)} onClick={close}>{ar ? a : en}</Link>)}
+            {travelLinks.map(([href, en, a]) => href === '/travel#tv-services' ? <ServicesMenu key={href} business="travel" label={ar ? a : en} variant="mobile" path={path} active={travelService} onNavigate={close} /> : <Link key={href} href={href} className="az-nav-link" aria-current={travelCur(href)} onClick={close}>{ar ? a : en}</Link>)}
             <Link href="/logistics" className="az-nav-link" onClick={close}>{ar ? 'إيرزون للخدمات اللوجستية' : 'Airzone Logistics'}</Link>
           </>
           : <>
             <Link href="/" className="az-nav-link" aria-current={cur('/')} onClick={close}>{ar ? 'الرئيسية' : 'Home'}</Link>
-            <ServicesMenu variant="mobile" path={path} active={servicesActive} onNavigate={close} />
+            <ServicesMenu business="logistics" variant="mobile" path={path} active={servicesActive} onNavigate={close} />
+              <ServicesMenu business="travel" label={travelLabel} variant="mobile" path={path} active={false} onNavigate={close} />
             {links.slice(1).map(([href, en, a]) => <Link key={href} href={href} className="az-nav-link" aria-current={linkCur(href)} onClick={close}>{ar ? a : en}</Link>)}
             <Link href="/track" className="az-nav-link" aria-current={cur('/track')} onClick={close}>{ar ? 'تتبع شحنة' : 'Track a shipment'}</Link>
-            <Link href="/travel" className="az-nav-link" onClick={close}>{ar ? 'إيرزون للسفر والسياحة' : 'Airzone Travel & Tourism'}</Link>
           </>}
         <div className="az-mobile-cta">
           {quoteKind === 'chooser'

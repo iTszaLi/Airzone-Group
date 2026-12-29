@@ -112,6 +112,15 @@ when available.
 | flight-cases-truck | Lionel Allorge | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Nuit_Bor%C3%A9ale_2013_011.jpg |
 | air-cargo-loader | Jamesshliu | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Aircraft_cargo_(ULD)_loader_in_operaton.jpg |
 
+## Cabin windows on the travel page (29 Dec 2026)
+
+| File base | Author | Licence | Source |
+| --- | --- | --- | --- |
+| istanbul-hagia-sophia | Nserrano | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hagia_Sophia_2017.jpg |
+| london-big-ben | Diliff | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Clock_Tower_-_Palace_of_Westminster,_London_-_September_2006-2.jpg |
+| maldives-water-villas | Jpatokal | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Thulhagiri_Bungalows_Row.JPG |
+| plane-over-island | Supplied by Airzone Group | - | the travel page's former opening picture (`assets/cinematic/travel.webp`) |
+
 ## Photography supplied by Airzone Logistics Services Est
 
 Supplied by the company on 13 Oct 2026; the originals are kept unedited in `attached_assets/`.

@@ -1,5 +1,5 @@
 import {
-  ArrowRight, ArrowUpRight, Building2, Check, Compass, FileText, Mail, MapPin, Plane, Ship, Stamp, Truck, Warehouse,
+  ArrowRight, ArrowUpRight, Building2, Check, FileText, Mail, MapPin, Plane, Ship, Stamp, Truck, Warehouse,
 } from 'lucide-react';
 import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
@@ -26,7 +26,6 @@ const nav: [string, Pair, typeof Stamp][] = [
   ['/logistics/warehousing', ['Warehousing and temperature-controlled storage', 'التخزين والمستودعات المتحكم بحرارتها'], Warehouse],
   ['/logistics/air-freight', ['Air freight services', 'خدمات الشحن الجوي'], Plane],
   ['/logistics/sea-freight', ['Sea freight services', 'خدمات الشحن البحري'], Ship],
-  ['/logistics/exhibition-event-logistics', ['Exhibition and trade show logistics', 'لوجستيات المعارض والمعارض التجارية'], Compass],
   ['/locations', ['Logistics service locations', 'مواقع الخدمات اللوجستية'], MapPin],
 ];
 
@@ -41,7 +40,7 @@ const pillars: { flag?: Pair; title: Pair; text: Pair; points: Pair[]; note: Pai
       ['Conformity documents for SABER, SASO and SFDA, where applicable', 'مستندات المطابقة لسابر والهيئة السعودية للمواصفات والهيئة العامة للغذاء والدواء عند الحاجة'],
       ['Clearance for road freight, air cargo and sea freight', 'التخليص للشحن البري والجوي والبحري'],
       ['GCC cross-border shipment documents', 'مستندات الشحنات العابرة لحدود دول الخليج'],
-      ['Temporary imports and exhibition cargo, where eligible', 'الإدخال المؤقت وشحنات المعارض للبضائع المؤهلة'],
+      ['Temporary imports under ATA Carnet, where eligible', 'الإدخال المؤقت بدفتر ATA Carnet للبضائع المؤهلة'],
     ],
     note: ['Requirements vary by commodity, origin and current Saudi rules. Declarations are lodged on ZATCA’s Fasah platform by the importer or a licensed broker, and release, timings and duties are decided by the authorities.', 'تختلف المتطلبات بحسب السلعة والمنشأ والأنظمة السعودية المعمول بها. ويقدم المستورد أو مخلّص مرخّص البيانات عبر منصة فسح التابعة لهيئة الزكاة والضريبة والجمارك، بينما تقرر الجهات المختصة الفسح والمدد والرسوم.'],
     links: [['/logistics/customs-clearance', ['Customs clearance services in Saudi Arabia', 'خدمات التخليص الجمركي في المملكة']], ['/logistics/customs-documentation', ['Customs documentation & compliance', 'المستندات الجمركية والامتثال']]],
@@ -55,7 +54,7 @@ const pillars: { flag?: Pair; title: Pair; text: Pair; points: Pair[]; note: Pai
       ['Temperature-controlled transport on request', 'النقل المتحكم بحرارته عند الطلب'],
       ['Dayana local and business-to-business delivery', 'التوصيل المحلي وبين الشركات عبر Dayana'],
       ['Inbound and outbound air and sea freight', 'الشحن الجوي والبحري الوارد والصادر'],
-      ['Exhibition cargo and warehouse-to-site delivery', 'شحنات المعارض والتوصيل من المستودع إلى الموقع'],
+      ['Warehouse-to-site delivery', 'التوصيل من المستودع إلى الموقع'],
     ],
     note: ['Vehicle choice depends on dimensions, weight, loading method, temperature, route and site access. Availability, including partner-operated vehicles, is confirmed for each booking.', 'يعتمد اختيار المركبة على الأبعاد والوزن وطريقة التحميل والحرارة والمسار وإمكانية الوصول إلى الموقع. ويُؤكَّد التوفر لكل حجز، بما في ذلك المركبات التي يشغلها الشركاء.'],
     links: [['/logistics/transportation', ['Road transportation across Saudi Arabia and the GCC', 'النقل البري في المملكة ودول الخليج']], ['/logistics/heavy-transport', ['Heavy transport & trailers', 'النقل الثقيل والمقطورات']], ['/logistics/dayana-local-delivery', ['Dayana local delivery', 'Dayana للتوصيل المحلي']]],
@@ -82,7 +81,7 @@ const freight: { photo: 'airCargoLoader' | 'jeddahPort'; href: string; title: Pa
     ['Air waybill and document coordination', 'تنسيق بوليصة الشحن الجوي والمستندات'],
     ['Airport collection and customs coordination', 'الاستلام من المطار وتنسيق الجمارك'],
     ['Urgent shipments, subject to flight space and schedules', 'الشحنات العاجلة بحسب المساحة المتاحة وجداول الرحلات'],
-    ['Exhibition, industrial and business cargo', 'شحنات المعارض والشحنات الصناعية والتجارية'],
+    ['Industrial and business cargo', 'الشحنات الصناعية والتجارية'],
   ] },
   { photo: 'jeddahPort', href: '/logistics/sea-freight', title: ['Sea freight', 'الشحن البحري'], link: ['Sea freight services', 'خدمات الشحن البحري'], points: [
     ['Inbound and outbound ocean freight coordination', 'تنسيق الشحن البحري الوارد والصادر'],
@@ -93,12 +92,6 @@ const freight: { photo: 'airCargoLoader' | 'jeddahPort'; href: string; title: Pa
   ] },
 ];
 
-const equipment: Pair[] = [
-  ['Booth and display materials', 'مواد الأجنحة والعرض'], ['LED screens, video walls and digital signage', 'شاشات LED والجدران المرئية واللافتات الرقمية'],
-  ['Sound systems, speakers, mixers and microphones', 'أنظمة الصوت والسماعات وطاولات المزج والميكروفونات'], ['Stage lighting and control equipment', 'إضاءة المسارح ومعدات التحكم'],
-  ['Truss systems and event structures', 'الجمالونات وهياكل الفعاليات'], ['Computers, networking and interactive displays', 'الحواسيب والشبكات والشاشات التفاعلية'],
-  ['Demonstration units and commercial samples', 'وحدات العرض التجريبي والعينات التجارية'],
-];
 
 const cityNotes: Record<string, Pair> = {
   riyadh: ['The capital’s distribution market, near King Khalid International Airport and Riyadh Dry Port, which is linked by rail to the east coast.', 'سوق التوزيع في العاصمة، بالقرب من مطار الملك خالد الدولي وميناء الرياض الجاف المرتبط بالسكك الحديدية بالساحل الشرقي.'],
@@ -149,7 +142,6 @@ const ctaLinks: [string, Pair][] = [
   ['/logistics/warehousing', ['Explore warehousing', 'استكشف التخزين']],
   ['/logistics/air-freight', ['Explore air freight', 'استكشف الشحن الجوي']],
   ['/logistics/sea-freight', ['Explore sea freight', 'استكشف الشحن البحري']],
-  ['/logistics/exhibition-event-logistics', ['Explore exhibition logistics', 'استكشف لوجستيات المعارض']],
   ['/locations', ['View service locations', 'اعرض مواقع الخدمة']],
 ];
 
@@ -221,7 +213,7 @@ export function AboutPage() {
           <div><dt>{t('Group', 'المجموعة')}</dt><dd>{ar
             ? <>مجموعة إيرزون (<span lang="en">Airzone Group</span>)، مجموعة أعمال سعودية تضم قسمين</>
             : <>Airzone Group (<span lang="ar">مجموعة إيرزون</span>), a Saudi business group with two divisions</>}</dd></div>
-          <div><dt>{t('Logistics', 'الخدمات اللوجستية')}</dt><dd>{t('Airzone Logistics Services Est: customs clearance support, road and heavy transport, warehousing, air and sea freight, exhibition logistics and Dayana local delivery', 'مؤسسة إيرزون للخدمات اللوجستية: دعم التخليص الجمركي والنقل البري والثقيل والتخزين والشحن الجوي والبحري ولوجستيات المعارض والتوصيل المحلي عبر Dayana')}</dd></div>
+          <div><dt>{t('Logistics', 'الخدمات اللوجستية')}</dt><dd>{t('Airzone Logistics Services Est: customs clearance support, road and heavy transport, warehousing, air and sea freight, and Dayana local delivery', 'مؤسسة إيرزون للخدمات اللوجستية: دعم التخليص الجمركي والنقل البري والثقيل والتخزين والشحن الجوي والبحري والتوصيل المحلي عبر Dayana')}</dd></div>
           <div><dt>{t('Travel', 'السفر')}</dt><dd>{t('Airzone Travel & Tourism: flights, holidays, hotels and corporate travel, from its office in Al Malaz, Riyadh', 'إيرزون للسفر والسياحة: الطيران والعطلات والفنادق وسفر الأعمال، من مكتبها في حي الملز بالرياض')}</dd></div>
           <div><dt>{t('Where we work', 'نطاق العمل')}</dt><dd>{t('Saudi Arabia, with road transportation to the United Arab Emirates, Kuwait, Qatar, Bahrain and Oman', 'المملكة العربية السعودية، مع نقل بري إلى الإمارات العربية المتحدة والكويت وقطر والبحرين وعُمان')}</dd></div>
           <div><dt>{t('Warehousing', 'التخزين')}</dt><dd>{t('Temperature-controlled, in Riyadh, Dammam, Jeddah and Jubail, with 24/7 operations', 'تخزين متحكم بحرارته في الرياض والدمام وجدة والجبيل مع عمليات على مدار الساعة')}</dd></div>
@@ -271,24 +263,6 @@ export function AboutPage() {
           </li>)}
         </ul>
         <p className="pk-note">{t('Container destuffing, port-to-warehouse transport and empty-container return can be added to sea imports.', 'يمكن إضافة تفريغ الحاويات والنقل من الميناء إلى المستودع وإعادة الحاويات الفارغة إلى الواردات البحرية.')} <Link href="/logistics/container-destuffing" className="az-text-link">{t('Container destuffing', 'تفريغ الحاويات')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link></p>
-      </div>
-    </section>
-
-    {/* E. Exhibition logistics */}
-    <section className="az-section is-surface" aria-labelledby="ab-exhibition">
-      <div className="az-container ab-split">
-        <div>
-          <SectionHead eyebrow={t('Exhibitions and events', 'المعارض والفعاليات')} id="ab-exhibition"
-            title={t('Exhibition, trade show and event logistics', 'لوجستيات المعارض والمعارض التجارية والفعاليات')}
-            text={t('Moving equipment to exhibitions, trade fairs, conferences and corporate events in Saudi Arabia: inbound and outbound exhibition cargo, air and sea freight, customs coordination for eligible temporary imports, venue delivery, temporary storage where available, and post-event collection and return.', 'نقل المعدات إلى المعارض والأسواق التجارية والمؤتمرات وفعاليات الشركات في المملكة: شحنات المعارض الواردة والصادرة، والشحن الجوي والبحري، وتنسيق الجمارك للإدخال المؤقت المؤهل، والتسليم في الموقع، والتخزين المؤقت حيث يتوفر، والاستلام والإعادة بعد الفعالية.')} />
-          <ul className="az-chip-list ab-chips">{equipment.map(e => <li key={e[0]}><span className="az-chip">{T(e)}</span></li>)}</ul>
-          <p className="pk-note">{t('ATA Carnet or temporary-admission eligibility depends on the goods, the documents and customs requirements; duty-free admission is never automatic.', 'يعتمد التأهل لدفتر ATA Carnet أو الإدخال المؤقت على البضائع والمستندات والمتطلبات الجمركية، والإعفاء من الرسوم ليس تلقائياً أبداً.')}</p>
-          <div className="pk-ctas">
-            <Link href="/logistics/exhibition-event-logistics" className="az-btn az-btn-navy">{t('Exhibition and trade show logistics', 'لوجستيات المعارض والمعارض التجارية')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
-            <Link href="/logistics/ata-carnet" className="az-btn az-btn-outline">{t('ATA Carnet assistance', 'المساعدة في دفاتر ATA Carnet')}<ArrowRight size={16} aria-hidden="true" className="az-flip" /></Link>
-          </div>
-        </div>
-        <div className="ab-split-media" data-img-reveal><PhotoImg photo="exhibitionStand" sizes="(min-width: 1000px) 45vw, 100vw" /></div>
       </div>
     </section>
 

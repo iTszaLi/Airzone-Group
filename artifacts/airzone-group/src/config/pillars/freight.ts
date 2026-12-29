@@ -21,7 +21,6 @@ const DOCS: Link = { href: '/logistics/customs-documentation', label: l('Documen
 const STORE: Link = { href: '/logistics/warehousing', label: l('Warehousing', 'التخزين') };
 const TRANSPORT: Link = { href: '/logistics/transportation', label: l('Transportation', 'النقل') };
 const HEAVY: Link = { href: '/logistics/heavy-transport', label: l('Heavy transport', 'النقل الثقيل') };
-const EXHIBITION: Link = { href: '/logistics/exhibition-event-logistics', label: l('Exhibition logistics', 'لوجستيات المعارض') };
 const AIR: Link = { href: '/logistics/air-freight', label: l('Air freight', 'الشحن الجوي') };
 const SEA: Link = { href: '/logistics/sea-freight', label: l('Sea freight', 'الشحن البحري') };
 const DESTUFF: Link = { href: '/logistics/container-destuffing', label: l('Container destuffing', 'تفريغ الحاويات') };
@@ -89,10 +88,6 @@ export const airFreight: PillarPage = {
         { id: 'parts', title: l('Spare parts and industrial equipment', 'قطع الغيار والمعدات الصناعية'), fields: [
           { label: l('Typical cargo', 'شحنات نموذجية'), text: l('Machine components, pumps, tools and electronic modules for factories, plants and workshops.', 'مكونات الآلات والمضخات والأدوات والوحدات الإلكترونية للمصانع والمنشآت والورش.') },
           { label: l('Points to know', 'نقاط مهمة'), text: l('Accurate HS classification and conformity documents matter as much as the flight. Heavy pieces are checked against aircraft limits before booking.', 'التصنيف الجمركي الدقيق ومستندات المطابقة لا تقل أهمية عن الرحلة. وتُراجَع القطع الثقيلة مقابل حدود الطائرة قبل الحجز.') }] },
-        { id: 'exhibition', title: l('Exhibition equipment and event materials', 'معدات المعارض ومواد الفعاليات'), fields: [
-          { label: l('Typical cargo', 'شحنات نموذجية'), text: l('Display products, LED and AV equipment, samples and stand materials with fixed build-up dates.', 'منتجات العرض ومعدات الشاشات والصوتيات والعينات ومواد الأجنحة المرتبطة بمواعيد تجهيز ثابتة.') },
-          { label: l('Points to know', 'نقاط مهمة'), text: l('Temporary admission or an ATA Carnet may apply, and return flights should be planned before the event starts.', 'قد ينطبق الإدخال المؤقت أو دفتر ATA Carnet، ويُستحسن التخطيط لرحلة العودة قبل بدء الفعالية.') }],
-          links: [EXHIBITION] },
         { id: 'temperature', title: l('Temperature-sensitive cargo', 'الشحنات الحساسة للحرارة'), fields: [
           { label: l('Typical cargo', 'شحنات نموذجية'), text: l('Perishable food, some healthcare products and other goods that must stay within a range.', 'الأغذية سريعة التلف وبعض منتجات الرعاية الصحية وغيرها من البضائع التي يجب أن تبقى ضمن نطاق حراري محدد.') },
           { label: l('Points to know', 'نقاط مهمة'), text: l('Arranged only where suitable airline, airport and onward handling arrangements are available for the required range. Regulated products also need their approvals.', 'تُرتَّب فقط حيث تتوفر ترتيبات مناسبة لدى شركة الطيران والمطار والنقل اللاحق للنطاق المطلوب. وتحتاج المنتجات الخاضعة للتنظيم إلى موافقاتها أيضاً.') }] },
@@ -154,7 +149,7 @@ export const airFreight: PillarPage = {
     { q: l('Which documents do I need for an air import?', 'ما المستندات المطلوبة لاستيراد شحنة جوية؟'), a: l('Usually the air waybill, commercial invoice, packing list and, where required, a certificate of origin. Regulated goods may also need SABER certificates, SFDA approvals or other permits before release.', 'عادةً بوليصة الشحن الجوي والفاتورة التجارية وقائمة التعبئة، وشهادة المنشأ عند الحاجة. وقد تحتاج البضائع الخاضعة للتنظيم أيضاً إلى شهادات سابر أو موافقات الهيئة العامة للغذاء والدواء أو تصاريح أخرى قبل الفسح.') },
     { q: l('Can you send batteries or dangerous goods by air?', 'هل يمكن شحن البطاريات أو البضائع الخطرة جواً؟'), a: l('Only when the airline accepts them and they are declared, packed and labelled under its dangerous-goods rules. Some items are not permitted by air; we will suggest sea or road transport where that applies.', 'فقط إذا قبلتها شركة الطيران وتم الإقرار بها وتعبئتها ووضع ملصقاتها وفق قواعد البضائع الخطرة لديها. بعض المواد غير مسموح بنقلها جواً، وسنقترح النقل البحري أو البري عندئذٍ.') },
   ],
-  related: [CUSTOMS, DOCS, SEA, EXHIBITION, STORE, TRANSPORT],
+  related: [CUSTOMS, DOCS, SEA, STORE, TRANSPORT],
   sources: [
     { url: OFFICIAL.zatcaImport, label: l('ZATCA: import instructions', 'هيئة الزكاة والضريبة والجمارك: تعليمات الاستيراد') },
     { url: OFFICIAL.saber, label: l('SABER product conformity platform', 'منصة سابر لمطابقة المنتجات') },
@@ -227,7 +222,6 @@ export const seaFreight: PillarPage = {
         card('general', 'General cargo', 'البضائع العامة', 'Palletised, crated or bagged goods, whether in containers or as non-containerised cargo where the service allows.', 'البضائع على منصات أو في صناديق أو أكياس، داخل حاويات أو خارجها حيث تسمح الخدمة.'),
         card('machinery', 'Industrial equipment and machinery', 'المعدات الصناعية والآلات', 'Production lines, generators and plant equipment, with lifting points and dimensions checked before booking.', 'خطوط الإنتاج والمولدات ومعدات المصانع، مع مراجعة نقاط الرفع والأبعاد قبل الحجز.', [HEAVY]),
         card('heavy', 'Heavy and project cargo', 'الشحنات الثقيلة وشحنات المشاريع', 'Oversized and heavy-lift items, subject to vessel, port and handling arrangements confirmed for the shipment.', 'القطع كبيرة الحجم والثقيلة، بحسب ترتيبات السفينة والميناء والمناولة المؤكدة للشحنة.'),
-        card('exhibition', 'Exhibition and trade-show cargo', 'شحنات المعارض والمعارض التجارية', 'Larger stand builds, structures and equipment shipped in advance of the event, with return planning.', 'الأجنحة والهياكل والمعدات الكبيرة المشحونة قبل الفعالية، مع التخطيط لإعادتها.', [EXHIBITION]),
         card('reefer', 'Refrigerated containers', 'الحاويات المبردة', 'Chilled or frozen goods in reefer containers where available, with onward temperature-controlled transport and storage arranged on request.', 'البضائع المبردة أو المجمدة في حاويات مبردة عند التوفر، مع ترتيب النقل والتخزين المتحكم بحرارته عند الطلب.', [STORE]),
       ] }],
     },
@@ -294,7 +288,7 @@ export const seaFreight: PillarPage = {
     { q: l('Can you deliver the container to our warehouse and return the empty?', 'هل يمكنكم توصيل الحاوية إلى مستودعنا وإعادتها فارغة؟'), a: l('Yes, this can be arranged: transport from the port to your premises or a warehouse arranged by Airzone, unloading if needed, and return of the empty container where applicable.', 'نعم، يمكن ترتيب ذلك: النقل من الميناء إلى مقرك أو إلى مستودع ترتبه إيرزون، والتفريغ عند الحاجة، وإعادة الحاوية الفارغة عند الاقتضاء.') },
     { q: l('Do I need to know the Incoterms?', 'هل أحتاج إلى معرفة شروط التسليم (Incoterms)؟'), a: l('It helps. Incoterms such as FOB, CIF or DAP decide who arranges and pays for each stage. If you are unsure, share your purchase terms and the team will explain what is included.', 'يفيد ذلك. فشروط التسليم مثل FOB أو CIF أو DAP تحدد من يرتب كل مرحلة ومن يدفع تكلفتها. وإن لم تكن متأكداً فشاركنا شروط الشراء وسيوضح الفريق ما تشمله.') },
   ],
-  related: [CUSTOMS, DESTUFF, STORE, HEAVY, AIR, EXHIBITION],
+  related: [CUSTOMS, DESTUFF, STORE, HEAVY, AIR],
   sources: [
     { url: FREIGHT_SOURCES.zatcaAci, label: l('ZATCA: mandatory advance submission of manifests and declarations (sea ports)', 'هيئة الزكاة والضريبة والجمارك: إلزامية التقديم المسبق للبيانات في الموانئ البحرية') },
     { url: OFFICIAL.zatcaImport, label: l('ZATCA: import instructions', 'هيئة الزكاة والضريبة والجمارك: تعليمات الاستيراد') },
@@ -411,7 +405,7 @@ export const containerDestuffing: PillarPage = {
     { q: l('Where does unloading take place?', 'أين يتم التفريغ؟'), a: l('At a warehouse arranged by Airzone in Riyadh, Dammam, Jeddah or Jubail, or at your own premises where suitable. The location is confirmed in the quotation.', 'في مستودع ترتبه إيرزون في الرياض أو الدمام أو جدة أو الجبيل، أو في مقرك إن كان مناسباً. ويُؤكَّد الموقع في عرض السعر.') },
     { q: l('Can you return the empty container?', 'هل يمكنكم إعادة الحاوية الفارغة؟'), a: l('Yes, where applicable the empty is returned to the depot nominated by the shipping line. Returning it within the free time helps avoid detention charges.', 'نعم، تُعاد الحاوية الفارغة عند الاقتضاء إلى الساحة التي يحددها الخط الملاحي. وتساعد إعادتها خلال المهلة المجانية على تجنب رسوم الاحتجاز.') },
   ],
-  related: [SEA, STORE, CUSTOMS, TRANSPORT, HEAVY, EXHIBITION],
+  related: [SEA, STORE, CUSTOMS, TRANSPORT, HEAVY],
   seo: {
     title: l('Container Destuffing & Unloading in Saudi Arabia | Airzone', 'تفريغ الحاويات ومناولة البضائع في السعودية | إيرزون'),
     description: l('Container destuffing, unloading and cargo handling in Saudi Arabia: receiving, counting, palletising, damage reporting, storage, stuffing and onward delivery.', 'تفريغ الحاويات ومناولة البضائع في المملكة: الاستلام والعدّ والتحميل على منصات والإبلاغ عن الأضرار والتخزين وتحميل الحاويات والتوصيل.'),

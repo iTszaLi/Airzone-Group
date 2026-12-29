@@ -66,12 +66,24 @@ export const travelCountries: TravelCountry[] = [
 
 /** Enquiry preferences only, not a promise of available packages. */
 export const enquiryDestinations: [string, string][] = [
-  ['Maldives', 'المالديف'], ['Türkiye', 'تركيا'], ['Georgia', 'جورجيا'], ['Bali', 'بالي'], ['Italy', 'إيطاليا'],
+  ['Maldives', 'المالديف'], ['Türkiye', 'تركيا'], ['Georgia', 'جورجيا'], ['Bali', 'بالي'], ['Malaysia', 'ماليزيا'], ['Italy', 'إيطاليا'],
   ['Greece', 'اليونان'], ['France', 'فرنسا'], ['Japan', 'اليابان'], ['Switzerland', 'سويسرا'], ['United Arab Emirates', 'الإمارات العربية المتحدة'],
   ['Spain', 'إسبانيا'], ['United States', 'الولايات المتحدة'], ['Mexico', 'المكسيك'], ['United Kingdom', 'المملكة المتحدة'], ['Germany', 'ألمانيا'], ['Other', 'وجهة أخرى'],
 ];
 /** Destination cards preselect the matching enquiry option (city → its country where the form lists countries). */
 export const destinationToEnquiry: Record<string, string> = { maldives: 'Maldives', santorini: 'Greece', dubai: 'United Arab Emirates', paris: 'France', bali: 'Bali', tokyo: 'Japan' };
+/** The travel page's row of aircraft windows, in the owner's order (29 Dec 2026). `enquiry` is the form's destination value. */
+export const cabinWindows: { id: string; photo: PhotoKey; enquiry: string; en: string; ar: string }[] = [
+  { id: 'maldives', photo: 'maldivesWaterVillas', enquiry: 'Maldives', en: 'Maldives', ar: 'المالديف' },
+  { id: 'turkey', photo: 'hagiaSophia', enquiry: 'Türkiye', en: 'Turkey', ar: 'تركيا' },
+  { id: 'paris', photo: 'paris', enquiry: 'France', en: 'Paris', ar: 'باريس' },
+  { id: 'london', photo: 'bigBen', enquiry: 'United Kingdom', en: 'London', ar: 'لندن' },
+  { id: 'malaysia', photo: 'kualaLumpur', enquiry: 'Malaysia', en: 'Malaysia', ar: 'ماليزيا' },
+  { id: 'dubai', photo: 'dubai', enquiry: 'United Arab Emirates', en: 'Dubai', ar: 'دبي' },
+  { id: 'santorini', photo: 'santorini', enquiry: 'Greece', en: 'Santorini', ar: 'سانتوريني' },
+  { id: 'bali', photo: 'bali', enquiry: 'Bali', en: 'Bali', ar: 'بالي' },
+  { id: 'tokyo', photo: 'tokyo', enquiry: 'Japan', en: 'Tokyo', ar: 'طوكيو' },
+];
 export const travelPurposes: { value: string; en: string; ar: string }[] = [
   { value: 'Holiday', en: 'Holiday', ar: 'عطلة' }, { value: 'Family trip', en: 'Family trip', ar: 'رحلة عائلية' },
   { value: 'Honeymoon', en: 'Honeymoon', ar: 'شهر عسل' }, { value: 'Business travel', en: 'Business travel', ar: 'سفر أعمال' },

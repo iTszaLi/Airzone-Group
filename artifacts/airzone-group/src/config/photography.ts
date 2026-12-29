@@ -211,6 +211,30 @@ export const photos = {
     credit: 'Benh LIEU SONG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Blue_Mosque_Courtyard_Dusk_Wikimedia_Commons.jpg',
   },
+  // Cabin windows on the travel page and the travel menu (added 29 Dec 2026).
+  hagiaSophia: {
+    base: 'istanbul-hagia-sophia', width: 1920, height: 1280, focus: '42% 50%',
+    alt: 'Hagia Sophia in Istanbul, Türkiye, in evening light', altAr: 'آيا صوفيا في إسطنبول بتركيا في ضوء المساء',
+    credit: 'Nserrano', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Hagia_Sophia_2017.jpg',
+  },
+  bigBen: {
+    base: 'london-big-ben', width: 1000, height: 2150, widths: [640, 1000], focus: '30% 30%',
+    alt: 'Big Ben, the clock tower of the Palace of Westminster in London', altAr: 'ساعة بيغ بن، برج الساعة في قصر وستمنستر بلندن',
+    credit: 'Diliff', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Clock_Tower_-_Palace_of_Westminster,_London_-_September_2006-2.jpg',
+  },
+  maldivesWaterVillas: {
+    base: 'maldives-water-villas', width: 1920, height: 957, focus: '14% 50%',
+    alt: 'A row of thatched water villas above a turquoise lagoon in the Maldives', altAr: 'صف من الفلل المائية المسقوفة بالقش فوق بحيرة فيروزية في المالديف',
+    credit: 'Jpatokal', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Thulhagiri_Bungalows_Row.JPG',
+  },
+  planeOverIsland: {
+    base: 'plane-over-island', width: 1672, height: 941, widths: [800, 1672],
+    alt: 'An airliner flying over a small tropical island between clouds', altAr: 'طائرة ركاب تحلق فوق جزيرة استوائية صغيرة بين السحب',
+    credit: 'Airzone Group', license: 'Supplied by Airzone Group',
+  },
   chichenItza: {
     base: 'chichen-itza', width: 1920, height: 1021,
     alt: 'The El Castillo pyramid at Chichén Itzá, Mexico', altAr: 'هرم الكاستيو في تشيتشن إيتزا بالمكسيك',

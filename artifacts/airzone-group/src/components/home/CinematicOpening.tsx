@@ -25,11 +25,11 @@ const C = {
     newTab: '(opens in a new tab)',
     logistics: {
       name: 'Airzone Logistics', href: '/logistics',
-      text: 'Comprehensive freight forwarding, customs clearance, transportation, warehousing and exhibition logistics solutions.',
+      text: 'Comprehensive freight forwarding, customs clearance, transportation and warehousing solutions.',
       links: [
         [['Freight Forwarding', '/logistics/freight-forwarding']], [['Customs Clearance', '/logistics/customs-clearance']],
         [['Air', '/logistics/air-freight', 'Air Freight'], ['Sea Freight', '/logistics/sea-freight']], [['GCC Transportation', '/logistics/gcc-transportation']],
-        [['Warehousing', '/logistics/warehousing']], [['Exhibition Logistics', '/logistics/exhibition-event-logistics']],
+        [['Warehousing', '/logistics/warehousing']], [['ATA Carnet', '/logistics/ata-carnet']],
       ],
       explore: 'Explore Logistics',
       actions: [['Request a Quote', '/logistics/request-quote'], ['Contact Logistics', '/contact#logistics-team']],
@@ -56,11 +56,11 @@ const C = {
     newTab: '(يفتح في نافذة جديدة)',
     logistics: {
       name: 'إيرزون للخدمات اللوجستية', href: '/logistics',
-      text: 'حلول شاملة في شحن البضائع والتخليص الجمركي والنقل والتخزين ولوجستيات المعارض.',
+      text: 'حلول شاملة في شحن البضائع والتخليص الجمركي والنقل والتخزين.',
       links: [
         [['شحن البضائع', '/logistics/freight-forwarding']], [['التخليص الجمركي', '/logistics/customs-clearance']],
         [['الشحن الجوي', '/logistics/air-freight'], ['البحري', '/logistics/sea-freight', 'الشحن البحري']], [['النقل الخليجي', '/logistics/gcc-transportation']],
-        [['التخزين', '/logistics/warehousing']], [['لوجستيات المعارض', '/logistics/exhibition-event-logistics']],
+        [['التخزين', '/logistics/warehousing']], [['دفاتر ATA Carnet', '/logistics/ata-carnet']],
       ],
       explore: 'استكشف الخدمات اللوجستية',
       actions: [['اطلب عرض سعر', '/logistics/request-quote'], ['تواصل مع الفريق اللوجستي', '/contact#logistics-team']],
@@ -204,9 +204,9 @@ export function CinematicOpening({ children }: { children: ReactNode }) {
           <p className="az-div-lead">{c.lead}</p>
         </div>
         <div className="az-div-grid">
-          <DivisionCard id="logistics" c={c} copy={c.logistics} photo={photos.portCranes} ar={locale === 'ar'}
+          <DivisionCard id="logistics" c={c} copy={c.logistics} photo={photos.containerShipSunset} ar={locale === 'ar'}
             whatsapp={whatsappLink(businessContacts.logistics, locale)} phone={logisticsQuickCall} />
-          <DivisionCard id="travel" c={c} copy={c.travel} photo={photos.maldivesVillas} ar={locale === 'ar'}
+          <DivisionCard id="travel" c={c} copy={c.travel} photo={photos.airlinerWing} ar={locale === 'ar'}
             whatsapp={whatsappLink(businessContacts.travel, locale)} phone={businessContacts.travel.phone} />
         </div>
       </div>

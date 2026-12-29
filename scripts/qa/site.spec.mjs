@@ -94,7 +94,7 @@ const QUESTIONS = {
   warehousing: ['storagePeriod', 'temperature', 'packages', 'volume'],
   'container-destuffing': ['containerType', 'packages', 'weight'],
   'customs-clearance': ['arrival', 'documents', 'weight'],
-  'exhibition-event-logistics': ['eventName', 'venue', 'eventDates', 'returnTrip', 'weight', 'dimensions'],
+  'ata-carnet': ['eventName', 'venue', 'eventDates', 'returnTrip', 'weight', 'dimensions'],
 };
 const COMMON = ['fullName', 'company', 'email', 'mobile', 'service', 'shipmentType', 'origin', 'destination', 'cargoType', 'expectedDate', 'details'];
 
@@ -370,7 +370,7 @@ test('phones: floating buttons never cover the main buttons at the top or the li
   }, [selector, y]);
   for (const path of ['/', '/ar/', '/logistics', '/logistics/customs-clearance', '/ar/logistics/transportation', '/logistics/request-quote', '/travel', '/ar/travel', '/travel/guides/international-travel-checklist']) {
     await page.goto(path);
-    await expect.poll(() => covered(':is(.az-hero, .az-page-hero, .lg-hero, .tv-hero) .az-hero-actions .az-btn', 0), { message: `${path} top` }).toEqual([]);
+    await expect.poll(() => covered(':is(.az-hero, .az-page-hero, .lg-hero) .az-hero-actions .az-btn, .tv-gate .tv-gate-wa', 0), { message: `${path} top` }).toEqual([]);
     await expect.poll(() => covered('.az-footer-bottom :is(a, button)', 1e7), { message: `${path} end` }).toEqual([]);
   }
 });
@@ -382,7 +382,7 @@ test('homepage: the opening scene never keeps the other pictures waiting', async
   let arrive;
   const photo = new Promise(resolve => { arrive = resolve; });
   await page.route(/\/assets\/cinematic\/[dm]\/\d+\.webp$/, async route => { frames++; await new Promise(resolve => setTimeout(resolve, 250)); await route.continue().catch(() => {}); });
-  await page.route(/port-cranes-plain/, async route => { await photo; await route.continue().catch(() => {}); });
+  await page.route(/container-ship-green-sunset/, async route => { await photo; await route.continue().catch(() => {}); });
   const scrollTo = y => page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), y);
   const asked = async ms => { await page.waitForTimeout(500); const before = frames; await page.waitForTimeout(ms); return frames - before; };
   await page.goto('/');
@@ -401,4 +401,69 @@ test('homepage: the opening scene never keeps the other pictures waiting', async
   expect(await asked(1000), 'frames asked for when the scene is out of view').toBe(0);
   await page.locator('footer .brand-logo').evaluate(img => img.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await expect.poll(() => page.locator('footer .brand-logo').evaluate(img => img.complete && img.naturalWidth > 0), { message: 'footer logo' }).toBe(true);
+});
+
+for (const [locale, prefix] of [['en', ''], ['ar', '/ar']]) {
+  test(`WhatsApp button: a panel with both businesses and their own numbers (${locale})`, async ({ page }) => {
+    await simulate(page);
+    await page.goto(`${prefix}/travel`);
+    const button = page.locator('.az-wa');
+    const panel = page.locator('.az-wa-panel');
+    await expect(panel).toBeHidden();
+    await button.click();
+    await expect(panel).toBeVisible();
+    for (const [team, chat, call] of [['logistics', '966502260256', 'tel:+966583671739'], ['travel', '966543457665', 'tel:+966593567526']]) {
+      const links = await panel.locator(`[data-division="${team}"] a`).evaluateAll(l => l.map(a => a.getAttribute('href')));
+      expect(links[0]).toMatch(new RegExp(`^https://wa\\.me/${chat}\\?text=`));
+      expect(links[1]).toBe(call);
+      expect(links[2]).toMatch(/^mailto:/);
+    }
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+
+  test(`travel opening: a window fills in the boarding pass, which fills in the enquiry form (${locale})`, async ({ page }) => {
+    await simulate(page);
+    await page.goto(`${prefix}/travel`);
+    await expect(page.locator('h1')).toHaveCount(1);
+    const windows = page.locator('.tv-window');
+    await expect(windows).toHaveCount(9);
+    await windows.nth(4).click();
+    await expect(windows.nth(4)).toHaveAttribute('aria-pressed', 'true');
+    const pass = page.locator('.tv-pass');
+    await expect(pass.locator('[name=destination]')).toHaveValue('Malaysia');
+    await pass.locator('[name=departureCity]').fill('Jeddah');
+    await pass.locator('[name=travellers]').fill('4');
+    await pass.locator('button[type=submit]').click();
+    const form = page.locator('#travel-plan form');
+    await expect(form.locator('[name=destination]')).toHaveValue('Malaysia');
+    await expect(form.locator('[name=departureCity]')).toHaveValue('Jeddah');
+    await expect(page.locator('#travel-plan')).toBeInViewport();
+  });
+
+  test(`services menus: working links, one picture, no exhibition services (${locale})`, async ({ page, request, isMobile }) => {
+    await simulate(page);
+    await page.goto(prefix || '/');
+    if (isMobile) await page.locator('.az-menu-toggle').click();
+    for (const business of ['logistics', 'travel']) {
+      const menu = page.locator(`.az-mm-${isMobile ? 'mobile' : 'desktop'}.is-${business}`);
+      await menu.locator('.az-mm-trigger').click();
+      await expect(menu.locator('.az-mm-cta')).toBeVisible();
+      await expect.poll(() => menu.locator('.az-mm-picture > img').evaluate(i => i.naturalWidth)).toBeGreaterThan(300);
+      const hrefs = await menu.locator('.az-mm-link').evaluateAll(l => l.map(a => a.getAttribute('href')));
+      expect(hrefs.length).toBeGreaterThan(10);
+      expect(hrefs.filter(h => /exhibition/.test(h))).toEqual([]);
+      for (const h of hrefs) expect((await request.get(h.split('#')[0])).status(), h).toBe(200);
+      await page.keyboard.press('Escape');
+      await expect(menu.locator('.az-mm-trigger')).toBeFocused();
+    }
+  });
+}
+
+test('the former exhibition page leads to ATA Carnet', async ({ page }) => {
+  for (const prefix of ['', '/ar']) {
+    await page.goto(`${prefix}/logistics/exhibition-event-logistics`);
+    await expect(page).toHaveURL(new RegExp(`${prefix}/logistics/ata-carnet/?$`));
+  }
 });

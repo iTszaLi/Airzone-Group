@@ -8,7 +8,7 @@ export const pillarPaths = [
   '/logistics/transportation', '/logistics/warehousing',
   '/logistics/warehousing-riyadh', '/logistics/warehousing-dammam', '/logistics/warehousing-jeddah', '/logistics/warehousing-jubail',
   '/logistics/air-freight', '/logistics/sea-freight', '/logistics/container-destuffing',
-  '/logistics/exhibition-event-logistics', '/logistics/industries',
+  '/logistics/industries',
 ] as const;
 
 export const logisticsContentPaths = [

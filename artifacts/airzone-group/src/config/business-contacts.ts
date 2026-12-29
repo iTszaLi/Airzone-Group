@@ -34,6 +34,9 @@ export const logisticsQuickCall = { label: '+966 50 226 0256', href: 'tel:+96650
 /** Logistics phone shown only in the footer's "Logistics enquiries" block (owner request, 13 Oct 2026). */
 export const logisticsFooterPhone = { label: '058 367 1739', href: 'tel:0583671739' } as const;
 
+/** Logistics call number in the WhatsApp button's contact panel (from the owner's design, 29 Dec 2026). */
+export const logisticsPanelPhone = { label: '+966 58 367 1739', href: 'tel:+966583671739' } as const;
+
 export const businessContacts: {
   logistics: BusinessContact;
   travel: BusinessContact;

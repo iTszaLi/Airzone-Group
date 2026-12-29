@@ -72,7 +72,7 @@ export function CustomsForm({ variant = 'customs' }: { variant?: 'customs' | 'at
       company: String(f.get('company') || '').trim() || undefined,
       email: String(f.get('email')).trim(),
       mobile: String(f.get('mobile')).trim(),
-      service: ata ? 'ATA Carnet & exhibition cargo' : 'Customs clearance',
+      service: ata ? 'ATA Carnet' : 'Customs clearance',
       shipmentType: direction.type,
       origin: String(f.get('origin')).trim(),
       destination: String(f.get('destination')).trim(),

@@ -1,5 +1,5 @@
 import {
-  Truck, Container, PackageCheck, PackageOpen, ThermometerSnowflake, Stamp, Boxes, Plane, Ship, FileText, Compass, Earth, FileCheck2, Route,
+  Truck, Container, PackageCheck, PackageOpen, ThermometerSnowflake, Stamp, Boxes, Plane, Ship, FileText, Earth, FileCheck2, Route,
   type LucideIcon,
 } from 'lucide-react';
 import type { PhotoKey } from './photography';
@@ -82,13 +82,8 @@ export const serviceCatalog: CatalogEntry[] = [
   },
   {
     path: '/logistics/ata-carnet', group: 'trade', icon: FileText, photo: 'portCranes',
-    en: { name: 'ATA Carnet & exhibition cargo', short: 'Temporary admission of exhibition stands, samples and equipment, and re-export.' },
-    ar: { name: 'دفاتر ATA Carnet وشحنات المعارض', short: 'الإدخال المؤقت لأجنحة المعارض والعينات والمعدات ثم إعادة تصديرها.' },
-  },
-  {
-    path: '/logistics/exhibition-event-logistics', group: 'trade', icon: Compass, photo: 'exhibitionStand',
-    en: { name: 'Exhibition & trade show logistics', short: 'Freight, temporary admission, venue delivery and re-export for events.' },
-    ar: { name: 'لوجستيات المعارض والفعاليات', short: 'الشحن والإدخال المؤقت والتسليم في الموقع وإعادة التصدير للفعاليات.' },
+    en: { name: 'ATA Carnet', short: 'Temporary admission of samples, displays and professional equipment, and re-export.' },
+    ar: { name: 'دفاتر ATA Carnet', short: 'الإدخال المؤقت للعينات ومواد العرض والمعدات المهنية ثم إعادة تصديرها.' },
   },
 ];
 
@@ -104,6 +99,7 @@ export const serviceGroups: Record<ServiceGroup, { en: string; ar: string }> = {
 export const legacyRedirects: Record<string, string> = {
   '/logistics/road-transportation': '/logistics/gcc-transportation',
   '/logistics/project-cargo': '/logistics/heavy-transport',
+  '/logistics/exhibition-event-logistics': '/logistics/ata-carnet',
 };
 
 /** Saudi warehouse cities stated by the business. No street addresses are published. */

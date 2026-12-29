@@ -35,7 +35,7 @@ const C = {
     quote: 'Request a logistics quote', explore: 'Speak to our logistics team', place: 'Saudi Arabia · Serving the GCC', scroll: 'Scroll to explore',
     scene: 'A shipment’s journey: a container port, a truck on the open road and a warehouse aisle.',
     shots: ['Customs clearance at the port', 'Road transportation across Saudi Arabia & the GCC', 'Temperature-controlled warehousing'],
-    cuGroups: ['Import & export', 'Temporary imports & exhibitions', 'Product conformity & regulatory documents', 'Food, pharmaceutical & medical', 'Industrial, electrical & project cargo'],
+    cuGroups: ['Import & export', 'Temporary imports', 'Product conformity & regulatory documents', 'Food, pharmaceutical & medical', 'Industrial, electrical & project cargo'],
     frQuote: 'Request a quote',
     pillEyebrow: 'Three service pillars', pillTitle: 'More than trucking: customs, transport and storage in one plan.',
     pillars: [
@@ -45,13 +45,13 @@ const C = {
     ] as [string, string, string, string, PhotoKey][],
     featured: 'Flagship service',
     cuEyebrow: 'Customs clearance', cuTitle: 'Customs clearance & documentation support for complex shipments',
-    cuText: 'From commercial imports and exports to regulated products, exhibition equipment, temporary imports and specialised cargo, Airzone Logistics helps businesses navigate shipment documentation and coordinate customs procedures in Saudi Arabia.',
+    cuText: 'From commercial imports and exports to regulated products, temporary imports and specialised cargo, Airzone Logistics helps businesses navigate shipment documentation and coordinate customs procedures in Saudi Arabia.',
     cuButtons: [['Request customs clearance', '/logistics/customs-clearance#customs-quote'], ['Check shipment documentation', '/logistics/customs-documentation#doc-checker'], ['Request ATA Carnet assistance', '/logistics/ata-carnet'], ['Speak to our customs team', '/contact']],
     branches: [
       ['Import customs clearance', '/logistics/customs-clearance#import'], ['Export customs clearance', '/logistics/customs-clearance#export'],
       ['SABER & product conformity', '/logistics/customs-documentation#saber'], ['SASO & IEC/IECEE documentation', '/logistics/customs-documentation#iecee'],
       ['SFDA-regulated shipments', '/logistics/customs-documentation#sfda'], ['GACA & aviation-related cargo', '/logistics/customs-documentation#gaca'],
-      ['ATA Carnet & temporary imports', '/logistics/ata-carnet'], ['Exhibition & event cargo', '/logistics/exhibition-event-logistics'],
+      ['ATA Carnet', '/logistics/ata-carnet'], ['Temporary imports', '/logistics/ata-carnet#what'],
       ['Food & beverage shipments', '/logistics/customs-clearance#food'], ['Pharmaceutical & medical device shipments', '/logistics/customs-clearance#pharma'],
       ['Industrial machinery & project cargo', '/logistics/customs-clearance#machinery'], ['Electrical & electronic products', '/logistics/customs-clearance#electrical'],
       ['Specialised & restricted cargo assessment', '/logistics/customs-clearance#chemicals'], ['Customs documentation assistance', '/logistics/customs-documentation#documents'],
@@ -71,7 +71,7 @@ const C = {
     whText: 'Airzone Group provides temperature-controlled warehousing services across Riyadh, Dammam, Jeddah and Jubail, with 24/7 operations.',
     whNote: 'Temperature ranges, space and handling services vary by location and are confirmed for your requirement.',
     whOps: '24/7 operations', whTemp: 'Temperature-controlled', whCta: 'Warehousing details',
-    frEyebrow: 'Specialist services', frTitle: 'Air freight, sea freight, exhibitions and cargo handling.',
+    frEyebrow: 'Specialist services', frTitle: 'Air freight, sea freight and cargo handling.',
     frText: 'Specialist services connected to the three pillars, customs clearance, transportation and warehousing, so each part of the shipment follows one plan.',
     frNote: 'Airzone Group provides customs support and coordination, working with licensed customs brokers where required. It is not a customs authority, and clearance outcomes and timings are subject to official procedures.',
     details: 'Service details',
@@ -109,7 +109,7 @@ const C = {
     quote: 'اطلب عرض سعر لوجستي', explore: 'تحدث إلى فريق الخدمات اللوجستية', place: 'المملكة العربية السعودية · نخدم دول الخليج', scroll: 'مرّر للاستكشاف',
     scene: 'رحلة شحنة: ميناء حاويات وشاحنة على الطريق وممر في مستودع.',
     shots: ['التخليص الجمركي في الميناء', 'النقل البري في المملكة ودول الخليج', 'تخزين متحكم بحرارته'],
-    cuGroups: ['الاستيراد والتصدير', 'الإدخال المؤقت والمعارض', 'مطابقة المنتجات والمستندات التنظيمية', 'الأغذية والأدوية والأجهزة الطبية', 'الشحنات الصناعية والكهربائية والمشاريع'],
+    cuGroups: ['الاستيراد والتصدير', 'الإدخال المؤقت', 'مطابقة المنتجات والمستندات التنظيمية', 'الأغذية والأدوية والأجهزة الطبية', 'الشحنات الصناعية والكهربائية والمشاريع'],
     frQuote: 'اطلب عرض سعر',
     pillEyebrow: 'ثلاث ركائز للخدمة', pillTitle: 'أكثر من مجرد نقل: الجمارك والنقل والتخزين في خطة واحدة.',
     pillars: [
@@ -119,13 +119,13 @@ const C = {
     ] as [string, string, string, string, PhotoKey][],
     featured: 'الخدمة الرئيسية',
     cuEyebrow: 'التخليص الجمركي', cuTitle: 'التخليص الجمركي ودعم المستندات للشحنات المعقدة',
-    cuText: 'من الواردات والصادرات التجارية إلى المنتجات الخاضعة للتنظيم ومعدات المعارض والإدخال المؤقت والشحنات المتخصصة، تساعد إيرزون للخدمات اللوجستية الشركات على التعامل مع مستندات الشحنات وتنسيق الإجراءات الجمركية في المملكة.',
+    cuText: 'من الواردات والصادرات التجارية إلى المنتجات الخاضعة للتنظيم والإدخال المؤقت والشحنات المتخصصة، تساعد إيرزون للخدمات اللوجستية الشركات على التعامل مع مستندات الشحنات وتنسيق الإجراءات الجمركية في المملكة.',
     cuButtons: [['اطلب خدمة التخليص الجمركي', '/logistics/customs-clearance#customs-quote'], ['تحقق من مستندات شحنتك', '/logistics/customs-documentation#doc-checker'], ['اطلب المساعدة في دفتر ATA Carnet', '/logistics/ata-carnet'], ['تحدث إلى فريق الجمارك', '/contact']],
     branches: [
       ['التخليص الجمركي للواردات', '/logistics/customs-clearance#import'], ['التخليص الجمركي للصادرات', '/logistics/customs-clearance#export'],
       ['سابر ومطابقة المنتجات', '/logistics/customs-documentation#saber'], ['مستندات الهيئة السعودية للمواصفات وIEC/IECEE', '/logistics/customs-documentation#iecee'],
       ['الشحنات الخاضعة للهيئة العامة للغذاء والدواء', '/logistics/customs-documentation#sfda'], ['الطيران المدني والشحنات المرتبطة بالطيران', '/logistics/customs-documentation#gaca'],
-      ['دفاتر ATA Carnet والإدخال المؤقت', '/logistics/ata-carnet'], ['شحنات المعارض والفعاليات', '/logistics/exhibition-event-logistics'],
+      ['دفاتر ATA Carnet', '/logistics/ata-carnet'], ['الإدخال المؤقت', '/logistics/ata-carnet#what'],
       ['شحنات الأغذية والمشروبات', '/logistics/customs-clearance#food'], ['شحنات الأدوية والأجهزة الطبية', '/logistics/customs-clearance#pharma'],
       ['المعدات الصناعية وشحنات المشاريع', '/logistics/customs-clearance#machinery'], ['المنتجات الكهربائية والإلكترونية', '/logistics/customs-clearance#electrical'],
       ['تقييم الشحنات المتخصصة والمقيدة', '/logistics/customs-clearance#chemicals'], ['المساعدة في المستندات الجمركية', '/logistics/customs-documentation#documents'],
@@ -145,7 +145,7 @@ const C = {
     whText: 'تقدم مجموعة إيرزون خدمات تخزين متحكم بحرارته في الرياض والدمام وجدة والجبيل، مع عمليات على مدار الساعة.',
     whNote: 'تختلف نطاقات الحرارة والمساحة وخدمات المناولة حسب الموقع وتُؤكَّد وفق متطلباتك.',
     whOps: 'عمليات على مدار الساعة', whTemp: 'متحكم بالحرارة', whCta: 'تفاصيل التخزين',
-    frEyebrow: 'خدمات متخصصة', frTitle: 'الشحن الجوي والبحري والمعارض ومناولة البضائع.',
+    frEyebrow: 'خدمات متخصصة', frTitle: 'الشحن الجوي والبحري ومناولة البضائع.',
     frText: 'خدمات متخصصة مرتبطة بالركائز الثلاث، التخليص الجمركي والنقل والتخزين، لتسير أجزاء الشحنة كلها وفق خطة واحدة.',
     frNote: 'تقدم مجموعة إيرزون دعماً وتنسيقاً جمركياً بالتعاون مع مخلصين جمركيين مرخّصين عند الحاجة، وليست جهة جمركية، وتخضع نتائج التخليص ومدده للإجراءات الرسمية.',
     details: 'تفاصيل الخدمة',
@@ -179,7 +179,7 @@ const C = {
 
 const freightMain: [string, PhotoKey][] = [
   ['/logistics/air-freight', 'airCargoLoader'], ['/logistics/sea-freight', 'containerShipSunset'],
-  ['/logistics/exhibition-event-logistics', 'exhibitionStand'], ['/logistics/container-destuffing', 'containerYard'],
+  ['/logistics/container-destuffing', 'containerYard'],
 ];
 const freightMore: [string, typeof Earth][] = [
   ['/logistics/freight-forwarding', Boxes], ['/logistics/import-export', Earth], ['/logistics/customs-documentation', FileCheck2], ['/logistics/ata-carnet', FileText],

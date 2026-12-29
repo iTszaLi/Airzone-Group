@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Clock, Compass, ListChecks, Mail, MapPin, MessageCircle, Phone, Plus, Scale,
+  ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Clock, Compass, ListChecks, Mail, MapPin, MessageCircle, Phone, Plus, Scale,
 } from 'lucide-react';
 import { Link, useLocale } from '@/site/locale';
 import { Layout } from '@/components/layout/Layout';
@@ -11,8 +11,7 @@ import { TravelForm, presetTravelForm } from '@/components/forms/TravelForm';
 import { riyadhOffice } from '@/config/office-locations';
 import { goToTravelForm } from '@/components/layout/QuoteCta';
 import { TravelCta, useTravelWhatsApp } from '@/components/travel/TravelCta';
-import { TravelScene } from '@/components/travel/TravelScene';
-import { TripPlanner } from '@/components/travel/TripPlanner';
+import { BoardingPass } from '@/components/travel/BoardingPass';
 import { TravelSubnav } from '@/components/travel/TravelSubnav';
 import { analyticsEvent } from '@/analytics/runtime';
 import { businessContacts } from '@/config/business-contacts';
@@ -23,14 +22,8 @@ const offerDestination: Record<string, string> = { maldives: 'Maldives', turkiye
 
 const C = {
   en: {
-    crumbs: ['Home', 'Travel & Tourism'],
     eyebrow: 'Airzone Travel & Tourism',
-    h1: 'Travel, thoughtfully brought together.',
-    lead: 'Thoughtfully planned holidays and business travel, from the first idea to your return.',
-    sub: 'We coordinate flights, stays, transfers and experiences with clear options, so you can travel with confidence.',
-    wa: 'Plan your trip on WhatsApp', plan: 'Plan your trip', offersCta: 'Explore our offers',
-    scroll: 'Ready for takeoff? Scroll down to begin your journey.',
-    scene: 'A commercial airliner flies over a tropical island and turquoise lagoon through scattered clouds.',
+    wa: 'Plan your trip on WhatsApp', plan: 'Plan your trip',
     facts: [
       ['Riyadh', 'Travel office in Al Malaz'],
       ['Holidays & business', 'Leisure and corporate travel planning'],
@@ -87,14 +80,8 @@ const C = {
     waOffer: (name: string, nights: string) => `Hello Airzone Travel & Tourism, I would like details of the ${name} offer (${nights}).`,
   },
   ar: {
-    crumbs: ['الرئيسية', 'السفر والسياحة'],
     eyebrow: 'إيرزون للسفر والسياحة',
-    h1: 'سفر يجتمع بعناية.',
-    lead: 'عطلات وسفر أعمال مخطط بعناية، من الفكرة الأولى حتى عودتك.',
-    sub: 'ننسّق الرحلات الجوية والإقامة والتنقلات والتجارب بخيارات واضحة، لتسافر بثقة.',
-    wa: 'خطط لرحلتك عبر واتساب', plan: 'خطط لرحلتك', offersCta: 'استكشف عروضنا',
-    scroll: 'مستعد للإقلاع؟ مرّر لأسفل لتبدأ رحلتك.',
-    scene: 'طائرة ركاب تحلق فوق جزيرة استوائية وبحيرة فيروزية بين سحب متفرقة.',
+    wa: 'خطط لرحلتك عبر واتساب', plan: 'خطط لرحلتك',
     facts: [
       ['الرياض', 'مكتب السفر في حي الملز'],
       ['العطلات والأعمال', 'تخطيط السفر الترفيهي وسفر الشركات'],
@@ -231,22 +218,8 @@ export function TravelLanding() {
   const tc = businessContacts.travel;
   const wa = useTravelWhatsApp();
   return <Layout closingCta={false}>
-    {/* Hero: the cinematic flight (TravelScene) behind the travel copy */}
-    <TravelScene label={c.scene} cue={<a href="#tv-planner" className="tv-scroll"><span>{c.scroll}</span><ArrowDown size={16} aria-hidden="true" /></a>}>
-      <div className="az-container tv-hero-inner">
-        <Breadcrumbs light items={[{ href: '/', label: c.crumbs[0] }, { label: c.crumbs[1] }]} />
-        <p className="az-eyebrow az-eyebrow-light" data-hero-item="eyebrow">{c.eyebrow}</p>
-        <h1 id="tv-hero-title"><SplitWords text={c.h1} start={1} /></h1>
-        <p className="tv-hero-lead" data-hero-item="text">{c.lead}</p>
-        <p className="tv-hero-sub" data-hero-item="text">{c.sub}</p>
-        <div className="az-hero-actions">
-          <TravelCta className="az-btn az-btn-primary az-btn-lg" message={c.waHello} waLabel={<><MessageCircle size={18} aria-hidden="true" />{c.wa}</>} fallbackLabel={c.plan} fallbackHref="#travel-plan" icon={<ArrowRight size={17} aria-hidden="true" className="az-flip" />} />
-          <a href="#offers" className="az-btn az-btn-outline-light az-btn-lg" data-hero-item="cta">{c.offersCta}</a>
-        </div>
-      </div>
-    </TravelScene>
-
-    <TripPlanner />
+    {/* Opening: the boarding pass is the trip planner */}
+    <BoardingPass />
 
     {/* Credibility (verified facts only) */}
     <section id="tv-facts" className="tv-facts" aria-label={c.eyebrow}>

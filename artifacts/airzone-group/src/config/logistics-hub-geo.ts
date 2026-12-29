@@ -23,8 +23,8 @@ export const hubFaqs: { q: L; a: L }[] = [
   {
     q: { en: 'What does Airzone Logistics do?', ar: 'ما الخدمات التي تقدمها إيرزون للخدمات اللوجستية؟' },
     a: {
-      en: 'Airzone Logistics Services Est, part of Airzone Group, provides customs clearance support, road and heavy transportation, temperature-controlled warehousing, air and sea freight coordination and exhibition logistics for businesses in Saudi Arabia, with road transportation across the GCC. Local delivery runs under the Dayana name.',
-      ar: 'تقدم مؤسسة إيرزون للخدمات اللوجستية، إحدى شركات مجموعة إيرزون، دعم التخليص الجمركي والنقل البري والثقيل والتخزين المتحكم بحرارته وتنسيق الشحن الجوي والبحري ولوجستيات المعارض للشركات في المملكة العربية السعودية، مع نقل بري عبر دول الخليج. ويتم التوصيل المحلي تحت اسم Dayana.',
+      en: 'Airzone Logistics Services Est, part of Airzone Group, provides customs clearance support, road and heavy transportation, temperature-controlled warehousing, and air and sea freight coordination for businesses in Saudi Arabia, with road transportation across the GCC. Local delivery runs under the Dayana name.',
+      ar: 'تقدم مؤسسة إيرزون للخدمات اللوجستية، إحدى شركات مجموعة إيرزون، دعم التخليص الجمركي والنقل البري والثقيل والتخزين المتحكم بحرارته وتنسيق الشحن الجوي والبحري للشركات في المملكة العربية السعودية، مع نقل بري عبر دول الخليج. ويتم التوصيل المحلي تحت اسم Dayana.',
     },
   },
   {

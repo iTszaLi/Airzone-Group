@@ -147,53 +147,38 @@ html[dir='rtl'] .az-brand-plate { transform-origin: 100% 0; }
 .az-nav-actions { display: flex; align-items: center; gap: 10px; }
 .az-menu-toggle { display: none; width: 46px; height: 46px; border-radius: 10px; border: 1.5px solid var(--az-line-strong); background: #fff; color: var(--az-navy-900); cursor: pointer; place-items: center; }
 
-/* Services mega menu */
-.az-mm { position: static; display: flex; align-items: center; height: 100%; }
+/* Services menus (ServicesMenu.tsx): one per business; clear text columns on navy and one large picture. */
+.az-mm { position: static; display: flex; align-items: center; height: 100%; --mm-accent: #8dbbff; }
+.az-mm.is-travel { --mm-accent: #ffae80; }
 .az-mm-chev { transition: transform .25s var(--az-ease); }
 .az-mm.is-open .az-mm-chev { transform: rotate(180deg); }
-.az-mm-desktop .az-mm-panel { position: absolute; top: 100%; inset-inline: 0; margin-top: 1px; background: #fff; border: 1px solid var(--az-line); border-top: 0; border-radius: 0 0 var(--az-radius-lg) var(--az-radius-lg); box-shadow: 0 30px 60px -30px rgba(11, 37, 69, .45); padding: 28px; visibility: hidden; opacity: 0; }
-.az-mm-grid { display: grid; grid-template-columns: 1.15fr .9fr 1fr 1fr; gap: 28px; }
-.az-mm-heading { margin: 0 0 12px; font: 700 12px/1.2 var(--az-body); letter-spacing: .14em; text-transform: uppercase; color: var(--az-muted); }
-html[dir='rtl'] .az-mm-heading { letter-spacing: 0; font-size: 13px; }
-.az-mm-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.az-mm-link { display: flex; align-items: flex-start; gap: 12px; padding: 10px; border-radius: 12px; color: var(--az-ink); text-decoration: none; transition: background .2s; }
-.az-mm-link:hover, .az-mm-link[aria-current='page'] { background: var(--az-blue-50); }
-.az-mm-link b { display: block; font-size: 15px; font-weight: 650; line-height: 1.35; }
-.az-mm-link small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: var(--az-muted); }
-.az-mm-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--az-blue-50); color: var(--az-blue-600); }
-.az-mm-link:hover .az-mm-icon { background: var(--az-blue-600); color: #fff; }
-.az-mm-all { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 10px; font-weight: 650; color: var(--az-navy-900); text-decoration: none; }
-.az-mm-all:hover { background: var(--az-surface); color: var(--az-blue-600); }
-/* Two zones: Airzone Logistics (three columns and its key pages) and Airzone Travel & Tourism (its own card, blue accent). */
-.az-mm-zones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 290px); gap: 24px; }
-.az-mm-zone-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--az-line); }
-.az-mm-zone-title { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 700 13px/1.2 var(--az-body); letter-spacing: .12em; text-transform: uppercase; color: var(--az-navy-900); }
-.az-mm-zone-title svg { color: var(--az-orange-700); }
-html[dir='rtl'] .az-mm-zone-title { letter-spacing: 0; font-size: 14px; }
-.az-mm-zone-all { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 14px; font-weight: 650; color: var(--az-blue-600); text-decoration: none; }
-.az-mm-zone-all:hover { text-decoration: underline; text-underline-offset: 4px; }
-.az-mm-zone .az-mm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.az-mm-zone .az-mm-link { align-items: center; }
-/* Desktop: the eight customs & freight services take a double column, so the panel stays about half as tall. */
-.az-mm-desktop .az-mm-zone.is-logistics .az-mm-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
-.az-mm-desktop .az-mm-zone.is-logistics .az-mm-col:first-child ul { grid-template-columns: 1fr 1fr; column-gap: 10px; }
-/* Never taller than the screen below the header: it scrolls inside if it has to (the header is fixed on some pages). */
-.az-mm-desktop .az-mm-panel { max-height: calc(100dvh - var(--az-header-h) - 12px); overflow-y: auto; overscroll-behavior: contain; }
-.az-mm-desktop .az-mm-zone.is-logistics { display: flex; flex-direction: column; }
-.az-mm-foot { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--az-line); }
-.az-mm-desktop .az-mm-foot { margin-top: auto; }
-.az-mm-foot .az-mm-all { gap: 8px; padding: 8px 12px; }
-.az-mm-zone.is-travel { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; border: 1px solid #d8e4f8; background: linear-gradient(180deg, #eef3fc 0%, #fff 72%); }
-.az-mm-travel-head { display: flex; align-items: center; gap: 12px; padding: 2px 4px 14px; margin-bottom: 6px; border-bottom: 1px solid #d8e4f8; color: var(--az-ink); text-decoration: none; }
-.az-mm-travel-head b { display: block; font: 700 15px/1.3 var(--az-head); }
-.az-mm-travel-head small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--az-muted); }
-.az-mm-travel-head:hover b { color: var(--az-blue-600); }
-.az-mm-zone.is-travel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.az-mm-zone.is-travel .az-mm-link { align-items: center; padding: 8px 10px; }
-.az-mm-zone.is-travel .az-mm-icon { background: #dfe9fa; color: #1c4fae; }
-.az-mm-zone.is-travel .az-mm-link:hover, .az-mm-zone.is-travel .az-mm-link[aria-current='page'] { background: #eef3fc; }
-.az-mm-zone.is-travel .az-mm-link:hover .az-mm-icon { background: #1c4fae; color: #fff; }
-.az-mm-zone.is-travel > .az-mm-all { margin-top: auto; }
+.az-mm-panel { background: var(--az-navy-950); color: #fff; }
+.az-mm-desktop .az-mm-panel { position: absolute; top: 100%; inset-inline: 0; margin-top: 1px; padding: 30px 32px; border: 1px solid rgba(156, 194, 255, .18); border-radius: 0 0 26px 26px; box-shadow: 0 34px 60px -28px rgba(6, 26, 51, .75); visibility: hidden; opacity: 0; max-height: calc(100dvh - var(--az-header-h) - 12px); overflow-y: auto; overscroll-behavior: contain; }
+.az-mm-inner { display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 25vw, 310px); gap: 36px; }
+.az-mm-text { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-width: 0; }
+.az-mm-cols { display: grid; grid-template-columns: 2.1fr 1fr 1fr; gap: 28px; }
+.az-mm.is-travel .az-mm-cols { grid-template-columns: 2.1fr 1fr; }
+.az-mm-heading { margin: 0 0 8px; font: 650 15px/1.3 var(--az-body); color: var(--mm-accent); }
+.az-mm-col ul { list-style: none; margin: 0; padding: 0; }
+.az-mm-col.is-wide ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+.az-mm-link { display: flex; align-items: flex-start; min-height: 46px; padding-block: 11px; font: 650 17px/1.3 var(--az-head); color: #fff; text-decoration: none; transition: color .18s; }
+.az-mm-link:hover, .az-mm-link[aria-current='page'] { color: var(--mm-accent); }
+.az-mm-panel a:focus-visible { outline: 3px solid var(--mm-accent); outline-offset: 2px; border-radius: 6px; }
+.az-mm-more { display: flex; flex-wrap: wrap; gap: 0 26px; padding-top: 8px; border-top: 1px solid rgba(156, 194, 255, .18); }
+.az-mm-more a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #c3d6f5; text-decoration: none; }
+.az-mm-more a:hover, .az-mm-more a[aria-current='page'] { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+.az-mm-picture { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-height: 264px; padding: 16px; border-radius: 22px; background: #12315a; }
+.az-mm-picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.az-mm.is-logistics .az-mm-picture > img { object-position: 74% 50%; }
+.az-mm.is-travel .az-mm-picture > img { object-position: 50% 50%; }
+.az-mm-plate { position: relative; overflow: hidden; border-radius: 14px; background: var(--az-navy-950); box-shadow: 0 10px 24px -10px rgba(6, 26, 51, .7); }
+.az-mm-plate .brand-logo { display: block; width: 76px; height: auto; }
+.az-mm-plate.is-text { padding: 12px 16px; background: #fff; color: var(--az-navy-900); font: 700 15px/1.3 var(--az-head); }
+.az-mm-cta { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #1d63e0; color: #fff; font: 700 16px/1 var(--az-body); text-decoration: none; box-shadow: 0 10px 22px -10px rgba(6, 26, 51, .7); transition: background-color .2s; }
+.az-mm-cta:hover { background: #1550bd; }
+.az-mm.is-travel .az-mm-cta { background: #ff7a33; color: #1c0d02; }
+.az-mm.is-travel .az-mm-cta:hover { background: #ff935a; }
+@media (max-width: 1279px) { .az-mm-desktop .az-mm-inner { gap: 26px; } .az-mm-desktop .az-mm-link { font-size: 16px; } .az-mm-desktop .az-mm-cols, .az-mm-desktop .is-wide ul { column-gap: 20px; } }
 
 /* Mobile navigation */
 .az-mobile-nav { position: absolute; top: 100%; inset-inline: 0; max-height: calc(100dvh - var(--az-header-h)); overflow-y: auto; background: #fff; border-bottom: 1px solid var(--az-line); box-shadow: 0 30px 50px -30px rgba(11, 37, 69, .5); visibility: hidden; opacity: 0; }
@@ -201,11 +186,11 @@ html[dir='rtl'] .az-mm-zone-title { letter-spacing: 0; font-size: 14px; }
 .az-mobile-nav .az-nav-link { min-height: 54px; padding: 0 4px; font-size: 17px; border-bottom: 1px solid var(--az-line); border-radius: 0; justify-content: space-between; width: 100%; }
 .az-mobile-nav .az-nav-link::after { display: none; }
 .az-mm-mobile { display: block; height: auto; }
-.az-mm-mobile .az-mm-panel { overflow: hidden; height: 0; visibility: hidden; }
-.az-mm-mobile .az-mm-grid { grid-template-columns: 1fr; gap: 14px; padding: 12px 0 16px; }
-.az-mm-mobile .az-mm-zones { grid-template-columns: 1fr; gap: 16px; padding: 10px 0 16px; }
-.az-mm-mobile .az-mm-zone .az-mm-grid { grid-template-columns: 1fr; gap: 14px; padding: 0; }
-.az-mm-mobile .az-mm-zone-head { flex-wrap: wrap; gap: 4px 16px; }
+.az-mm-mobile .az-mm-panel { overflow: hidden; height: 0; visibility: hidden; border-radius: 18px; }
+.az-mm-mobile .az-mm-inner { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+.az-mm-mobile .az-mm-cols, .az-mm-mobile.is-travel .az-mm-cols { grid-template-columns: 1fr; gap: 16px; }
+.az-mm-mobile .az-mm-col.is-wide ul { grid-template-columns: 1fr; }
+.az-mm-mobile .az-mm-picture { min-height: 210px; }
 .az-mobile-cta { display: grid; gap: 12px; margin-top: 20px; }
 .az-mobile-cta .az-btn { width: 100%; white-space: normal; }
 .az-mobile-lang { justify-content: center; margin-top: 6px; }
@@ -744,7 +729,6 @@ main [id] { scroll-margin-top: 104px; }
   .az-nav-desktop .az-nav-link::after { inset-inline: 11px; }
   .az-track { padding-inline: 13px; }
   .az-track span { display: none; }
-  .az-mm-zones { grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; }
 }
 @media (max-width: 1023px) {
   .az-nav-desktop { display: none; }
@@ -870,8 +854,8 @@ html[dir='rtl'] .az-div-head h2 { letter-spacing: 0; line-height: 1.35; }
 /* The photo melts into the card. The navy blue behind it is what shows for the moment before it has loaded. */
 .az-div-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(160deg, #1b4a86, var(--div-surface)); }
 .az-div-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--az-ease); }
-.az-div-logistics .az-div-img { object-position: 50% 34%; }
-.az-div-travel .az-div-img { object-position: 50% 60%; }
+.az-div-logistics .az-div-img { object-position: 50% 45%; }
+.az-div-travel .az-div-img { object-position: 50% 55%; }
 .az-div-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(13, 38, 68, 0) 58%, rgba(13, 38, 68, .55) 84%, var(--div-surface) 100%); }
 .az-div-body { flex: 1; display: flex; flex-direction: column; padding: 10px clamp(20px, 5.4cqi, 34px) clamp(22px, 5.4cqi, 32px); }
 .az-div-body h3 { margin: 0; font: 700 clamp(22px, 2.1vw, 29px)/1.2 var(--az-head); letter-spacing: .01em; text-transform: uppercase; color: #fff; }
@@ -964,7 +948,7 @@ html[dir='rtl'] .az-div-body h3 { letter-spacing: 0; line-height: 1.4; }
 
 /* ── Header: always on screen, blending with what is behind it ──
    Header.tsx sets the state on .az-header:
-   data-overlay  homepage, /logistics, /travel: the header floats over the hero (position: fixed).
+   data-overlay  homepage, /logistics: the header floats over the hero (position: fixed).
    data-lift     scrolled past 40px: the announcement strip slides away and only the bar stays.
    The bar is white on every page, so the navy logo plate always stands out. */
 :root { --az-nav-h: 78px; --az-strip-h: 36px; }
@@ -980,26 +964,10 @@ html[dir='rtl'] .az-div-body h3 { letter-spacing: 0; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .az-header, .az-brand-plate { transition: none; } }
 
 /* ══ Airzone Travel & Tourism landing (/travel) ══
-   Editorial layout: cinematic hero, verified-facts strip, offers, service rows,
+   Editorial layout: boarding-pass opening, verified-facts strip, offers, service rows,
    travel styles, planning timeline, brand story, destination track, FAQ,
    ticket-style enquiry and a closing scene. Reveals use the shared useMotion
    data attributes, so they rebuild correctly after language switches. */
-.tv-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(920px, calc(100svh - var(--az-header-h))); background: var(--az-navy-950); color: #fff; }
-.tv-hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-.tv-hero-media img { width: 100%; height: 108%; object-fit: cover; object-position: 50% 40%; display: block; translate: 0 var(--py, 0%); }
-.tv-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 26, 51, .88) 0%, rgba(6, 26, 51, .62) 38%, rgba(6, 26, 51, .1) 72%), linear-gradient(0deg, rgba(6, 26, 51, .85) 0%, rgba(6, 26, 51, 0) 45%); }
-html[dir='rtl'] .tv-hero::before { background: linear-gradient(270deg, rgba(6, 26, 51, .88) 0%, rgba(6, 26, 51, .62) 38%, rgba(6, 26, 51, .1) 72%), linear-gradient(0deg, rgba(6, 26, 51, .85) 0%, rgba(6, 26, 51, 0) 45%); }
-.tv-hero-inner { padding-block: clamp(40px, 7vw, 96px) clamp(96px, 11vw, 140px); }
-.tv-hero .az-crumbs { margin-bottom: clamp(20px, 4vw, 40px); }
-.tv-hero h1 { margin: 10px 0 0; font: 700 clamp(40px, 6.2vw, 86px)/1.02 var(--az-head); letter-spacing: -.035em; max-width: 13ch; text-wrap: balance; color: #fff; }
-html[dir='rtl'] .tv-hero h1 { letter-spacing: 0; line-height: 1.25; }
-.tv-hero-lead { margin: 24px 0 0; max-width: 620px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: #eef3f9; }
-.tv-hero-sub { margin: 12px 0 0; max-width: 600px; font-size: 16px; line-height: 1.7; color: #c3d0de; }
-.tv-scroll { position: absolute; inset-inline: 0; bottom: 24px; margin-inline: auto; width: max-content; max-width: calc(100% - 32px); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #d5e1ee; font-size: 13px; letter-spacing: .06em; text-decoration: none; }
-html[dir='rtl'] .tv-scroll { letter-spacing: 0; }
-.tv-scroll svg { flex: none; }
-.tv-scroll:hover { color: #fff; }
-
 .tv-facts { border-bottom: 1px solid var(--az-line); background: #fff; }
 .tv-facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 auto; }
 .tv-facts-grid > div { padding: 28px 24px; border-inline-start: 1px solid var(--az-line); }
@@ -1171,13 +1139,10 @@ html[dir='rtl'] .tv-final h2 { letter-spacing: 0; line-height: 1.35; }
   .tv-ticket-stub > span:first-child, .tv-ticket-code { display: none; }
   .tv-facts-grid > div { padding: 20px 14px; }
   .tv-dest-controls .az-text-link { margin-inline-start: 0; width: 100%; }
-  .tv-scroll { font-size: 12px; }
   .tv-faq-a p { padding-inline-start: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tv-scroll svg { animation: tv-bob 2.4s ease-in-out infinite; }
 }
-@keyframes tv-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
 /* ══ Airzone Group logistics hub (/logistics) ══
    Cinematic hero, numbered service strip, flagship transportation composition,
@@ -1240,7 +1205,7 @@ html[dir='rtl'] :is(.lg-tr-body, .lg-tr-card-body) h3 { letter-spacing: 0; line-
 .lg-wh-tag { grid-area: tag; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 650; color: var(--az-orange-300); }
 .lg-wh-note { margin: 18px 0 22px; font-size: 14px; color: #9fb3c8; line-height: 1.6; }
 
-.lg-fr-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 24px); }
+.lg-fr-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); }
 .lg-fr-card { display: flex; flex-direction: column; min-width: 0; }
 .lg-fr-media { overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 3; background: var(--az-surface); }
 .lg-fr-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--az-ease); }
@@ -1292,6 +1257,7 @@ html[dir='rtl'] .lg-fleet-line { letter-spacing: 0; text-transform: none; }
 
 @media (max-width: 1100px) {
   .lg-fr-grid { grid-template-columns: repeat(2, 1fr); }
+  .lg-fr-grid > :nth-child(3):last-child { grid-column: 1 / -1; }
   .lg-fr-more { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {
@@ -1630,14 +1596,14 @@ html[dir='rtl'] .ab-nav .ab-nav-title { letter-spacing: 0; text-transform: none;
    Words rise in sequence, supporting copy and CTAs follow, a navy mask slides
    away to unveil the photograph while it settles. Skipped for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .az-hero .az-w > span, .az-cine-copy .az-w > span, .tv-hero .az-w > span, .lg-hero .az-w > span, .az-page-hero .az-w > span { animation: az-rise .95s var(--az-ease) backwards; animation-delay: calc(140ms + var(--i, 0) * 60ms); }
-  :is(.az-hero, .az-cine-copy, .tv-hero, .lg-hero, .az-page-hero) [data-hero-item] { animation: az-fade-up .85s var(--az-ease) backwards; animation-delay: var(--d, .5s); }
-  :is(.az-hero, .az-cine-copy, .tv-hero, .lg-hero, .az-page-hero) [data-hero-item='eyebrow'] { --d: .05s; }
+  .az-hero .az-w > span, .az-cine-copy .az-w > span, .tv-gate .az-w > span, .lg-hero .az-w > span, .az-page-hero .az-w > span { animation: az-rise .95s var(--az-ease) backwards; animation-delay: calc(140ms + var(--i, 0) * 60ms); }
+  :is(.az-hero, .az-cine-copy, .tv-gate, .lg-hero, .az-page-hero) [data-hero-item] { animation: az-fade-up .85s var(--az-ease) backwards; animation-delay: var(--d, .5s); }
+  :is(.az-hero, .az-cine-copy, .tv-gate, .lg-hero, .az-page-hero) [data-hero-item='eyebrow'] { --d: .05s; }
   /* The lead is often the largest text on a phone (the LCP element). It stays fully visible from the first
      frame (a fade from 0 delays the browser's LCP) and only nudges up into place. */
-  :is(.az-hero, .az-cine-copy, .tv-hero, .lg-hero, .az-page-hero) [data-hero-item='text'] { animation: az-nudge-up .7s var(--az-ease) .05s backwards; }
-  :is(.az-hero, .az-cine-copy, .tv-hero, .lg-hero, .az-page-hero) [data-hero-item='cta'] { --d: .3s; }
-  :is(.az-hero, .az-cine-copy, .tv-hero, .lg-hero, .az-page-hero) [data-hero-item='cta'] + [data-hero-item='cta'] { --d: .36s; }
+  :is(.az-hero, .az-cine-copy, .tv-gate, .lg-hero, .az-page-hero) [data-hero-item='text'] { animation: az-nudge-up .7s var(--az-ease) .05s backwards; }
+  :is(.az-hero, .az-cine-copy, .tv-gate, .lg-hero, .az-page-hero) [data-hero-item='cta'] { --d: .3s; }
+  :is(.az-hero, .az-cine-copy, .tv-gate, .lg-hero, .az-page-hero) [data-hero-item='cta'] + [data-hero-item='cta'] { --d: .36s; }
   .az-svc-strip [data-hero-item='aside'] { --d: .9s; }
   .az-svc-strip [data-hero-item='aside']:nth-child(2) { --d: .98s; }
   .az-svc-strip [data-hero-item='aside']:nth-child(3) { --d: 1.06s; }
@@ -1645,7 +1611,7 @@ html[dir='rtl'] .ab-nav .ab-nav-title { letter-spacing: 0; text-transform: none;
   .az-page-hero .az-crumbs { animation: az-fade-up .7s var(--az-ease) backwards; }
   .az-hero-media::after, .az-page-hero-media::after { content: ''; position: absolute; inset: 0; background: var(--az-navy-950); transform-origin: right center; transform: scaleX(0); animation: az-unveil 1.2s cubic-bezier(.77, 0, .18, 1) .05s backwards; }
   html[dir='rtl'] .az-hero-media::after, html[dir='rtl'] .az-page-hero-media::after { transform-origin: left center; }
-  .tv-hero-media img, .lg-hero-media img { animation: az-settle 5s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .lg-hero-media img { animation: az-settle 5s cubic-bezier(.2, .7, .2, 1) backwards; }
   .az-hero-media img, .az-page-hero-media img { animation: az-settle 5s cubic-bezier(.2, .7, .2, 1) backwards; }
 }
 @keyframes az-rise { from { transform: translateY(108%); } to { transform: translateY(0); } }
@@ -1716,7 +1682,7 @@ html[dir='rtl'] .az-field .az-track-input input { padding-left: 14px; padding-ri
 @media (prefers-reduced-motion: reduce) { .az-track-skeleton i { animation: none; } }
 /* Floating WhatsApp button: one per page, division from the route (WhatsAppButton.tsx).
    Green #1DA851 keeps the white logo at 3:1 contrast (brand #25D366 is 2:1). */
-.az-wa { position: fixed; z-index: 44; inset-inline-end: max(20px, env(safe-area-inset-right), env(safe-area-inset-left)); bottom: max(20px, calc(env(safe-area-inset-bottom) + 16px)); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #1da851; color: #fff; text-decoration: none; box-shadow: 0 10px 24px -8px rgba(6, 26, 51, .45), 0 2px 6px rgba(6, 26, 51, .18); transition: transform .2s var(--az-ease), box-shadow .2s var(--az-ease), background-color .2s, opacity .2s, visibility .2s; }
+.az-wa { position: fixed; z-index: 44; inset-inline-end: max(20px, env(safe-area-inset-right), env(safe-area-inset-left)); bottom: max(20px, calc(env(safe-area-inset-bottom) + 16px)); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer; background: #1da851; color: #fff; text-decoration: none; box-shadow: 0 10px 24px -8px rgba(6, 26, 51, .45), 0 2px 6px rgba(6, 26, 51, .18); transition: transform .2s var(--az-ease), box-shadow .2s var(--az-ease), background-color .2s, opacity .2s, visibility .2s; }
 .az-wa > svg { width: 30px; height: 30px; }
 .az-wa:focus-visible { outline: 3px solid var(--az-blue-500); outline-offset: 3px; }
 .az-wa-tip { position: absolute; inset-inline-end: calc(100% + 12px); top: 50%; translate: 0 -50%; white-space: nowrap; padding: 8px 12px; border-radius: 10px; background: var(--az-navy-900); color: #fff; font: 600 13.5px/1.2 var(--az-body); box-shadow: var(--az-shadow-sm); opacity: 0; transform: translateX(6px); pointer-events: none; transition: opacity .2s, transform .2s var(--az-ease); }
@@ -1726,8 +1692,22 @@ html[dir='rtl'] .az-wa-tip { transform: translateX(-6px); }
   .az-wa:hover { background: #1a9e4b; transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 30px -10px rgba(6, 26, 51, .5), 0 3px 8px rgba(6, 26, 51, .2); }
   .az-wa:hover .az-wa-tip { opacity: 1; transform: none; }
 }
+/* Contact panel above the button: both businesses, so the visitor always reaches the right team. */
+.az-wa-panel { position: fixed; z-index: 46; inset-inline-end: max(20px, env(safe-area-inset-right), env(safe-area-inset-left)); bottom: calc(max(20px, calc(env(safe-area-inset-bottom) + 16px)) + 56px + 14px); width: min(340px, calc(100vw - 28px)); max-height: calc(100dvh - 190px); overflow-y: auto; padding: 8px 22px; border-radius: 20px; border: 1px solid rgba(156, 194, 255, .22); background: linear-gradient(160deg, #101f3d, var(--az-navy-950)); color: #fff; box-shadow: 0 30px 60px -24px rgba(6, 26, 51, .75); transform-origin: 100% 100%; animation: az-wa-open .24s var(--az-ease); }
+html[dir='rtl'] .az-wa-panel { transform-origin: 0 100%; }
+.az-wa-panel[hidden] { display: none; }
+.az-wa-panel section { padding-block: 14px 10px; }
+.az-wa-panel section + section { border-top: 1px solid rgba(156, 194, 255, .2); }
+.az-wa-panel h2 { margin: 0 0 4px; font: 700 18px/1.35 var(--az-head); color: #fff; }
+.az-wa-panel ul { list-style: none; margin: 0; padding: 0; }
+.az-wa-panel a { display: flex; align-items: center; gap: .35em; min-height: 44px; color: #c3d6f5; font: 550 16.5px/1.3 var(--az-body); text-decoration: underline; text-underline-offset: 4px; }
+.az-wa-panel a:hover { color: #fff; }
+.az-wa-panel a:focus-visible { outline: 3px solid var(--tv-accent-300); outline-offset: 1px; border-radius: 6px; }
+@keyframes az-wa-open { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+@media (max-width: 760px) { .az-wa-panel { inset-inline-end: 14px; bottom: calc(54px + env(safe-area-inset-bottom, 0px) + 14px + 52px + 12px); max-height: calc(100dvh - 225px); } }
+@media (prefers-reduced-motion: reduce) { .az-wa-panel { animation: none; } }
 /* Out of the way while the mobile menu is open */
-.az-header.is-menu-open ~ .az-wa-dock .az-wa { opacity: 0; visibility: hidden; }
+.az-header.is-menu-open ~ .az-wa-dock :is(.az-wa, .az-wa-panel) { opacity: 0; visibility: hidden; }
 @media (max-width: 760px) {
   /* Above the phone action bar (54px) and the home indicator */
   .az-wa { width: 52px; height: 52px; inset-inline-end: max(14px, env(safe-area-inset-right), env(safe-area-inset-left)); bottom: calc(54px + env(safe-area-inset-bottom, 0px) + 14px); }
@@ -1738,7 +1718,7 @@ html[dir='rtl'] .az-wa-tip { transform: translateX(-6px); }
 @media (max-width: 900px) { :root:has(.azConsent-banner, .azConsent-prefs) .az-wa { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .az-wa, .az-wa-tip { transition: none; } .az-wa:hover { transform: none; } }
 @media print {
-  .az-header, .az-mobile-bar, .az-closing, .az-footer, .azConsent-banner, .az-wa { display: none !important; }
+  .az-header, .az-mobile-bar, .az-closing, .az-footer, .azConsent-banner, .az-wa, .az-wa-panel { display: none !important; }
 }
 
 /* ---------- Fleet showroom (homepage) ---------- */
@@ -1952,7 +1932,6 @@ html[dir='rtl'] .az-call.is-travel .az-call-label { transform: translateX(4px); 
 @media (max-width: 760px) {
   .az-cine-copy .az-hero-actions, .az-page-hero .az-hero-actions { padding-inline-end: calc(66px + 8px - var(--az-gutter)); }
   body:has(.az-call.is-travel) .az-page-hero .az-hero-actions { padding-inline-start: calc(66px + 8px - var(--az-gutter)); } /* travel: a button in each corner */
-  .tv-hero-inner, .tv-scene-stage .tv-hero-inner { padding-block-end: calc(136px + env(safe-area-inset-bottom, 0px)); }
 }
 
 
@@ -2001,49 +1980,56 @@ html[dir='rtl'] .az-call.is-travel .az-call-label { transform: translateX(4px); 
 /* Shown for a moment while a page's code loads on first visit (route-level code splitting). */
 .az-route-wait { min-height: 70vh; }
 
-/* ── Travel page: cinematic hero, trip planner, section bar ──
+/* ── Travel page: boarding-pass opening, section bar ──
    Travel accents on top of the Airzone palette: royal blue for travel highlights,
    warm sand for breathing room, navy for depth. Gold is not used (no brand source for it). */
 :root { --tv-accent: #1c4fae; --tv-accent-300: #9cc2ff; --tv-sand: #f7f2ea; --tv-sand-line: #e8dfd1; }
 
-/* Hero scene: a short sticky stage under the site header. The wrapper is one viewport plus the
-   scroll length during which the stage holds while the flight plays. */
-.tv-scene { position: relative; height: calc(100svh + 70vh); background: #08182c; }
-/* min-height, not height: when the copy needs more room than the screen (long English headline,
-   short laptops, phones) the stage grows instead of clipping the breadcrumb off the top. */
-/* The stage starts at the top of the page, under the transparent header (its copy is padded below it). */
-.tv-hero.tv-scene-stage { position: sticky; top: 0; height: auto; min-height: max(calc(560px + var(--az-header-h)), 100svh); }
-.tv-scene-stage .tv-hero-inner { padding-block: calc(var(--az-header-h) + clamp(20px, 3.4vh, 44px)) clamp(88px, 12vh, 124px); }
-.tv-scene-stage .az-crumbs { margin-bottom: clamp(14px, 2.6vh, 30px); }
-.tv-scene-stage h1 { font-size: clamp(38px, min(6.2vw, 8.6vh), 86px); }
-.tv-scene-zoom { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #08182c url('/assets/cinematic/poster-d.webp') center / cover no-repeat; }
-@media (max-aspect-ratio: 5/4) { .tv-scene-zoom { background-image: url('/assets/cinematic/poster-m.webp'); } }
-@media (max-aspect-ratio: 3/4) { .tv-scene-zoom { background-image: url('/assets/cinematic/poster-p.webp'); } }
-/* Contrast for the copy: deep on the reading side and at the foot, clear over the aircraft. */
-.tv-hero.tv-scene-stage::before { background: linear-gradient(90deg, rgba(6, 26, 51, .84) 0%, rgba(6, 26, 51, .58) 34%, rgba(6, 26, 51, .12) 64%, rgba(6, 26, 51, 0) 80%), linear-gradient(0deg, rgba(6, 26, 51, .88) 0%, rgba(6, 26, 51, 0) 42%); }
-html[dir='rtl'] .tv-hero.tv-scene-stage::before { background: linear-gradient(270deg, rgba(6, 26, 51, .84) 0%, rgba(6, 26, 51, .58) 34%, rgba(6, 26, 51, .12) 64%, rgba(6, 26, 51, 0) 80%), linear-gradient(0deg, rgba(6, 26, 51, .88) 0%, rgba(6, 26, 51, 0) 42%); }
-.tv-scene-copy { position: relative; z-index: 1; }
-.tv-scene-stage .tv-hero-lead, .tv-scene-stage .tv-hero-sub { text-shadow: 0 1px 14px rgba(6, 26, 51, .5); }
-.tv-scene-cue { position: absolute; inset-inline: 0; bottom: 0; z-index: 1; }
-@media (max-width: 760px) {
-  .tv-scene { height: calc(100svh + 45vh); }
-  .tv-hero.tv-scene-stage { min-height: max(calc(520px + var(--az-header-h)), 100svh); }
-  .tv-scene-stage .az-crumbs { margin-bottom: 14px; }
-  /* Bottom-aligned copy ends above the floating call/WhatsApp buttons (bar 54 + gap 14 + button 52 + 16). */
-  .tv-scene-stage .tv-hero-inner { padding-block-end: calc(136px + env(safe-area-inset-bottom, 0px)); }
-}
-/* Short screens: keep the full copy and both buttons above the cue. */
-@media (max-height: 760px) { .tv-scene-stage .tv-hero-sub { display: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .tv-scene { height: auto; }
-  .tv-hero.tv-scene-stage { position: relative; top: 0; height: auto; min-height: min(calc(860px + var(--az-header-h)), 100svh); }
-}
+/* Travel opening: a boarding pass that is the trip planner (BoardingPass.tsx), on a pale morning sky.
+   Deliberately unlike the homepage's dark cloud scene. */
+/* The logo plate hangs below the bar here, so the breadcrumb starts under it. */
+.tv-gate { position: relative; isolation: isolate; overflow: hidden; padding-block: 48px clamp(24px, 3vw, 40px); background: linear-gradient(180deg, #dfeafb 0%, #eef2f6 46%, var(--tv-sand) 88%); }
+.tv-gate-routes { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: none; stroke: rgba(28, 79, 174, .2); stroke-width: 1.5; stroke-dasharray: 3 9; stroke-linecap: round; }
+.tv-gate .az-crumbs { margin-bottom: clamp(12px, 1.6vw, 20px); }
+.tv-gate-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 14px clamp(24px, 5vw, 80px); }
+.tv-gate .az-eyebrow { margin-bottom: 10px; }
+.tv-gate h1 { margin: 0; max-width: 17ch; font: 700 clamp(32px, 3.9vw, 54px)/1.06 var(--az-head); letter-spacing: -.03em; text-wrap: balance; color: var(--az-navy-900); }
+html[dir='rtl'] .tv-gate h1 { letter-spacing: 0; line-height: 1.3; }
+.tv-gate-lead { margin: 0 0 4px; max-width: 54ch; font-size: 17px; line-height: 1.6; color: var(--az-text); }
+.tv-gate-wa { min-height: 44px; }
 
-/* Trip planner: overlaps the foot of the hero, on a sand band. */
-.tv-planner { position: relative; z-index: 3; background: linear-gradient(180deg, #08182c 0, #08182c 64px, var(--tv-sand) 64px); padding-bottom: clamp(28px, 4vw, 48px); }
-.tv-planner-card { padding: clamp(20px, 2.4vw, 30px); border-radius: 20px; background: #fff; border: 1px solid var(--tv-sand-line); box-shadow: 0 30px 70px -40px rgba(6, 26, 51, .55), 0 2px 8px rgba(6, 26, 51, .06); }
-.tv-planner-title { margin: 0 0 16px; font: 700 clamp(19px, 1.6vw, 22px)/1.25 var(--az-head); letter-spacing: -.01em; color: var(--az-ink); }
-.tv-planner-fields { display: grid; grid-template-columns: 1.4fr 1.1fr 1fr 1fr .7fr auto; gap: 12px; align-items: end; }
+/* The pass: two rounded cards meet at the perforation, so their corners read as the punched notches. */
+.tv-pass { display: grid; grid-template-columns: minmax(0, 1fr) 268px; margin-top: clamp(20px, 2.4vw, 32px); filter: drop-shadow(0 22px 26px rgba(11, 37, 69, .16)) drop-shadow(0 1px 2px rgba(11, 37, 69, .12)); }
+.tv-pass-main, .tv-pass-stub { display: flex; flex-direction: column; min-width: 0; border-radius: 22px; background: #fff; }
+.tv-pass-stub { position: relative; transform-origin: 0 50%; }
+html[dir='rtl'] .tv-pass-stub { transform-origin: 100% 50%; }
+.tv-pass-stub::before { content: ''; position: absolute; inset-block: 24px; inset-inline-start: -1px; border-inline-start: 2px dashed #b9c5d2; }
+.tv-pass-strip { display: flex; justify-content: space-between; gap: 16px; padding: 13px clamp(18px, 2.2vw, 28px); border-radius: 22px 22px 0 0; background: var(--az-navy-900); color: #fff; font: 700 13px/1.3 var(--az-body); letter-spacing: .08em; text-transform: uppercase; }
+.tv-pass-strip span + span { color: var(--az-orange-300); white-space: nowrap; }
+html[dir='rtl'] .tv-pass-strip { letter-spacing: 0; }
+.tv-pass-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: clamp(16px, 1.8vw, 24px) clamp(18px, 2.2vw, 28px) clamp(18px, 2vw, 26px); }
+.tv-route { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 330px) minmax(0, 1fr); align-items: center; gap: 18px; }
+.tv-route small, .tv-pass-stub dt { display: block; font: 600 13px/1.3 var(--az-body); color: var(--az-muted); }
+.tv-route .is-to { text-align: end; }
+.tv-flap { display: block; margin-top: 4px; font: 750 clamp(23px, 2.5vw, 35px)/1.15 var(--az-head); letter-spacing: -.02em; color: var(--az-navy-900); overflow-wrap: anywhere; perspective: 400px; }
+.tv-flap.is-long { font-size: clamp(18px, 1.7vw, 23px); }
+html[dir='rtl'] .tv-flap { letter-spacing: 0; line-height: 1.35; }
+.tv-flap-word { display: inline-block; max-width: 100%; }
+.tv-flap-tile { display: inline-block; max-width: 100%; transform-origin: 50% 0; }
+.tv-route-path { display: block; width: 100%; overflow: visible; fill: var(--az-navy-900); }
+html[dir='rtl'] .tv-route-path { transform: scaleX(-1); }
+.tv-route-line { fill: none; stroke: #9fb0c3; stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
+.tv-route-plane { fill: var(--az-orange-700); offset-path: path('M10 58Q160 -26 310 58'); offset-distance: 50%; }
+.tv-pass-fields { display: grid; grid-template-columns: 1.1fr 1.25fr 1fr 1fr .7fr; gap: 12px; align-items: end; padding-top: 18px; border-top: 1px solid var(--az-line); }
+.tv-pass-stub dl { display: grid; grid-template-columns: 1fr auto; gap: 12px 16px; margin: 0; }
+.tv-pass-stub dl > div { min-width: 0; }
+.tv-pass-stub .is-dates { grid-column: 1 / -1; }
+.tv-pass-stub dd { margin: 2px 0 0; font: 700 16px/1.3 var(--az-head); color: var(--az-navy-900); }
+.tv-barcode { position: relative; overflow: hidden; display: block; height: 42px; background:
+  repeating-linear-gradient(90deg, var(--az-navy-900) 0 2px, transparent 2px 5px, var(--az-navy-900) 5px 6px, transparent 6px 10px, var(--az-navy-900) 10px 14px, transparent 14px 16px, var(--az-navy-900) 16px 17px, transparent 17px 21px); }
+.tv-barcode::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 34px; opacity: 0; background: linear-gradient(90deg, transparent, rgba(240, 96, 0, .85), transparent); }
+.tv-pass .tv-planner-cta { width: 100%; justify-content: center; }
+
 .tv-planner-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .tv-planner-field > span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 650; color: var(--az-muted); }
 .tv-planner-field > span svg { color: var(--tv-accent); }
@@ -2051,20 +2037,89 @@ html[dir='rtl'] .tv-hero.tv-scene-stage::before { background: linear-gradient(27
 .tv-planner-field :is(input, select):focus-visible { outline: none; border-color: var(--az-blue-500); box-shadow: 0 0 0 3px rgba(58, 116, 216, .25); }
 .tv-planner-cta { min-height: 50px; padding-inline: 24px; white-space: nowrap; transition: background-color .2s ease, scale .14s var(--az-ease); }
 .tv-planner-cta:active { scale: .97; }
-.tv-planner-note { margin: 14px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--az-muted); }
+.tv-planner-note { margin: 16px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--az-muted); }
+
 @media (max-width: 1100px) {
-  .tv-planner-fields { grid-template-columns: 1fr 1fr 1fr; }
-  .tv-planner-field.is-wide { grid-column: span 2; }
-  .tv-planner-cta { grid-column: span 3; }
+  .tv-pass { grid-template-columns: 1fr; }
+  .tv-pass-stub::before { inset-block: auto; top: -1px; inset-inline: 24px; border-inline-start: 0; border-top: 2px dashed #b9c5d2; }
+  .tv-pass-stub { transform-origin: 50% 0; }
+  html[dir='rtl'] .tv-pass-stub { transform-origin: 50% 0; }
+  .tv-pass-stub .tv-pass-strip { display: none; }
+  .tv-pass-stub .tv-pass-body { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .tv-pass-stub dl { grid-column: 1 / -1; grid-template-columns: 1fr auto auto; }
+  .tv-pass-stub .is-dates { grid-column: auto; }
+  .tv-pass-fields { grid-template-columns: repeat(6, 1fr); }
+  .tv-pass-fields > * { grid-column: span 2; }
+  .tv-pass-fields > :nth-child(-n+2) { grid-column: span 3; }
+}
+@media (max-width: 860px) {
+  .tv-gate-head { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .tv-planner { background: linear-gradient(180deg, #08182c 0, #08182c 40px, var(--tv-sand) 40px); }
-  .tv-planner-fields { grid-template-columns: 1fr 1fr; }
-  .tv-planner-field.is-wide, .tv-planner-cta { grid-column: 1 / -1; }
+  .tv-route { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  .tv-route-path { grid-area: 1 / 1 / 2 / 3; }
+  .tv-flap { font-size: 21px; }
+  .tv-flap.is-long { font-size: 16px; }
+  .tv-pass-fields { grid-template-columns: 1fr 1fr; }
+  .tv-pass-fields > *, .tv-pass-fields > :nth-child(-n+2) { grid-column: 1 / -1; }
+  .tv-pass-fields > :is(:nth-child(3), :nth-child(4)) { grid-column: auto; }
+  .tv-pass-fields input[type='date'] { padding-inline: 10px; }
+  .tv-pass-stub dl { grid-template-columns: 1fr auto; }
+  .tv-pass-stub .is-dates { grid-column: 1 / -1; }
+  .tv-pass-stub .tv-pass-body { grid-template-columns: 1fr; }
 }
+
+/* Motion: the pass slides up as if printed, its stub unfolds, the plane flies the route, the board flips. Everything ends fully visible; "Plan my trip" tears the stub off. */
+@media (prefers-reduced-motion: no-preference) {
+  .tv-pass { animation: tv-print .9s var(--az-ease) .1s backwards; }
+  .tv-pass-stub { animation: tv-unfold .8s var(--az-ease) .55s backwards; }
+  .tv-route-plane { animation: tv-fly 1.5s cubic-bezier(.3, 0, .2, 1) .15s backwards; }
+  .tv-flap-tile { animation: tv-flip .42s ease-out calc(var(--i) * 32ms) backwards; }
+  .tv-barcode::after { animation: tv-scan 1.3s ease-in-out 1.5s 1; }
+  .tv-gate-routes path { animation: tv-drift 24s linear 1; }
+  .tv-pass.is-tearing .tv-pass-stub { animation: tv-tear .52s cubic-bezier(.5, 0, .75, .2) forwards; }
+  html[dir='rtl'] .tv-pass.is-tearing .tv-pass-stub { animation-name: tv-tear-rtl; }
+}
+@keyframes tv-print { from { opacity: 0; transform: translateY(46px); } }
+@keyframes tv-unfold { from { opacity: 0; transform: perspective(900px) rotateY(68deg); } }
+@keyframes tv-fly { from { offset-distance: 0%; } }
+@keyframes tv-flip { from { opacity: 0; transform: rotateX(-88deg); } }
+@keyframes tv-scan { 0% { opacity: 1; inset-inline-start: -12%; } 95% { opacity: 1; } 100% { opacity: 0; inset-inline-start: 100%; } }
+@keyframes tv-drift { from { stroke-dashoffset: 240; } }
+@keyframes tv-tear { 30% { transform: rotate(2deg) translateX(3px); } 100% { opacity: 0; transform: rotate(9deg) translate(54px, 70px); } }
+@keyframes tv-tear-rtl { 30% { transform: rotate(-2deg) translateX(-3px); } 100% { opacity: 0; transform: rotate(-9deg) translate(-54px, 70px); } }
 @media (prefers-reduced-motion: reduce) { .tv-planner-cta:active { scale: none; } }
-.tv-planner + .tv-facts { background: var(--tv-sand); border-bottom-color: var(--tv-sand-line); }
-.tv-planner + .tv-facts .tv-facts-grid > div { border-inline-start-color: var(--tv-sand-line); }
+/* Cabin windows (CabinWindows.tsx): the wide one is the chosen view, the others wait with the blind partly down. */
+.tv-cabin { overflow: hidden; padding-block: clamp(26px, 3.2vw, 44px) clamp(26px, 3vw, 40px); background: radial-gradient(90% 130% at 50% 0%, #28508a 0%, #14315c 55%, var(--az-navy-900) 100%); color: #fff; }
+.tv-cabin h2 { margin: 0 0 20px; font: 700 clamp(21px, 2vw, 28px)/1.25 var(--az-head); letter-spacing: -.015em; color: #fff; }
+html[dir='rtl'] .tv-cabin h2 { letter-spacing: 0; }
+.tv-windows { display: flex; gap: clamp(8px, 1vw, 14px); }
+.tv-window { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 0; border: 0; background: none; color: #fff; font: 650 15px/1.25 var(--az-body); cursor: pointer; transition: flex-grow .6s var(--az-ease); }
+.tv-window.is-wide { flex-grow: 4.6; }
+.tv-window-frame { display: block; height: clamp(250px, 24vw, 320px); padding: 7px; border-radius: 90px; background: #1b2f55; box-shadow: 0 0 0 1px rgba(141, 180, 255, .5), inset 0 2px 8px rgba(0, 0, 0, .35); }
+.tv-window-glass { position: relative; display: block; overflow: hidden; height: 100%; border-radius: 84px; }
+.tv-window-glass img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); transition: transform .8s var(--az-ease); }
+.tv-window-glass i { position: absolute; inset: 0; background: linear-gradient(180deg, #14264a, #1c3260); border-bottom: 4px solid #5d86cf; transform: translateY(-82%); transition: transform .7s cubic-bezier(.6, 0, .2, 1); }
+.tv-window.is-wide .tv-window-glass i { transform: translateY(-102%); }
+.tv-windows.is-shut .tv-window .tv-window-glass i { transform: none; transition: none; }
+.tv-windows:not(.is-shut) .tv-window-glass i { transition-delay: calc(var(--i) * 45ms); }
+.tv-window-name { text-align: center; }
+.tv-window[aria-pressed='true'] .tv-window-frame { box-shadow: 0 0 0 3px #ffae80, inset 0 2px 8px rgba(0, 0, 0, .35); }
+.tv-window[aria-pressed='true'] .tv-window-name { color: #ffae80; }
+.tv-window:focus-visible { outline: none; }
+.tv-window:focus-visible .tv-window-frame { outline: 3px solid #fff; outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .tv-window:hover .tv-window-glass i { transform: translateY(-102%); transition-delay: 0s; } .tv-window:hover img { transform: scale(1.05); } }
+@media (max-width: 860px) {
+  /* Swipe along the cabin; the next window peeks in at the edge. */
+  .tv-windows { overflow-x: auto; margin-inline: calc(-1 * var(--az-gutter)); padding: 6px var(--az-gutter) 10px; scrollbar-width: none; }
+  .tv-windows::-webkit-scrollbar { display: none; }
+  .tv-window { flex: 0 0 84px; transition: flex-basis .6s var(--az-ease); }
+  .tv-window.is-wide { flex: 0 0 min(66vw, 300px); }
+  .tv-window-frame { height: 250px; }
+}
+@media (prefers-reduced-motion: reduce) { .tv-window, .tv-window-glass i, .tv-window-glass img { transition: none; } .tv-window:hover img { transform: none; } }
+.tv-cabin + .tv-facts { background: var(--tv-sand); border-bottom-color: var(--tv-sand-line); }
+.tv-cabin + .tv-facts .tv-facts-grid > div { border-inline-start-color: var(--tv-sand-line); }
 
 /* Section bar: sticks under the header and marks the section being read. */
 .tv-subnav { position: sticky; top: var(--az-nav-h); z-index: 40; background: rgba(255, 255, 255, .94); border-bottom: 1px solid var(--az-line); backdrop-filter: saturate(160%) blur(10px); }
@@ -2276,6 +2331,5 @@ html[dir='rtl'] .lg-faq-item h3 { line-height: 1.5; }
 /* ── Phones: hero copy spans the full width of the photo, so the shade does too (it fades sideways on desktop) ── */
 @media (max-width: 760px) {
   .az-cine-shade, html[dir='rtl'] .az-cine-shade { background: linear-gradient(180deg, rgba(6, 26, 51, .58) 0%, rgba(6, 26, 51, .66) 45%, rgba(6, 26, 51, .86) 100%); }
-  .lg-hero.lg-scene-stage::before, html[dir='rtl'] .lg-hero.lg-scene-stage::before,
-  .tv-hero.tv-scene-stage::before, html[dir='rtl'] .tv-hero.tv-scene-stage::before { background: linear-gradient(180deg, rgba(6, 26, 51, .6) 0%, rgba(6, 26, 51, .7) 45%, rgba(6, 26, 51, .9) 100%); }
+  .lg-hero.lg-scene-stage::before, html[dir='rtl'] .lg-hero.lg-scene-stage::before { background: linear-gradient(180deg, rgba(6, 26, 51, .6) 0%, rgba(6, 26, 51, .7) 45%, rgba(6, 26, 51, .9) 100%); }
 }

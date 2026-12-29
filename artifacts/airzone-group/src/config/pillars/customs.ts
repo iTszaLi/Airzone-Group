@@ -2,7 +2,7 @@ import { l, type Field, type Item, type Link, type PillarPage } from './types';
 
 /**
  * Customs clearance pillar: flagship page, documentation & compliance
- * directory, and ATA Carnet / exhibition cargo.
+ * directory, and ATA Carnet.
  *
  * Accuracy: Airzone coordinates documentation and procedures. Declarations are
  * lodged on ZATCA's Fasah platform by the importer or a licensed customs broker;
@@ -96,7 +96,7 @@ export const cargoCategories: Item[] = [
     ],
   },
   {
-    id: 'exhibition', title: l('Exhibition, event & temporary-import cargo', 'شحنات المعارض والفعاليات والإدخال المؤقت'),
+    id: 'exhibition', title: l('ATA Carnet & temporary imports', 'دفاتر ATA Carnet والإدخال المؤقت'),
     fields: [
       card('covers', 'ATA Carnet shipments, trade-show stands, display products, demonstration units, samples and professional equipment.', 'شحنات دفاتر ATA Carnet وأجنحة المعارض ومنتجات العرض ووحدات التجربة والعينات والمعدات المهنية.'),
       card('docs', 'ATA Carnet from the issuing body in the exporting country, or a temporary-admission declaration; goods list with serial numbers, quantities and values; event details.', 'دفتر ATA Carnet من الجهة المصدرة في بلد التصدير أو بيان إدخال مؤقت، وقائمة البضائع بالأرقام التسلسلية والكميات والقيم، وتفاصيل الفعالية.'),
@@ -193,7 +193,7 @@ export const customsClearance: PillarPage = {
   eyebrow: l('Airzone Logistics · Customs clearance', 'إيرزون للخدمات اللوجستية · التخليص الجمركي'),
   h1: l('Customs clearance services in Saudi Arabia', 'خدمات التخليص الجمركي في المملكة العربية السعودية'),
   lead: l(
-    'From commercial imports and exports to regulated products, food and pharmaceutical shipments, exhibition cargo and temporary imports under ATA Carnet, Airzone Logistics coordinates the documentation and customs procedures your shipment needs, and connects clearance with transportation and warehousing across Saudi Arabia and the GCC.',
+    'From commercial imports and exports to regulated products, food and pharmaceutical shipments, and temporary imports under ATA Carnet, Airzone Logistics coordinates the documentation and customs procedures your shipment needs, and connects clearance with transportation and warehousing across Saudi Arabia and the GCC.',
     'من الواردات والصادرات التجارية إلى المنتجات الخاضعة للتنظيم وشحنات الأغذية والأدوية وشحنات المعارض والإدخال المؤقت بدفاتر ATA Carnet، تنسّق إيرزون للخدمات اللوجستية المستندات والإجراءات الجمركية التي تحتاجها شحنتك، وتربط التخليص بالنقل والتخزين في المملكة ودول الخليج.',
   ),
   ctas: [customsCtas.quote, customsCtas.docs],
@@ -209,8 +209,8 @@ export const customsClearance: PillarPage = {
         { id: 'export', title: l('Export customs clearance', 'التخليص الجمركي للصادرات'), photo: 'cargoFreighter',
           points: [l('Export documentation and declarations', 'مستندات وبيانات التصدير'), l('Invoice and packing documentation', 'الفاتورة ومستندات التعبئة'), l('Certificate of origin coordination', 'تنسيق شهادة المنشأ'), l('Export permits and approvals where required', 'تصاريح وموافقات التصدير عند الحاجة'), l('Handover and dispatch coordination', 'تنسيق التسليم والإرسال'), l('Compliance checks for the destination', 'مراجعة متطلبات بلد الوجهة')] },
         { id: 'temporary', title: l('Temporary admission & re-export', 'الإدخال المؤقت وإعادة التصدير'), photo: 'warehouseFloor',
-          points: [l('ATA Carnet and exhibition cargo', 'دفاتر ATA Carnet وشحنات المعارض'), l('Samples and professional equipment', 'العينات والمعدات المهنية'), l('Re-export planning within the permitted period', 'تخطيط إعادة التصدير خلال المدة المسموح بها'), l('Returned goods and warranty replacements', 'البضائع المرتجعة وبدائل الضمان')],
-          links: [{ href: '/logistics/ata-carnet', label: l('ATA Carnet & exhibition cargo', 'دفاتر ATA Carnet وشحنات المعارض') }] },
+          points: [l('ATA Carnet', 'دفاتر ATA Carnet'), l('Samples and professional equipment', 'العينات والمعدات المهنية'), l('Re-export planning within the permitted period', 'تخطيط إعادة التصدير خلال المدة المسموح بها'), l('Returned goods and warranty replacements', 'البضائع المرتجعة وبدائل الضمان')],
+          links: [{ href: '/logistics/ata-carnet', label: l('ATA Carnet', 'دفاتر ATA Carnet') }] },
       ] }],
     },
     {
@@ -284,7 +284,7 @@ export const customsClearance: PillarPage = {
   faqs: customsFaqs,
   related: [
     { href: '/logistics/customs-documentation', label: l('Customs documentation & compliance', 'المستندات الجمركية والامتثال') },
-    { href: '/logistics/ata-carnet', label: l('ATA Carnet & exhibition cargo', 'دفاتر ATA Carnet وشحنات المعارض') },
+    { href: '/logistics/ata-carnet', label: l('ATA Carnet', 'دفاتر ATA Carnet') },
     { href: '/logistics/import-export', label: l('Import & export support', 'دعم الاستيراد والتصدير') },
     { href: '/logistics/transportation', label: l('Transportation & fleet', 'النقل والأسطول') },
     { href: '/logistics/warehousing', label: l('Warehousing', 'التخزين') },
@@ -392,7 +392,7 @@ export const customsDocumentation: PillarPage = {
   ],
   related: [
     { href: '/logistics/customs-clearance', label: l('Customs clearance', 'التخليص الجمركي') },
-    { href: '/logistics/ata-carnet', label: l('ATA Carnet & exhibition cargo', 'دفاتر ATA Carnet وشحنات المعارض') },
+    { href: '/logistics/ata-carnet', label: l('ATA Carnet', 'دفاتر ATA Carnet') },
     { href: '/logistics/import-export', label: l('Import & export support', 'دعم الاستيراد والتصدير') },
     { href: '/logistics/industries', label: l('Industries we serve', 'القطاعات التي نخدمها') },
   ],
@@ -417,14 +417,14 @@ export const ataCarnet: PillarPage = {
   path: '/logistics/ata-carnet',
   photo: 'warehouseFloor',
   parents: [{ href: '/logistics', label: l('Logistics', 'الخدمات اللوجستية') }, { href: '/logistics/customs-clearance', label: l('Customs clearance', 'التخليص الجمركي') }],
-  crumb: l('ATA Carnet & exhibition cargo', 'دفاتر ATA Carnet وشحنات المعارض'),
+  crumb: l('ATA Carnet', 'دفاتر ATA Carnet'),
   eyebrow: l('Temporary admission', 'الإدخال المؤقت'),
-  h1: l('Exhibition cargo & ATA Carnet customs clearance in Saudi Arabia', 'التخليص الجمركي لشحنات المعارض ودفاتر ATA Carnet في السعودية'),
+  h1: l('ATA Carnet customs clearance in Saudi Arabia', 'التخليص الجمركي بدفاتر ATA Carnet في السعودية'),
   lead: l(
     'Bringing stands, display products, samples or professional equipment into Saudi Arabia for an event and taking them home afterwards? Airzone helps plan the temporary admission, the documents and the transport, from arrival to re-export.',
     'هل تُدخل أجنحة عرض أو منتجات أو عينات أو معدات مهنية إلى المملكة لفعالية ثم تعيدها بعدها؟ تساعدك إيرزون في تخطيط الإدخال المؤقت والمستندات والنقل، من الوصول حتى إعادة التصدير.',
   ),
-  ctas: [{ href: '#customs-quote', label: l('Request exhibition & ATA Carnet assistance', 'اطلب المساعدة في شحنات المعارض ودفاتر ATA Carnet'), primary: true }, customsCtas.team],
+  ctas: [{ href: '#customs-quote', label: l('Request ATA Carnet assistance', 'اطلب المساعدة في دفاتر ATA Carnet'), primary: true }, customsCtas.team],
   notice: {
     title: l('Eligibility is confirmed first', 'يُؤكَّد التأهل أولاً'),
     text: l('An ATA Carnet is not a permanent-import declaration and does not guarantee admission or duty relief. Eligibility depends on the goods, their intended use and current Saudi procedures; some goods or uses are excluded or need a different procedure.', 'دفتر ATA Carnet ليس بيان استيراد نهائياً ولا يضمن الإدخال أو الإعفاء من الرسوم، ويعتمد التأهل على البضائع والغرض من استخدامها والإجراءات السعودية الحالية، وقد تُستثنى بعض البضائع أو الاستخدامات أو تحتاج إلى إجراء مختلف.'),
@@ -460,7 +460,7 @@ export const ataCarnet: PillarPage = {
       ] }],
     },
     {
-      id: 'customs-quote', eyebrow: l('Exhibition & ATA Carnet request', 'طلب شحنات المعارض ودفاتر ATA Carnet'),
+      id: 'customs-quote', eyebrow: l('ATA Carnet request', 'طلب دفاتر ATA Carnet'),
       title: l('Tell us about your event shipment', 'أخبرنا عن شحنة فعاليتك'),
       text: l('Include the event, venue and dates, and whether an ATA Carnet is available. The team will confirm the route and send a written quotation.', 'اذكر الفعالية وموقعها ومواعيدها وهل يتوفر دفتر ATA Carnet، وسيؤكد الفريق المسار ويرسل عرض سعر مكتوباً.'),
       blocks: [{ kind: 'widget', widget: 'ataForm' }],
@@ -473,7 +473,6 @@ export const ataCarnet: PillarPage = {
     { q: l('Do I still need product approvals?', 'هل ما زلت أحتاج إلى موافقات المنتج؟'), a: l('Possibly. Regulated goods such as food, medicines or certain electrical products can have their own requirements even when admitted temporarily. These are checked in the eligibility review.', 'ربما. قد تكون للبضائع الخاضعة للتنظيم مثل الأغذية والأدوية وبعض المنتجات الكهربائية متطلبات خاصة حتى عند إدخالها مؤقتاً، وتُراجع ضمن تقييم التأهل.') },
   ],
   related: [
-    { href: '/logistics/exhibition-event-logistics', label: l('Exhibition, trade show & event logistics', 'لوجستيات المعارض والمعارض التجارية والفعاليات') },
     { href: '/logistics/customs-clearance', label: l('Customs clearance', 'التخليص الجمركي') },
     { href: '/logistics/customs-documentation', label: l('Customs documentation & compliance', 'المستندات الجمركية والامتثال') },
     { href: '/logistics/warehousing', label: l('Warehousing', 'التخزين') },
@@ -485,10 +484,10 @@ export const ataCarnet: PillarPage = {
     { url: OFFICIAL.icc, label: l('ICC: ATA Carnet', 'غرفة التجارة الدولية: دفتر ATA Carnet') },
   ],
   seo: {
-    title: l('ATA Carnet & Exhibition Cargo Clearance in KSA | Airzone', 'تخليص شحنات المعارض ودفاتر ATA Carnet في السعودية | إيرزون'),
+    title: l('ATA Carnet Customs Clearance in Saudi Arabia | Airzone', 'التخليص الجمركي بدفاتر ATA Carnet في السعودية | إيرزون'),
     description: l('Temporary admission for exhibition stands, samples and equipment in Saudi Arabia: ATA Carnet review, ZATCA pre-approval, venue delivery and re-export.', 'الإدخال المؤقت لأجنحة المعارض والعينات والمعدات المهنية إلى المملكة: مراجعة دفتر ATA Carnet وتنسيق الموافقة المسبقة والتوصيل للموقع وإعادة التصدير.'),
   },
-  service: l('ATA Carnet and exhibition cargo assistance', 'المساعدة في دفاتر ATA Carnet وشحنات المعارض'),
+  service: l('ATA Carnet assistance', 'المساعدة في دفاتر ATA Carnet'),
   area: { type: 'Country', names: ['Saudi Arabia'] },
   updated: UPDATED,
 };

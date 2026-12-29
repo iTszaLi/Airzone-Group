@@ -1,34 +1,71 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { m } from 'motion/react';
-import { ArrowRight, BedDouble, BriefcaseBusiness, ChevronDown, Landmark, Palmtree, Plane, Stamp, Truck } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { Link, useLocale } from '@/site/locale';
-import { serviceCatalog, serviceGroups, type ServiceGroup } from '@/config/service-catalog';
+import { BrandLogo } from '@/components/brand/BrandLogo';
+import { photos, photoSrcSet, photoUrl } from '@/config/photography';
+import { serviceCatalog, type ServiceGroup } from '@/config/service-catalog';
+import { QuoteLink } from './QuoteCta';
 
-/** Airzone Travel & Tourism services shown in the menu's travel zone (existing /travel/* pages). */
-const travelServices: [string, typeof Plane, string, string][] = [
-  ['/travel/flights', Plane, 'Flights', 'الطيران'],
-  ['/travel/hotels', BedDouble, 'Hotels', 'الفنادق'],
-  ['/travel/holiday-packages', Palmtree, 'Holiday packages', 'باقات العطلات'],
-  ['/travel/visa-assistance', Stamp, 'Visa assistance', 'مساعدة التأشيرات'],
-  ['/travel/umrah', Landmark, 'Umrah', 'العمرة'],
-  ['/travel/corporate-travel', BriefcaseBusiness, 'Corporate travel', 'سفر الأعمال'],
-];
+export type MenuBusiness = 'logistics' | 'travel';
+type Item = [href: string, en: string, ar: string];
+type Column = { en: string; ar: string; wide?: boolean; items: Item[] };
+
+/** Shorter menu wording where the full service name would run over several lines. */
+const SHORT: Partial<Record<string, Item>> = {
+  '/logistics/customs-documentation': ['/logistics/customs-documentation', 'Customs documents and compliance', 'المستندات الجمركية والامتثال'],
+  '/logistics/warehousing': ['/logistics/warehousing', 'Warehousing', 'التخزين'],
+  '/logistics/container-destuffing': ['/logistics/container-destuffing', 'Container destuffing and handling', 'تفريغ الحاويات والمناولة'],
+  '/logistics/heavy-transport': ['/logistics/heavy-transport', 'Heavy transport and trailers', 'النقل الثقيل والمقطورات'],
+};
+const fromCatalog = (g: ServiceGroup): Item[] => serviceCatalog.filter(s => s.group === g).map(s => SHORT[s.path] ?? [s.path, s.en.name, s.ar.name]);
+
+/** Owner's design (29 Dec 2026): clear text columns on navy with one large picture. Every item is an existing page. */
+const MENUS: Record<MenuBusiness, { en: string; ar: string; columns: Column[]; more: Item[] }> = {
+  logistics: {
+    en: 'Logistics', ar: 'الخدمات اللوجستية',
+    columns: [
+      { en: 'Customs and freight', ar: 'الجمارك والشحن', wide: true, items: fromCatalog('trade') },
+      { en: 'Road transport', ar: 'النقل البري', items: fromCatalog('transport') },
+      { en: 'Storage', ar: 'التخزين', items: fromCatalog('storage') },
+    ],
+    more: [
+      ['/logistics', 'All logistics services', 'جميع الخدمات اللوجستية'],
+      ['/logistics/industries', 'Industries we serve', 'القطاعات التي نخدمها'],
+      ['/locations', 'Service locations', 'مواقع الخدمة'],
+    ],
+  },
+  travel: {
+    en: 'Travel & Tourism', ar: 'السفر والسياحة',
+    columns: [
+      { en: 'Services', ar: 'الخدمات', wide: true, items: [
+        ['/travel/flights', 'Flights', 'الطيران'], ['/travel/hotels', 'Hotels', 'الفنادق'],
+        ['/travel/holiday-packages', 'Holiday packages', 'باقات العطلات'], ['/travel/umrah', 'Umrah travel', 'رحلات العمرة'],
+        ['/travel/visa-assistance', 'Visa guidance', 'إرشادات التأشيرات'], ['/travel/corporate-travel', 'Corporate travel', 'سفر الأعمال'],
+        ['/travel/international-tours', 'International tours', 'الجولات الدولية'], ['/travel/airport-transfers', 'Airport transfers', 'التنقل من المطار وإليه'],
+      ] },
+      { en: 'Start here', ar: 'ابدأ من هنا', items: [
+        ['/destinations', 'Destinations', 'الوجهات'], ['/travel#offers', 'Suggested trips', 'رحلات مقترحة'], ['/travel/enquiry', 'Trip request', 'طلب رحلة'],
+      ] },
+    ],
+    more: [['/travel', 'All travel & tourism', 'كل خدمات السفر والسياحة']],
+  },
+};
 
 /**
- * The group's services in two zones: Airzone Logistics (three columns and its key pages) and
- * Airzone Travel & Tourism (its own column), so one menu serves both businesses while keeping them distinct.
- *
- * Click-controlled disclosure (never hover-opened). It stays open while the
- * visitor moves into it and closes on trigger click, selection, outside click
- * or Escape. Escape closes only this disclosure and returns focus to its
- * trigger. Closed content is inert immediately, even while it fades out.
+ * One business's services menu: a click-controlled disclosure (never hover-opened). It stays open while
+ * the visitor moves into it and closes on trigger click, selection, outside click or Escape. Escape
+ * closes only this disclosure and returns focus to its trigger. Closed content is inert immediately,
+ * even while it fades out. The picture loads the first time the menu opens.
  */
-export function ServicesMenu({ path, active, onNavigate, variant }: {
-  path: string; active: boolean; onNavigate: () => void; variant: 'desktop' | 'mobile';
+export function ServicesMenu({ business, label, path, active, onNavigate, variant }: {
+  business: MenuBusiness; label?: string; path: string; active: boolean; onNavigate: () => void; variant: 'desktop' | 'mobile';
 }) {
   const { locale } = useLocale();
   const ar = locale === 'ar';
+  const menu = MENUS[business];
   const [open, setOpen] = useState(false);
+  const [opened, setOpened] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const focusFirst = useRef(false);
@@ -38,6 +75,7 @@ export function ServicesMenu({ path, active, onNavigate, variant }: {
 
   useEffect(() => {
     if (!open) return;
+    setOpened(true);
     let frame = 0;
     if (focusFirst.current) {
       frame = requestAnimationFrame(() => { focusFirst.current = false; root.current?.querySelector<HTMLElement>('.az-mm-link')?.focus(); });
@@ -48,66 +86,50 @@ export function ServicesMenu({ path, active, onNavigate, variant }: {
       e.preventDefault(); e.stopPropagation();
       setOpen(false); trigger.current?.focus();
     };
+    // With two menus side by side, tabbing out of one closes it before the next is reached.
+    const onFocus = (e: FocusEvent) => { if (variant === 'desktop' && root.current && !root.current.contains(e.target as Node)) setOpen(false); };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
-    return () => { cancelAnimationFrame(frame); document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
-  }, [open]);
+    document.addEventListener('focusin', onFocus);
+    return () => { cancelAnimationFrame(frame); document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); document.removeEventListener('focusin', onFocus); };
+  }, [open, variant]);
 
   const choose = () => { setOpen(false); onNavigate(); };
-  const groups: ServiceGroup[] = ['trade', 'transport', 'storage'];
+  const photo = business === 'logistics' ? photos.transportCover : photos.planeOverIsland;
 
-  return <div className={`az-mm az-mm-${variant} ${open ? 'is-open' : ''}`} ref={root} data-testid="businesses-menu">
+  return <div className={`az-mm az-mm-${variant} is-${business} ${open ? 'is-open' : ''}`} ref={root} data-testid={`menu-${business}`}>
     <button ref={trigger} id={`${panelId}-t`} type="button" className="az-nav-link az-mm-trigger" data-current={active ? 'true' : undefined}
-      aria-expanded={open} aria-controls={panelId} data-testid="button-businesses"
+      aria-expanded={open} aria-controls={panelId}
       onClick={() => { focusFirst.current = false; setOpen(o => !o); }}
       onKeyDown={e => { if (e.key === 'ArrowDown') { e.preventDefault(); focusFirst.current = true; setOpen(true); if (open) root.current?.querySelector<HTMLElement>('.az-mm-link')?.focus(); } }}>
-      {ar ? 'الخدمات' : 'Services'}<ChevronDown size={15} className="az-mm-chev" aria-hidden="true" />
+      {label ?? menu[locale]}<ChevronDown size={15} className="az-mm-chev" aria-hidden="true" />
     </button>
     <m.div id={panelId} className="az-mm-panel" role="region" aria-labelledby={`${panelId}-t`}
-      aria-hidden={!open} inert={!open} data-testid="businesses-panel" data-lenis-prevent=""
+      aria-hidden={!open} inert={!open} data-lenis-prevent=""
       initial={false}
       animate={variant === 'mobile'
         ? (open ? { height: 'auto', opacity: 1, visibility: 'visible' } : { height: 0, opacity: 0, transitionEnd: { visibility: 'hidden' } })
         : (open ? { opacity: 1, y: 0, visibility: 'visible' } : { opacity: 0, y: -8, transitionEnd: { visibility: 'hidden' } })}
       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
-      <div className="az-mm-zones">
-      <div className="az-mm-zone is-logistics" role="group" aria-labelledby={`${panelId}-lg`}>
-        <div className="az-mm-zone-head">
-          <p className="az-mm-zone-title" id={`${panelId}-lg`}><Truck size={16} aria-hidden="true" />{ar ? 'إيرزون للخدمات اللوجستية' : 'Airzone Logistics'}</p>
-          <Link href="/logistics" className="az-mm-zone-all" onClick={choose}>{ar ? 'جميع الخدمات اللوجستية' : 'All logistics services'}<ArrowRight size={15} aria-hidden="true" className="az-flip" /></Link>
+      <div className="az-mm-inner">
+        <div className="az-mm-text">
+          <div className="az-mm-cols">
+            {menu.columns.map((col, i) => <div key={col.en} className={`az-mm-col ${col.wide ? 'is-wide' : ''}`}>
+              <p className="az-mm-heading" id={`${panelId}-${i}`}>{col[locale]}</p>
+              <ul aria-labelledby={`${panelId}-${i}`}>
+                {col.items.map(([href, en, a]) => <li key={href}><Link href={href} className="az-mm-link" onClick={choose} aria-current={path === href ? 'page' : undefined}>{ar ? a : en}</Link></li>)}
+              </ul>
+            </div>)}
+          </div>
+          <div className="az-mm-more">{menu.more.map(([href, en, a]) => <Link key={href} href={href} onClick={choose} aria-current={path === href ? 'page' : undefined}>{ar ? a : en}</Link>)}</div>
         </div>
-      <div className="az-mm-grid">
-        {groups.map(g => <div key={g} className="az-mm-col">
-          <p className="az-mm-heading">{serviceGroups[g][locale]}</p>
-          <ul>
-            {serviceCatalog.filter(s => s.group === g).map(s => {
-              const Icon = s.icon;
-              return <li key={s.path}><Link href={s.path} className="az-mm-link" onClick={choose} aria-current={path === s.path ? 'page' : undefined}>
-                <span className="az-mm-icon"><Icon size={18} aria-hidden="true" /></span>
-                <span><b>{s[locale].name}</b></span>
-              </Link></li>;
-            })}
-          </ul>
-        </div>)}
-      </div>
-        <div className="az-mm-foot">
-          <Link href="/#vehicles" className="az-mm-all" onClick={choose}>{ar ? 'المركبات والمقطورات' : 'Vehicles & trailers'}<ArrowRight size={15} aria-hidden="true" className="az-flip" /></Link>
-          <Link href="/logistics/industries" className="az-mm-all" onClick={choose}>{ar ? 'القطاعات التي نخدمها' : 'Industries we serve'}<ArrowRight size={15} aria-hidden="true" className="az-flip" /></Link>
-          <Link href="/locations" className="az-mm-all" onClick={choose}>{ar ? 'مواقع الخدمة' : 'Service locations'}<ArrowRight size={15} aria-hidden="true" className="az-flip" /></Link>
+        <div className="az-mm-picture">
+          {opened && <img src={photoUrl(photo, 800)} srcSet={photoSrcSet(photo)} sizes="(min-width: 1024px) 560px, 100vw" width={photo.width} height={photo.height} alt="" decoding="async" />}
+          {business === 'logistics'
+            ? <span className="az-mm-plate"><BrandLogo sizes="76px" decorative /></span>
+            : <span className="az-mm-plate is-text" aria-hidden="true">{ar ? <>إيرزون<br />للسفر والسياحة</> : <>Airzone<br />Travel & Tourism</>}</span>}
+          <QuoteLink kind={business} className="az-mm-cta" onNavigate={choose}>{business === 'travel' ? (ar ? 'خطط لرحلة' : 'Plan a trip') : (ar ? 'اطلب عرض سعر' : 'Request a quote')}</QuoteLink>
         </div>
-      </div>
-      <div className="az-mm-zone is-travel" role="group" aria-labelledby={`${panelId}-tv`}>
-        <Link href="/travel" className="az-mm-travel-head" onClick={choose} data-testid="link-business-travel">
-          <span className="az-mm-icon"><Plane size={20} aria-hidden="true" /></span>
-          <span><b id={`${panelId}-tv`}>{ar ? 'إيرزون للسفر والسياحة' : 'Airzone Travel & Tourism'}</b><small>{ar ? 'الطيران والعطلات والفنادق وسفر الأعمال.' : 'Flights, holidays, hotels and corporate travel.'}</small></span>
-        </Link>
-        <ul>
-          {travelServices.map(([href, Icon, en, a]) => <li key={href}><Link href={href} className="az-mm-link" onClick={choose} aria-current={path === href ? 'page' : undefined}>
-            <span className="az-mm-icon"><Icon size={18} aria-hidden="true" /></span><span><b>{ar ? a : en}</b></span>
-          </Link></li>)}
-        </ul>
-        <Link href="/travel" className="az-mm-all" onClick={choose}>{ar ? 'استكشف السفر والسياحة' : 'Explore travel & tourism'}<ArrowRight size={15} aria-hidden="true" className="az-flip" /></Link>
-      </div>
       </div>
     </m.div>
   </div>;

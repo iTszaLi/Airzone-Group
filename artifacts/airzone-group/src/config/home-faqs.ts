@@ -5,7 +5,7 @@
 export const homeFaqs: { q: string; a: string; href: string; link: string }[] = [
   {
     q: 'What logistics services does Airzone provide?',
-    a: 'Customs clearance coordination, import and export documentation, road and heavy transportation, air and sea freight coordination, temperature-controlled warehousing, local delivery under the Dayana name, and exhibition logistics. Services can be combined under one quotation.',
+    a: 'Customs clearance coordination, import and export documentation, road and heavy transportation, air and sea freight coordination, temperature-controlled warehousing, and local delivery under the Dayana name. Services can be combined under one quotation.',
     href: '/logistics', link: 'See all logistics services',
   },
   {

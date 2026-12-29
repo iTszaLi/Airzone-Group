@@ -70,7 +70,7 @@ const kinds: Record<string, QuoteKind> = {
   'gcc-transportation': 'road', transportation: 'road', 'dayana-local-delivery': 'road', 'heavy-transport': 'heavy',
   warehousing: 'warehouse', 'container-destuffing': 'destuffing',
   'customs-clearance': 'customs', 'customs-documentation': 'customs', 'import-export': 'customs',
-  'air-freight': 'air', 'sea-freight': 'sea', 'ata-carnet': 'event', 'exhibition-event-logistics': 'event',
+  'air-freight': 'air', 'sea-freight': 'sea', 'ata-carnet': 'event',
 };
 
 /** The set of questions for a chosen service (its English name, the value the form submits). */

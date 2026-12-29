@@ -151,7 +151,7 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
         { question: 'Who arranges permits and escorts?', answer: 'The requirements for the route are identified and coordinated with the relevant parties. Responsibilities and any related charges are set out in the quotation.' },
         { question: 'Is loading equipment included?', answer: 'Loading and unloading equipment, such as cranes or forklifts, is confirmed job by job. Tell us what is available at each site.' },
       ],
-      related: ['/logistics/gcc-transportation', '/logistics/customs-clearance', '/logistics/exhibition-event-logistics'],
+      related: ['/logistics/gcc-transportation', '/logistics/customs-clearance', '/logistics/ata-carnet'],
       sources: [],
     },
     ar: {
@@ -196,7 +196,7 @@ export const coreLogisticsContent: Record<string, ServiceContent> = {
         { question: 'من يرتّب التصاريح والمرافقة؟', answer: 'تُحدَّد متطلبات المسار وتُنسَّق مع الأطراف المعنية، وتُوضَّح المسؤوليات وأي رسوم مرتبطة ضمن عرض السعر.' },
         { question: 'هل تشمل الخدمة معدات التحميل؟', answer: 'تُؤكَّد معدات التحميل والتفريغ مثل الرافعات والرافعات الشوكية لكل مهمة. أخبرنا بما يتوفر في كل موقع.' },
       ],
-      related: ['/logistics/gcc-transportation', '/logistics/customs-clearance', '/logistics/exhibition-event-logistics'],
+      related: ['/logistics/gcc-transportation', '/logistics/customs-clearance', '/logistics/ata-carnet'],
       sources: [],
     },
   },

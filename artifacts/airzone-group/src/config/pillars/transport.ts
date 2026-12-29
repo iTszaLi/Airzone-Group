@@ -144,7 +144,6 @@ export const transportation: PillarPage = {
     { href: '/logistics/warehousing', label: l('Warehousing', 'التخزين') },
     { href: '/logistics/customs-clearance', label: l('Customs clearance', 'التخليص الجمركي') },
     { href: '/logistics/sea-freight', label: l('Sea freight', 'الشحن البحري') },
-    { href: '/logistics/exhibition-event-logistics', label: l('Exhibition logistics', 'لوجستيات المعارض') },
   ],
   seo: {
     title: l('Road Transportation in Saudi Arabia & the GCC | Airzone', 'النقل البري في السعودية ودول الخليج | إيرزون'),

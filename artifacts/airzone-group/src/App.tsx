@@ -208,6 +208,19 @@ function RoutePrefetch() {
   return null;
 }
 
+/**
+ * Carries out a press made before the page's code was ready (public/early-clicks.js). It sits next to
+ * the page inside the same Suspense boundary, because that is what becomes ready last.
+ */
+function EarlyPress() {
+  // One step later, so a form has first taken over what was already typed into it.
+  useEffect(() => {
+    const id = window.setTimeout(() => (window as Window & { airzoneReady?: () => void }).airzoneReady?.(), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+  return null;
+}
+
 /** Shown only while a not-yet-loaded page's code arrives: the site shell stays in place. */
 function RouteFallback() {
   return <Layout closingCta={false}><div className="az-route-wait" aria-busy="true" /></Layout>;
@@ -251,7 +264,7 @@ function App({ ssrPath }: { ssrPath?: string } = {}) {
     <Router ssrPath={ssrPath} base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <LazyMotion features={loadMotionFeatures} strict>
         <MotionConfig reducedMotion="user">
-          <LocaleProvider><Seo/><AnalyticsRuntime/><SmoothScroll/><RoutePrefetch/><Suspense fallback={<RouteFallback/>}><Routes/></Suspense></LocaleProvider>
+          <LocaleProvider><Seo/><AnalyticsRuntime/><SmoothScroll/><RoutePrefetch/><Suspense fallback={<RouteFallback/>}><Routes/><EarlyPress/></Suspense></LocaleProvider>
         </MotionConfig>
       </LazyMotion>
     </Router>

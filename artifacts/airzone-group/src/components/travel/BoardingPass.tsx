@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { ArrowRight, CalendarDays, MapPin, MessageCircle, PlaneTakeoff, Users } from 'lucide-react';
 import { useLocale } from '@/site/locale';
 import { Breadcrumbs, SplitWords } from '@/components/ui-kit/Primitives';
@@ -76,6 +76,16 @@ export function BoardingPass() {
   const [preview, setPreview] = useState(-1);
   const [tearing, setTearing] = useState(false);
   const timer = useRef(0);
+  const pass = useRef<HTMLFormElement>(null);
+
+  // Keep whatever was filled in before the page's code was ready.
+  useLayoutEffect(() => {
+    if (!pass.current) return;
+    const early = new FormData(pass.current);
+    const value = (name: string) => String(early.get(name) ?? '');
+    setFrom(value('departureCity')); setDestination(value('destination'));
+    setDepart(value('departureDate')); setBack(value('returnDate')); setPeople(value('travellers'));
+  }, []);
 
   // Flip through a few names once (about five seconds), then rest on "Where to?".
   useEffect(() => {
@@ -139,7 +149,7 @@ export function BoardingPass() {
         </div>
       </div>
 
-      <form className={`tv-pass ${tearing ? 'is-tearing' : ''}`} onSubmit={submit} aria-labelledby="tv-planner-title" aria-describedby="tv-planner-note">
+      <form ref={pass} className={`tv-pass ${tearing ? 'is-tearing' : ''}`} onSubmit={submit} aria-labelledby="tv-planner-title" aria-describedby="tv-planner-note">
         <div className="tv-pass-main">
           <div className="tv-pass-strip"><span>{c.eyebrow}</span><span>{c.pass}</span></div>
           <div className="tv-pass-body">

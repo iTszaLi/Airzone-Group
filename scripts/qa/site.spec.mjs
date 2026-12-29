@@ -470,6 +470,40 @@ test('WhatsApp button: opens before the page scripts have loaded', async ({ brow
   await context.close();
 });
 
+test('presses and answers given before the page code is ready are kept', async ({ page, isMobile }) => {
+  await simulate(page);
+  let release;
+  let code = new Promise(resolve => { release = resolve; });
+  await page.route(/\/assets\/.*\.js$/, async route => { await code; await route.continue().catch(() => {}); });
+  const open = async path => {
+    code = new Promise(resolve => { release = resolve; });
+    const early = page.waitForResponse(/early-clicks\.js/);
+    await page.goto(path, { waitUntil: 'commit' });
+    await early;
+    await page.waitForFunction(() => 'airzoneReady' in window);
+  };
+
+  await open('/travel');
+  await page.locator('.tv-window').nth(4).click();
+  release();
+  await expect(page.locator('.tv-pass [name=destination]')).toHaveValue('Malaysia');
+
+  await open('/travel');
+  await page.locator('.tv-pass [name=departureCity]').fill('Jeddah');
+  await page.locator('.tv-pass [name=destination]').selectOption('Japan');
+  await page.locator('.tv-pass button[type=submit]').click();
+  release();
+  await expect(page.locator('#travel-plan [name=departureCity]')).toHaveValue('Jeddah');
+  await expect(page.locator('#travel-plan [name=destination]')).toHaveValue('Japan');
+  expect(new URL(page.url()).search).toBe('');
+
+  await open('/');
+  const trigger = page.locator(isMobile ? '.az-menu-toggle' : '.az-mm-desktop.is-travel .az-mm-trigger');
+  await trigger.click();
+  release();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+});
+
 test('the former exhibition page leads to ATA Carnet', async ({ page }) => {
   for (const prefix of ['', '/ar']) {
     await page.goto(`${prefix}/logistics/exhibition-event-logistics`);

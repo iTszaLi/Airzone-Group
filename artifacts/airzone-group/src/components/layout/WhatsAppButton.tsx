@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { X } from 'lucide-react';
 import { useBarePath, useLocale } from '@/site/locale';
@@ -14,55 +14,55 @@ export function useDivision(): 'travel' | 'logistics' {
 
 /**
  * Floating WhatsApp button. It opens a small panel with both businesses, so a visitor always
- * picks the right team: WhatsApp, call and email for each. Escape, a click outside or moving
- * focus away closes it. Numbers, emails and messages live in config/business-contacts.ts.
+ * picks the right team: WhatsApp, call and email for each. It is a native <details>, so it opens
+ * from the first moment, before (or without) the page's scripts; the scripts only add closing it
+ * with Escape, a click outside or by moving focus away. Numbers, emails and messages live in config/business-contacts.ts.
  */
 export function WhatsAppButton() {
   const { locale } = useLocale();
   const ar = locale === 'ar';
-  const id = useId();
   const path = useBarePath();
-  const [open, setOpen] = useState(false);
-  const dock = useRef<HTMLElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const viaKeyboard = useRef(false);
+  const box = useRef<HTMLDetailsElement>(null);
+  const close = () => { if (box.current) box.current.open = false; };
 
-  useEffect(() => setOpen(false), [path, locale]);
+  // Close on navigation, but not on first load: the visitor may have opened it before the scripts arrived.
+  const shown = useRef(`${locale}${path}`);
   useEffect(() => {
-    if (!open) return;
-    if (viaKeyboard.current) dock.current?.querySelector<HTMLAnchorElement>('.az-wa-panel a')?.focus();
-    const onDown = (e: PointerEvent) => { if (!dock.current?.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); button.current?.focus(); } };
+    if (shown.current !== `${locale}${path}`) close();
+    shown.current = `${locale}${path}`;
+  }, [path, locale]);
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => { if (box.current?.open && !box.current.contains(e.target as Node)) close(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && box.current?.open) { close(); box.current.querySelector('summary')?.focus(); } };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
-  }, [open]);
+  }, []);
 
   const teams = [
     { key: 'logistics', name: ar ? 'إيرزون للخدمات اللوجستية' : 'Airzone Logistics', contact: businessContacts.logistics, phone: logisticsPanelPhone },
     { key: 'travel', name: ar ? 'إيرزون للسفر والسياحة' : 'Airzone Travel & Tourism', contact: businessContacts.travel, phone: businessContacts.travel.phone },
   ];
   // A labelled landmark, so the button is not left outside the page regions for screen-reader users.
-  return <aside ref={dock} className="az-wa-dock" aria-label={ar ? 'محادثة واتساب' : 'WhatsApp chat'}
-    onBlur={e => { if (open && e.relatedTarget && !dock.current?.contains(e.relatedTarget as Node)) setOpen(false); }}>
-    <button ref={button} type="button" className="az-wa" aria-expanded={open} aria-controls={id}
-      aria-label={ar ? 'تواصل معنا عبر واتساب' : 'Contact us on WhatsApp'}
-      onClick={e => { viaKeyboard.current = e.detail === 0; setOpen(o => !o); }}>
-      {open ? <X aria-hidden="true" /> : <FaWhatsapp aria-hidden="true" focusable="false" />}
-      {!open && <span className="az-wa-tip" aria-hidden="true">{ar ? 'تحدث معنا عبر واتساب' : 'Chat with us on WhatsApp'}</span>}
-    </button>
-    <div id={id} className="az-wa-panel" hidden={!open}>
+  return <aside className="az-wa-dock" aria-label={ar ? 'محادثة واتساب' : 'WhatsApp chat'}>
+    <details ref={box} onBlur={e => { if (e.relatedTarget && !box.current?.contains(e.relatedTarget as Node)) close(); }}>
+    <summary className="az-wa" aria-label={ar ? 'تواصل معنا عبر واتساب' : 'Contact us on WhatsApp'}>
+      <FaWhatsapp className="az-wa-logo" aria-hidden="true" focusable="false" /><X className="az-wa-close" aria-hidden="true" />
+      <span className="az-wa-tip" aria-hidden="true">{ar ? 'تحدث معنا عبر واتساب' : 'Chat with us on WhatsApp'}</span>
+    </summary>
+    <div className="az-wa-panel">
       {teams.map(({ key, name, contact, phone }) => {
         const chat = whatsappLink(contact, locale);
         return <section key={key} aria-label={name} data-division={key}>
           <h2>{name}</h2>
           <ul>
-            {chat && <li><a href={chat} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{ar ? 'واتساب' : 'WhatsApp'}<span className="sr-only"> — {name}</span></a></li>}
+            {chat && <li><a href={chat} target="_blank" rel="noopener noreferrer" onClick={close}>{ar ? 'واتساب' : 'WhatsApp'}<span className="sr-only"> — {name}</span></a></li>}
             {phone && <li><a href={phone.href}>{ar ? 'اتصل' : 'Call'} <span dir="ltr">{phone.label}</span></a></li>}
             <li><a href={`mailto:${contact.emails[0]}`}>{ar ? 'البريد الإلكتروني' : 'Email'}<span className="sr-only"> — {name}</span></a></li>
           </ul>
         </section>;
       })}
     </div>
+    </details>
   </aside>;
 }

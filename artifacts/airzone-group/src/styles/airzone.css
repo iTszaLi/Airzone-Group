@@ -1695,7 +1695,9 @@ html[dir='rtl'] .az-wa-tip { transform: translateX(-6px); }
 /* Contact panel above the button: both businesses, so the visitor always reaches the right team. */
 .az-wa-panel { position: fixed; z-index: 46; inset-inline-end: max(20px, env(safe-area-inset-right), env(safe-area-inset-left)); bottom: calc(max(20px, calc(env(safe-area-inset-bottom) + 16px)) + 56px + 14px); width: min(340px, calc(100vw - 28px)); max-height: calc(100dvh - 190px); overflow-y: auto; padding: 8px 22px; border-radius: 20px; border: 1px solid rgba(156, 194, 255, .22); background: linear-gradient(160deg, #101f3d, var(--az-navy-950)); color: #fff; box-shadow: 0 30px 60px -24px rgba(6, 26, 51, .75); transform-origin: 100% 100%; animation: az-wa-open .24s var(--az-ease); }
 html[dir='rtl'] .az-wa-panel { transform-origin: 0 100%; }
-.az-wa-panel[hidden] { display: none; }
+.az-wa { list-style: none; }
+.az-wa::-webkit-details-marker { display: none; }
+.az-wa-dock details:not([open]) .az-wa-close, .az-wa-dock details[open] :is(.az-wa-logo, .az-wa-tip) { display: none; }
 .az-wa-panel section { padding-block: 14px 10px; }
 .az-wa-panel section + section { border-top: 1px solid rgba(156, 194, 255, .2); }
 .az-wa-panel h2 { margin: 0 0 4px; font: 700 18px/1.35 var(--az-head); color: #fff; }

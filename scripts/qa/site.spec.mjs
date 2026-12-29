@@ -461,6 +461,15 @@ for (const [locale, prefix] of [['en', ''], ['ar', '/ar']]) {
   });
 }
 
+test('WhatsApp button: opens before the page scripts have loaded', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/travel');
+  await page.locator('.az-wa').click();
+  await expect(page.locator('.az-wa-panel a').first()).toBeVisible();
+  await context.close();
+});
+
 test('the former exhibition page leads to ATA Carnet', async ({ page }) => {
   for (const prefix of ['', '/ar']) {
     await page.goto(`${prefix}/logistics/exhibition-event-logistics`);
